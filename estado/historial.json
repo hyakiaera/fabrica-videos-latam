@@ -3035,5 +3035,32 @@
   "edicion": "caja_negra",
   "calidad": [],
   "arranque": "Si buscas quitarte años de encima con solo cambiar tu rutina de maquillaje, esto te importa."
+ },
+ {
+  "mezcla": "deportes",
+  "numero": 145,
+  "fecha": "2026-11-28T21:05",
+  "tema": "El duro golpe para el Inter Miami: la eliminación que marca el fin de año de Messi",
+  "categoria": "deportes",
+  "estilo": "caricatura",
+  "titulo": "¿Sabías que Columbus eliminó a Messi del Inter Miami?",
+  "archivo": "salida/2026-11-28/deportes/el-duro-golpe-para-el-inter-miami-la-eliminacion-que-marca-e #145.mp4",
+  "automatico": true,
+  "nota": 77.5,
+  "drive": "2026-11-28/deportes/el-duro-golpe-para-el-inter-miami-la-eliminacion-que-marca-e #145.mp4",
+  "hashtags": [
+   "#InterMiami",
+   "#Messi",
+   "#MLS",
+   "#ColumbusCrew",
+   "#Futbol",
+   "#Playoffs"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Heroic Age» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "musica": "Heroic Age.mp3",
+  "edicion": "anton_amarillo",
+  "calidad": [],
+  "arranque": "El futuro del Inter Miami cambia tras la derrota."
  }
 ]
