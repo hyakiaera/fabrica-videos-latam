@@ -3089,5 +3089,32 @@
   "edicion": "verde_neon",
   "calidad": [],
   "arranque": "Honduras contra México en TikTok."
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 147,
+  "fecha": "2026-11-29T00:55",
+  "tema": "Anuncio Mueblería (Resale Furniture ): 20% de descuento en colchones  nuevas este fin de semana",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¡20% de descuento en colchones nuevos este fin de semana en Houston!",
+  "archivo": "salida/anuncios muebleria/2026-11-29/anuncio-muebleria-resale-furniture-20-de-descuento-en-colcho #147.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-11-29/anuncio-muebleria-resale-furniture-20-de-descuento-en-colcho #147.mp4",
+  "hashtags": [
+   "#Houston",
+   "#ResaleFurniture",
+   "#ColchonesNuevos",
+   "#Muebleria",
+   "#OfertaHouston",
+   "#Descanso"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Hyperfun» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "musica": "Hyperfun.mp3",
+  "edicion": "amarillo",
+  "calidad": [],
+  "arranque": "Buscas renovar tu descanso este fin de semana."
  }
 ]
