@@ -176,6 +176,11 @@ def publicar(cfg: dict, video: Path, datos: dict) -> dict:
         logger.success(f"Publicado en {plataformas}")
         return resultado
     logger.error(f"Publicar falló: {resultado.get('error')}")
+    if "429" in str(resultado.get("error", "")):
+        # Se acabó el cupo del mes de Upload-Post (plan gratis: 10): no tiene caso probar red por red.
+        logger.warning("Upload-Post: se acabaron las publicaciones del mes (plan gratis = 10). El video "
+                       "quedó en Drive; se puede publicar a mano o con un plan pago de Upload-Post.")
+        return resultado
     if len(plataformas) > 1 and "unconfirmed" not in str(resultado.get("error", "")):
         # Si una red no está conectada en Upload-Post, se rechaza todo: se prueba una por una.
         bien = []

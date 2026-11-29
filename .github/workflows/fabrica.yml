@@ -82,7 +82,9 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji > /dev/null
           curl -fsSL https://rclone.org/install.sh | sudo bash > /dev/null
           pip install -q -r requirements.txt
-          pip install -q -U yt-dlp trafilatura gdown edge-tts num2words kaggle
+          pip install -q -U yt-dlp trafilatura gdown num2words kaggle
+          # edge-tts fijo en la versión de requirements.txt: la 7.4+ quitó "srt_composer" y rompía la voz
+          pip install -q "edge_tts==7.3.1"
           pip install -q --no-deps gTTS  # voz de respaldo (sin cambiar otras librerías)
 
       - name: Recordar la música libre (Kevin MacLeod, CC BY)

@@ -1178,7 +1178,7 @@ class TestClipsReales(unittest.TestCase):
              mock.patch.object(imagenes, "pollinations", return_value=None), \
              mock.patch.object(imagenes, "wikimedia", return_value=None):
             rutas, creditos, conteo = imagenes.para_escenas(
-                {"imagenes": {"clips_proporcion": 1, "fotos_web": False}}, escenas,
+                {"imagenes": {"clips_proporcion": 1, "fotos_web": False, "simultaneas": 1}}, escenas,
                 estilos.obtener("realista"), "9:16", c)
         self.assertEqual(conteo["clips"], 1)  # el mismo clip nunca se usa dos veces
         self.assertTrue(str(rutas[0]).endswith(".mp4"))
