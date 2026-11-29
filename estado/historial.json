@@ -3116,5 +3116,32 @@
   "edicion": "amarillo",
   "calidad": [],
   "arranque": "Buscas renovar tu descanso este fin de semana."
+ },
+ {
+  "mezcla": "mundo",
+  "numero": 148,
+  "fecha": "2026-11-29T02:11",
+  "tema": "Caos en Disney: video viral desata polémica por carritos eléctricos",
+  "categoria": "entretenimiento",
+  "estilo": "comic",
+  "titulo": "Deja de ignorar esto: caos en Disney por carritos",
+  "archivo": "salida/2026-11-29/entretenimiento/caos-en-disney-video-viral-desata-polemica-por-carritos-elec #148.mp4",
+  "automatico": true,
+  "nota": 64.0,
+  "drive": "2026-11-29/entretenimiento/caos-en-disney-video-viral-desata-polemica-por-carritos-elec #148.mp4",
+  "hashtags": [
+   "#Disney",
+   "#Polémica",
+   "#Viral",
+   "#Scooter",
+   "#ParquesDisney",
+   "#Noticias"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Easy Lemon» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "musica": "Easy Lemon.mp3",
+  "edicion": "caja_roja",
+  "calidad": [],
+  "arranque": "Deja de ignorar esto: caos en Disney por carritos."
  }
 ]
