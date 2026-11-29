@@ -3171,5 +3171,33 @@
   "edicion": "grande_centro",
   "calidad": [],
   "arranque": "Un partido de fútbol es tan infartante como una final de la Copa Libertadores en Portland."
+ },
+ {
+  "mezcla": "",
+  "numero": 150,
+  "fecha": "2026-11-29T23:42",
+  "tema": "El misterio del oro nazi hundido en un lago de los Andes",
+  "categoria": "documental",
+  "estilo": "cinematografico",
+  "titulo": "El misterio del oro nazi hundido en un lago de los Andes",
+  "archivo": "salida/videos horizontales/2026-11-29/el-misterio-del-oro-nazi-hundido-en-un-lago-de-los-andes #150.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "videos horizontales/2026-11-29/el-misterio-del-oro-nazi-hundido-en-un-lago-de-los-andes #150.mp4",
+  "hashtags": [
+   "#arqueologia",
+   "#historia",
+   "#misterio",
+   "#barcos",
+   "#arqueologianaval",
+   "#shipwreck",
+   "#history"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Dreamer» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "musica": "Dreamer.mp3",
+  "edicion": "clasico",
+  "calidad": [],
+  "arranque": "Este secreto cambia la historia el lunes."
  }
 ]
