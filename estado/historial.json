@@ -3143,5 +3143,33 @@
   "edicion": "caja_roja",
   "calidad": [],
   "arranque": "Deja de ignorar esto: caos en Disney por carritos."
+ },
+ {
+  "mezcla": "deportes",
+  "numero": 149,
+  "fecha": "2026-11-29T08:52",
+  "tema": "¡Locura total en los Playoffs de la MLS! El gigante cae eliminado de forma insólita",
+  "categoria": "deportes",
+  "estilo": "caricatura",
+  "titulo": "¡A lo Libertadores! Dallas sobrevive en penales a Portland",
+  "archivo": "salida/2026-11-29/deportes/locura-total-en-los-playoffs-de-la-mls-el-gigante-cae-elimin #149.mp4",
+  "automatico": true,
+  "nota": 67.8,
+  "drive": "2026-11-29/deportes/locura-total-en-los-playoffs-de-la-mls-el-gigante-cae-elimin #149.mp4",
+  "hashtags": [
+   "#MLS",
+   "#FCDallas",
+   "#PortlandTimbers",
+   "#FCincinnati",
+   "#NashvilleSC",
+   "#SoccerPlayoffs",
+   "#MLSPlayoffs"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Long Note Two» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "musica": "Long Note Two.mp3",
+  "edicion": "grande_centro",
+  "calidad": [],
+  "arranque": "Un partido de fútbol es tan infartante como una final de la Copa Libertadores en Portland."
  }
 ]
