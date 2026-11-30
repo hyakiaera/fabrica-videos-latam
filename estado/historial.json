@@ -3283,5 +3283,32 @@
   "edicion": "grande_centro",
   "calidad": [],
   "arranque": "Dos mil veintisiete es el año clave para la música latina."
+ },
+ {
+  "mezcla": "finanzas",
+  "numero": 154,
+  "fecha": "2026-11-30T15:26",
+  "tema": "Bitcoin se desploma: ¿Por qué cayó el mercado cripto hoy?",
+  "categoria": "economia",
+  "estilo": "noticiero",
+  "titulo": "Bitcoin se desploma: ¿Sabías que cayó hasta los 59.621 dólares hoy?",
+  "archivo": "salida/2026-11-30/economia/bitcoin-se-desploma-por-que-cayo-el-mercado-cripto-hoy #154.mp4",
+  "automatico": true,
+  "nota": 76.0,
+  "drive": "2026-11-30/economia/bitcoin-se-desploma-por-que-cayo-el-mercado-cripto-hoy #154.mp4",
+  "hashtags": [
+   "#bitcoin",
+   "#criptomonedas",
+   "#economia",
+   "#finanzas",
+   "#noticias",
+   "#crypto"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Local Forecast - Elevator» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "musica": "Local Forecast - Elevator.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "58 mil dólares fue el piso que tocó el Bitcoin hoy."
  }
 ]
