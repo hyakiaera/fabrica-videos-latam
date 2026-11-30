@@ -3199,5 +3199,33 @@
   "edicion": "clasico",
   "calidad": [],
   "arranque": "Este secreto cambia la historia el lunes."
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 151,
+  "fecha": "2026-11-30T01:48",
+  "tema": "Anuncio Mueblería (Resale Furniture ): Recámaras usadas desde $299",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¿Cuánto vale tu descanso? Recámaras usadas desde $299 en Houston",
+  "archivo": "salida/anuncios muebleria/2026-11-30/anuncio-muebleria-resale-furniture-recamaras-usadas-desde-29 #151.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-11-30/anuncio-muebleria-resale-furniture-recamaras-usadas-desde-29 #151.mp4",
+  "hashtags": [
+   "#Muebleria",
+   "#ResaleFurniture",
+   "#Houston",
+   "#HoustonTX",
+   "#Recamaras",
+   "#MueblesUsados",
+   "#OfertasHouston"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Fluffing a Duck» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "musica": "Fluffing a Duck.mp3",
+  "edicion": "poppins_caja",
+  "calidad": [],
+  "arranque": "299 dólares es lo que cuestan nuestras recámaras usadas hoy en Houston."
  }
 ]
