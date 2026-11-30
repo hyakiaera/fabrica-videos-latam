@@ -3256,5 +3256,32 @@
   "edicion": "verde_neon",
   "calidad": [],
   "arranque": "Nadie te dice que estás pagando por gas que no tienes."
+ },
+ {
+  "mezcla": "musica",
+  "numero": 153,
+  "fecha": "2026-11-30T09:57",
+  "tema": "Grammys se ponen latinos con nueva categoría",
+  "categoria": "entretenimiento",
+  "estilo": "caricatura",
+  "titulo": "¡Los Grammys se ponen latinos con su primera categoría!",
+  "archivo": "salida/2026-11-30/entretenimiento/grammys-se-ponen-latinos-con-nueva-categoria #153.mp4",
+  "automatico": true,
+  "nota": 60.7,
+  "drive": "2026-11-30/entretenimiento/grammys-se-ponen-latinos-con-nueva-categoria #153.mp4",
+  "hashtags": [
+   "#Grammys2027",
+   "#MusicaLatina",
+   "#Rosalia",
+   "#KarolG",
+   "#PremiosGrammy",
+   "#LatinMusic"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Heroic Age» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "musica": "Heroic Age.mp3",
+  "edicion": "grande_centro",
+  "calidad": [],
+  "arranque": "Dos mil veintisiete es el año clave para la música latina."
  }
 ]
