@@ -3227,5 +3227,34 @@
   "edicion": "poppins_caja",
   "calidad": [],
   "arranque": "299 dólares es lo que cuestan nuestras recámaras usadas hoy en Houston."
+ },
+ {
+  "mezcla": "curiosidades",
+  "numero": 152,
+  "fecha": "2026-11-30T02:45",
+  "tema": "Cómo detectar un tanque de gas LP incompleto con el truco de la báscula de baño",
+  "categoria": "curiosidades",
+  "estilo": "artistico",
+  "titulo": "Tanque de gas LP incompleto: ¿Cómo detectarlo con una báscula?",
+  "archivo": "salida/2026-11-30/curiosidades/como-detectar-un-tanque-de-gas-lp-incompleto-con-el-truco-de #152.mp4",
+  "automatico": true,
+  "nota": 94.0,
+  "drive": "2026-11-30/curiosidades/como-detectar-un-tanque-de-gas-lp-incompleto-con-el-truco-de #152.mp4",
+  "hashtags": [
+   "#gaslp",
+   "#consejos",
+   "#cocina",
+   "#ahorro",
+   "#curiosidades",
+   "#tips",
+   "#hogar",
+   "#mexico"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Hitman» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "musica": "Hitman.mp3",
+  "edicion": "verde_neon",
+  "calidad": [],
+  "arranque": "Nadie te dice que estás pagando por gas que no tienes."
  }
 ]
