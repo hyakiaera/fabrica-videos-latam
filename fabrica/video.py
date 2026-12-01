@@ -80,6 +80,10 @@ def armar(cfg: dict, datos: dict, estilo: Estilo, imagenes: list, trabajo: Path)
         # (no tienen licencia clara y YouTube las reclama).
         params["bgm_type"] = ""
         datos["musica_usada"] = "ninguna (no había música libre disponible)"
+    if cancion and v.get("musica_lufs") is not None:
+        # (horizontal y anuncios) música a volumen fijo y bajo para que tu voz se oiga clara
+        cancion = musica.normalizar(cancion, float(v["musica_lufs"]))
+        params["bgm_volume"] = float(v.get("volumen_musica_normalizada", 1.0))
     if cancion and v.get("musica", "random"):
         params["bgm_file"] = str(cancion)
         datos["musica_usada"] = cancion.name.removeprefix("fabrica-")

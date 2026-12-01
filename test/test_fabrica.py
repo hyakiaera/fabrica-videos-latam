@@ -1882,11 +1882,11 @@ class TestVideoLargoPorPartes(unittest.TestCase):
         self.assertIn("Lo que ya se dijo", llamadas[2])
         self.assertIn("mapa", llamadas[1])
 
-    def test_avatar_en_horizontal_usa_tu_voz_sin_modelo(self):
+    def test_horizontal_usa_tu_voz_con_hyako(self):
         from fabrica import horizontal
         c = horizontal.preparar_cfg({"voz": {"genero": "hombre"}})
         self.assertEqual(c["voz"]["lector"], "yo")
-        self.assertFalse(c["voz"]["yo_pulir"])
+        self.assertTrue(c["voz"]["yo_pulir"])  # (antes era sin el modelo; ahora con HYAKO_LOCUTOR)
         self.assertEqual(c["imagenes"]["max_imagenes"], 60)
 
     def test_titulo_de_youtube_maximo_100(self):
@@ -2021,3 +2021,35 @@ class TestAnunciosMuebleria(unittest.TestCase):
         self.assertLess(pixel(4, 540, 768)[1], 150)      # en medio no está
         self.assertGreater(pixel(7.5, 540, 960)[1], 150)  # vuelve al final
         self.assertGreater(pixel(4, 540, 1700)[0], 150)  # la franja roja de la dirección, todo el video
+
+
+class TestVozYMusicaHorizontalAnuncios(unittest.TestCase):
+    def test_horizontal_y_anuncios_con_tu_voz_y_hyako(self):
+        from fabrica import anuncios, horizontal
+        for c in (horizontal.preparar_cfg({}), anuncios.preparar_cfg({})):
+            self.assertEqual(c["voz"]["lector"], "yo")
+            self.assertTrue(c["voz"]["yo_pulir"])
+            self.assertLessEqual(c["video"]["musica_lufs"], -28)
+
+    def test_direccion_como_se_dice_en_houston(self):
+        from fabrica import pronunciar
+        t = pronunciar.para_voz("Resale Furniture: 14109 S Post Oak Rd, Houston, TX 77045")
+        self.assertIn("Rísel Férnicher", t)
+        self.assertIn("catorce mil ciento nueve", t)
+        self.assertIn("Sáuz Post Óuk", t)
+        self.assertIn("Jiúston", t)
+        self.assertIn("siete siete cero cuatro cinco", t)
+
+    def test_musica_queda_bajita(self):
+        import re
+        import subprocess
+        import imageio_ffmpeg
+        from fabrica import musica
+        c = Path(tempfile.mkdtemp())
+        ff = imageio_ffmpeg.get_ffmpeg_exe()
+        subprocess.run([ff, "-v", "error", "-y", "-f", "lavfi", "-i", "sine=f=440:d=6", "-af", "volume=4",
+                        str(c / "fuerte.mp3")], check=True)
+        salida = musica.normalizar(c / "fuerte.mp3", -30)
+        r = subprocess.run([ff, "-i", str(salida), "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True)
+        integrado = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr)[-1])
+        self.assertAlmostEqual(integrado, -30, delta=2.5)

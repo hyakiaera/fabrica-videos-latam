@@ -384,7 +384,8 @@ rayas largas). La nota del gancho sale en la ficha `.txt`.
 El guion se escribe **por partes** (introducción, capítulos y conclusión). Dura **entre 2 minutos y
 medio y 5 minutos** según cuánta información real tenga el tema (3 a 5 partes, nunca menos de 3),
 con **10 escenas distintas por parte**: un mapa por parte, 1-2 gráficas y el resto fotos reales y **clips de video reales**
-(la mitad), sin repetir ninguno. Con avatar, la voz es **la tuya ("yo") sin el modelo HYAKO**.
+(la mitad), sin repetir ninguno. La voz es **la tuya ("yo") + tu modelo HYAKO_LOCUTOR**, y la música
+queda a un volumen fijo y bajo para que tu voz se oiga clara.
 
 El video trae: gancho, tarjeta en cada capítulo, mini gancho a la mitad, conclusión,
 **tu avatar en un recuadro chiquito abajo a la derecha (cabeza y pecho, la cara siempre completa) al inicio, a la mitad y al final**, mapas,
@@ -420,6 +421,9 @@ En Drive: `Fabrica de Videos › muebleria anuncios ›`
 El anuncio lleva: guion de ofertas súper llamativo, tus fotos y videos, **tu logo grande al inicio y al
 final**, y **la dirección (14109 S Post Oak Rd, Houston, TX 77045) en una franja roja todo el video**.
 No lleva la marca DESVERGUEOFFICIAL. Se guarda en Drive en `anuncios muebleria/fecha`.
+Voz: **la tuya + HYAKO_LOCUTOR**. El nombre **Resale Furniture** se dice en inglés y la dirección
+como se dice en Houston: *catorce mil ciento nueve, South Post Oak Road, Houston, Texas, siete siete
+cero cuatro cinco* (en pantalla va escrita normal).
 - A mano: Run workflow → Tema: `anuncio`.
 - Publicarlo solo: agrega `anuncios` a PUBLICAR (ojo: se publica en las redes de DESVERGUE).
 

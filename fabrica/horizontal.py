@@ -189,11 +189,11 @@ def preparar_cfg(cfg: dict) -> dict:
     im["clips_estilos"] = ["realista", "noticiero", "cinematografico"]
     im["simultaneas"] = int(h.get("simultaneas", 4))
     im["clip_de_respaldo"] = True  # si una escena no encuentra foto, un clip real antes que repetir
-    if h.get("avatar", True):
-        # Con avatar SIEMPRE tu voz ("yo"), sin el modelo HYAKO (así quedamos).
-        v = nuevo.setdefault("voz", {})
-        v["lector"] = "yo"
-        v["yo_pulir"] = False
+    # Tu voz: la IA lectora imitando tu forma de hablar + tu modelo HYAKO_LOCUTOR.
+    v = nuevo.setdefault("voz", {})
+    v["lector"] = "yo"
+    v["yo_pulir"] = bool(h.get("pulir_con_hyako", True))
+    nuevo["video"]["musica_lufs"] = float(h.get("musica_lufs", -30))  # música bien por debajo de tu voz
     a = nuevo.setdefault("avatar", {})
     if h.get("avatar", True):  # tú al inicio, a la mitad y al final ([horizontal] avatar = false lo quita)
         a["modo"] = "tres momentos"

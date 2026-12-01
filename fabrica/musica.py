@@ -178,3 +178,19 @@ def _de_drive(cfg: dict, tono: str, categoria: str, destino: Path) -> Path | Non
                 logger.info(f"Música: '{elegido}' (tono {tono or '?'} → {carpeta})")
                 return local
     return None
+
+
+def normalizar(cancion: Path, lufs: float) -> Path:
+    """La canción a un volumen fijo y bajo (ej. -30 LUFS): así la voz (~-16) siempre queda
+    claramente por encima, aunque la canción venga muy fuerte de origen."""
+    import imageio_ffmpeg
+    salida = cancion.with_name(cancion.stem + f"-{abs(int(lufs))}lufs.mp3")
+    try:
+        subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error", "-i", str(cancion),
+                        "-af", f"loudnorm=I={lufs}:TP=-6:LRA=7", "-ar", "44100", "-b:a", "192k", str(salida)],
+                       check=True, timeout=600)
+        return salida if salida.exists() and salida.stat().st_size > 10_000 else cancion
+    except Exception as e:
+        logger.warning(f"Música: no se pudo ajustar el volumen ({e}); se usa tal cual")
+        return cancion
+

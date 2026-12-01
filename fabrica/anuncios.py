@@ -29,6 +29,7 @@ from fabrica import horizontal, ia
 CARPETA = "muebleria anuncios"
 FOTOS = "fotos"
 DIRECCION = "14109 S Post Oak Rd, Houston, TX 77045"
+NOMBRE = "Resale Furniture"
 DATO = re.compile(r"^\s*(nombre|negocio|tel[eé]fono|telefono|whatsapp|direcci[oó]n|horario|web|facebook|instagram)\s*:\s*(.+)$", re.I)
 _RAIZ: dict = {}
 
@@ -118,6 +119,10 @@ def preparar_cfg(cfg: dict) -> dict:
     lg["activo"] = False          # sin la marquita DESVERGUEOFFICIAL
     lg["cierre_activo"] = False   # el cierre lo hace el logo de la mueblería
     nuevo.setdefault("avatar", {})["modo"] = "no"
+    v = nuevo.setdefault("voz", {})
+    v["lector"] = "yo"                               # tu voz
+    v["yo_pulir"] = bool(a.get("pulir_con_hyako", True))  # + tu modelo HYAKO_LOCUTOR
+    nuevo["video"]["musica_lufs"] = float(a.get("musica_lufs", -28))
     nuevo.setdefault("imagenes", {})["max_imagenes"] = int(a.get("max_imagenes", 12))
     return nuevo
 
@@ -139,7 +144,7 @@ def tema_del_dia(cfg: dict, historial: list[dict], trabajo: Path) -> dict:
     recientes = [e.get("tema", "") for e in historial if e.get("mezcla") == "anuncio"]
     promo = elegida["tema"] if elegida else promo_automatica(cfg, negocio, recientes)
     direccion = negocio.get("direccion") or cfg.get("anuncios", {}).get("direccion", DIRECCION)
-    nombre = negocio.get("nombre") or cfg.get("anuncios", {}).get("nombre", "")
+    nombre = negocio.get("nombre") or cfg.get("anuncios", {}).get("nombre", NOMBRE)
     datos = [f"Dirección: {direccion}"] + [f"{k}: {v}" for k, v in negocio.items() if k not in ("direccion",)]
     tema = {
         "tema": f"Anuncio {nombre or 'mueblería'}: {promo}", "categoria": "anuncio", "estilo": "realista",

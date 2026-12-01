@@ -32,6 +32,15 @@ DICCIONARIO = {
     "Billboard": "Bílbord", "Grammy": "Grámi", "Hollywood": "Jólibud",
     "Wi-Fi": "uaifai", "online": "onlain", "streaming": "estríming", "podcast": "pódcast",
     "influencer": "ínfluenser", "show": "chou", "reality": "riáliti",
+    # la mueblería: el nombre en inglés y la dirección como se dice en Houston
+    # (número en español, la calle y la ciudad en inglés, el código postal en español dígito por dígito)
+    "Resale Furniture": "Rísel Férnicher",
+    "14109 S Post Oak Rd": "catorce mil ciento nueve, Sáuz Post Óuk Roud",
+    "14109 South Post Oak Road": "catorce mil ciento nueve, Sáuz Post Óuk Roud",
+    "S Post Oak Rd": "Sáuz Post Óuk Roud", "South Post Oak": "Sáuz Post Óuk", "Post Oak": "Post Óuk",
+    "Houston, TX 77045": "Jiúston, Texas, siete siete cero cuatro cinco",
+    "TX 77045": "Texas, siete siete cero cuatro cinco", "77045": "siete siete cero cuatro cinco",
+    "Houston": "Jiúston",
     # palabras en inglés o "españolizadas" que la voz leía mal
     "hackers": "jákers", "hacker": "jáker", "hackeo": "jákeo", "hackeos": "jákeos",
     "hackearon": "jakearon", "hackear": "jakear", "hackeado": "jakeado", "hackeada": "jakeada",
