@@ -3394,5 +3394,34 @@
   "edicion": "grande_centro",
   "calidad": [],
   "arranque": "Y justo ahí descubriste que tus chats de WhatsApp ya no suenan igual."
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 158,
+  "fecha": "2026-12-01T09:22",
+  "tema": "Anuncio Mueblería (Resale Furniture ): Colchones nuevos con entrega gratis",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¿Te imaginas estrenar colchón nuevo y que la entrega te salga completamente gratis?",
+  "archivo": "salida/anuncios muebleria/2026-12-01/anuncio-muebleria-resale-furniture-colchones-nuevos-con-entr #158.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-12-01/anuncio-muebleria-resale-furniture-colchones-nuevos-con-entr #158.mp4",
+  "hashtags": [
+   "#colchones",
+   "#muebleria",
+   "#houston",
+   "#oferta",
+   "#descanso",
+   "#muebles",
+   "#texas"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Hiding Your Reality» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Estrena colchones nuevos con entrega gratis en Houston. Visita Mueblería hoy mismo en 14109 S Post Oak Rd.",
+  "musica": "curioso-28lufs.mp3",
+  "edicion": "celeste",
+  "calidad": [],
+  "arranque": "¿Te imaginas estrenar colchón nuevo y que la entrega te salga completamente gratis?"
  }
 ]
