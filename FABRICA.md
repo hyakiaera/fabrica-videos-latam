@@ -446,6 +446,41 @@ Threads (y de respaldo si tu API falla).
 Cada video manda título (máx. 100), descripción (con el crédito de la música), hashtags, el formato
 (9:16 o 16:9) y un `clip_id` fijo: si algo se repite, tu API devuelve lo ya publicado y nunca duplica.
 
+## 21. Estadísticas del canal y segundo canal de YouTube
+
+### Ver qué videos funcionan mejor
+1. GitHub → Settings → Secrets and variables → Actions → **Variables** → New variable:
+   nombre `YOUTUBE_CANAL`, valor: el link o el @ de tu canal (ej. `@desvergueofficial`).
+2. Ya tienes el secreto `YOUTUBE_API_KEY` (la clave de YouTube Data API v3).
+Cada día la fábrica lee tus videos (vistas, likes, comentarios) y deja el informe en
+`estado/reporte_youtube.txt` y en Drive: **Fabrica de Videos/reporte canal.txt** (top 10, los 5 peores,
+y promedio por categoría, estilo de imagen y tipo de gancho). Con eso aprende qué temas repetir.
+
+### Publicar solo en tu segundo canal (sin ViralFinder)
+Una sola vez (unos 15 minutos), en la computadora:
+1. Entra a **console.cloud.google.com** con tu cuenta de Google → arriba "Seleccionar proyecto" →
+   **Proyecto nuevo** (ej. "fabrica canal 2").
+2. Menú → **APIs y servicios → Biblioteca** → busca **YouTube Data API v3** → **Habilitar**.
+3. **APIs y servicios → Pantalla de consentimiento de OAuth** → tipo **Externo** → pon nombre de app y
+   tu correo → guardar. Luego en **Público / Usuarios de prueba** agrega el correo dueño del segundo canal
+   y presiona **PUBLICAR APP** (pasar a "En producción"). Si se queda en "Prueba", el permiso vence a los 7 días.
+4. **APIs y servicios → Credenciales → Crear credenciales → ID de cliente de OAuth** → tipo
+   **Aplicación web** → en "URI de redireccionamiento autorizados" agrega exactamente:
+   `https://developers.google.com/oauthplayground` → Crear. Copia el **ID de cliente** y el **Secreto**.
+5. Abre **developers.google.com/oauthplayground** → engranaje ⚙️ arriba a la derecha → marca
+   **Use your own OAuth credentials** → pega el ID y el Secreto.
+6. A la izquierda, en "Input your own scopes", escribe `https://www.googleapis.com/auth/youtube.upload`
+   → **Authorize APIs** → entra con la cuenta del **segundo canal** (si te pregunta qué canal, elige ese;
+   si sale "Google no verificó esta app": Configuración avanzada → Ir a la app).
+7. Presiona **Exchange authorization code for tokens** y copia el **Refresh token**.
+8. GitHub → Secrets → New repository secret, tres secretos:
+   `YT2_CLIENT_ID`, `YT2_CLIENT_SECRET`, `YT2_REFRESH_TOKEN`.
+9. Variable `YT2_TIPOS`: qué videos van a ese canal — `vertical`, `horizontal`, `anuncio`
+   (puedes poner varios separados por coma). Opcional `YT2_PRIVACIDAD`: `public`, `unlisted` o `private`.
+
+Los videos se suben marcados como "contenido alterado o sintético" (lo pide YouTube para videos con IA)
+y "no es para niños". Límite gratis de YouTube: unos 6 videos al día por proyecto.
+
 ## Recomendaciones
 
 - **Revisa cada video antes de publicarlo.** La IA se puede equivocar con cifras o nombres, y

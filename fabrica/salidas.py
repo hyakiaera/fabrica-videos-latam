@@ -117,6 +117,9 @@ def publicar(cfg: dict, video: Path, datos: dict) -> dict:
     límite al mes); lo que falte (X, Threads) o si tu API falla, con Upload-Post. Si tu API publicó,
     cuenta como publicado aunque Upload-Post no tenga cupo."""
     resultado = _publicar(cfg, video, datos)
+    from fabrica import youtube_canal2
+    if youtube_canal2.le_toca(datos):  # además, tu segundo canal de YouTube (si este tipo de video le toca)
+        youtube_canal2.publicar(video, datos)
     propio = datos.pop("_publicado_propio", None)
     if propio and propio.get("success") and not resultado.get("success"):
         return propio

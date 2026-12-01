@@ -2153,3 +2153,28 @@ class TestRedesPorTipo(unittest.TestCase):
             r = salidas.publicar({}, Path("/v.mp4"), {"titulo": "T", "hashtags": [], "tipo_video": "anuncio"})
         self.assertTrue(r["success"])
         self.assertEqual(usadas, [])
+
+
+class TestEstadisticasYCanal2(unittest.TestCase):
+    def test_limpiar_canal(self):
+        from fabrica.estadisticas import limpiar_canal
+        self.assertEqual(limpiar_canal("https://www.youtube.com/@Desvergue/videos"), "@Desvergue")
+        self.assertEqual(limpiar_canal("Desvergue"), "@Desvergue")
+        self.assertEqual(limpiar_canal("UCabcdefghijklmnopqrstuv"), "UCabcdefghijklmnopqrstuv")
+
+    def test_reporte(self):
+        from fabrica.estadisticas import reporte
+        videos = [{"titulo": f"Video {i}", "vistas": i * 100, "likes": i, "comentarios": 0, "fecha": "2026-11-01"}
+                  for i in range(1, 13)]
+        texto = reporte(videos, [{"titulo": "Video 12", "categoria": "deportes", "estilo": "realista"}])
+        self.assertIn("LOS 10 QUE MEJOR", texto)
+        self.assertIn("deportes", texto)
+
+    def test_canal2_solo_tipos_elegidos(self):
+        from fabrica import youtube_canal2
+        with mock.patch.object(youtube_canal2, "secreto", return_value="x"), \
+             mock.patch.dict("os.environ", {"YT2_TIPOS": "horizontal"}):
+            self.assertTrue(youtube_canal2.le_toca({"tipo_video": "horizontal"}))
+            self.assertFalse(youtube_canal2.le_toca({"tipo_video": "vertical"}))
+        with mock.patch.object(youtube_canal2, "secreto", return_value=""):
+            self.assertFalse(youtube_canal2.le_toca({"tipo_video": "horizontal"}))

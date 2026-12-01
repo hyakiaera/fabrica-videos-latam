@@ -18,14 +18,29 @@ API = "https://www.googleapis.com/youtube/v3"
 
 
 def _get(ruta: str, **params) -> dict:
-    params["key"] = secreto("YOUTUBE_API_KEY")
-    r = requests.get(f"{API}/{ruta}", params=params, timeout=30)
+    # La clave va en una cabecera (Google la acepta igual que en la dirección).
+    r = requests.get(f"{API}/{ruta}", params=params, timeout=30,
+                     headers={"X-Goog-Api-Key": secreto("YOUTUBE_API_KEY") or ""})
     r.raise_for_status()
     return r.json()
 
 
+def limpiar_canal(canal: str) -> str:
+    """Acepta el canal como sea: "@desvergueofficial", "desvergueofficial", el link
+    (youtube.com/@..., youtube.com/channel/UC...) o el ID (UC...)."""
+    import re
+    canal = (canal or "").strip().rstrip("/")
+    m = re.search(r"youtube\.com/(?:channel/)?(@?[\w.\-]+)", canal)
+    if m:
+        canal = m.group(1)
+    if canal.startswith("UC") and len(canal) == 24:
+        return canal
+    return canal if canal.startswith("@") else f"@{canal}"
+
+
 def videos_del_canal(canal: str, maximo: int = 100) -> list[dict]:
-    """[{titulo, vistas, likes, fecha}] de los últimos videos del canal."""
+    """[{titulo, vistas, likes, comentarios, fecha, id}] de los últimos videos del canal."""
+    canal = limpiar_canal(canal)
     if canal.startswith("@"):
         datos = _get("channels", part="contentDetails", forHandle=canal)
     else:
@@ -44,10 +59,12 @@ def videos_del_canal(canal: str, maximo: int = 100) -> list[dict]:
             break
     videos = []
     for k in range(0, len(ids[:maximo]), 50):
-        for v in _get("videos", part="snippet,statistics", id=",".join(ids[k:k + 50])).get("items", []):
+        for v in _get("videos", part="snippet,statistics,contentDetails", id=",".join(ids[k:k + 50])).get("items", []):
             e = v.get("statistics", {})
             videos.append({"titulo": v["snippet"]["title"], "fecha": v["snippet"]["publishedAt"][:10],
-                           "vistas": int(e.get("viewCount", 0)), "likes": int(e.get("likeCount", 0))})
+                           "vistas": int(e.get("viewCount", 0)), "likes": int(e.get("likeCount", 0)),
+                           "comentarios": int(e.get("commentCount", 0)), "id": v["id"],
+                           "duracion": v.get("contentDetails", {}).get("duration", "")})
     return videos
 
 
@@ -88,9 +105,11 @@ def actualizar(cfg: dict, historial: list[dict]) -> dict:
     except (KeyError, ValueError):
         pass
     try:
-        nuevo = calcular(historial, videos_del_canal(canal))
+        videos = videos_del_canal(canal)
+        nuevo = calcular(historial, videos)
         ARCHIVO.parent.mkdir(parents=True, exist_ok=True)
         ARCHIVO.write_text(json.dumps(nuevo, ensure_ascii=False, indent=1), encoding="utf-8")
+        guardar_reporte(cfg, reporte(videos, historial))
         logger.info(f"Estadísticas: {nuevo['videos_unidos']} videos con datos; factores {nuevo['factores']}")
         return nuevo
     except Exception as e:
@@ -98,5 +117,59 @@ def actualizar(cfg: dict, historial: list[dict]) -> dict:
         return guardado
 
 
+def guardar_reporte(cfg: dict, texto: str) -> None:
+    """El informe queda en estado/reporte_youtube.txt y en tu Drive (Fabrica de Videos/reporte canal.txt)."""
+    import shutil
+    import subprocess
+    ruta = RAIZ / "estado" / "reporte_youtube.txt"
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    ruta.write_text(texto + "\n", encoding="utf-8")
+    logger.info("Estadísticas: informe del canal\n" + texto)
+    if shutil.which("rclone"):
+        d = cfg.get("drive", {})
+        subprocess.run(["rclone", "copyto", str(ruta),
+                        f"{d.get('remoto', 'drive')}:{d.get('carpeta', 'Fabrica de Videos')}/reporte canal.txt"],
+                       capture_output=True, timeout=120)
+
+
 def leer() -> dict:
     return json.loads(ARCHIVO.read_text(encoding="utf-8")) if ARCHIVO.exists() else {}
+
+
+def reporte(videos: list[dict], historial: list[dict]) -> str:
+    """Informe en español: qué videos y qué tipo de contenido funcionan mejor en tu canal."""
+    from fabrica.mezcla import parecido
+    if not videos:
+        return "Sin videos para analizar."
+    ordenados = sorted(videos, key=lambda v: -v["vistas"])
+    total = sum(v["vistas"] for v in videos)
+    promedio = total / len(videos)
+    lineas = [f"INFORME DE TU CANAL ({len(videos)} videos, {total:,} vistas, promedio {promedio:,.0f})".replace(",", " "), ""]
+    lineas.append("LOS 10 QUE MEJOR FUNCIONARON:")
+    for v in ordenados[:10]:
+        interaccion = (v.get("likes", 0) + v.get("comentarios", 0)) / max(1, v["vistas"]) * 100
+        lineas.append(f"  {v['vistas']:>8,} vistas · {interaccion:4.1f}% interacción · {v['fecha']} · {v['titulo'][:70]}"
+                      .replace(",", " "))
+    lineas += ["", "LOS 5 QUE MENOS:"]
+    for v in ordenados[-5:]:
+        lineas.append(f"  {v['vistas']:>8,} vistas · {v['fecha']} · {v['titulo'][:70]}".replace(",", " "))
+    # Por categoría y estilo (uniendo cada video con lo que la fábrica sabe de él)
+    grupos: dict[str, dict[str, list[int]]] = {"categoria": {}, "estilo": {}, "arranque": {}}
+    for v in videos:
+        mejor = max(historial, key=lambda e: parecido(v["titulo"], e.get("titulo", "")), default=None)
+        if not mejor or parecido(v["titulo"], mejor.get("titulo", "")) < 0.6:
+            continue
+        for clave, valor in (("categoria", mejor.get("mezcla") or mejor.get("categoria")),
+                             ("estilo", mejor.get("estilo")),
+                             ("arranque", "¿Sabías…?" if str(mejor.get("arranque", "")).lower().startswith(("¿sab", "sab"))
+                              else ("pregunta" if str(mejor.get("arranque", "")).startswith("¿") else "otro"))):
+            if valor:
+                grupos[clave].setdefault(valor, []).append(v["vistas"])
+    for clave, titulo in (("categoria", "POR CATEGORÍA"), ("estilo", "POR ESTILO DE IMAGEN"),
+                          ("arranque", "POR TIPO DE GANCHO")):
+        if grupos[clave]:
+            lineas += ["", f"{titulo} (promedio de vistas):"]
+            for valor, vistas in sorted(grupos[clave].items(), key=lambda kv: -sum(kv[1]) / len(kv[1])):
+                lineas.append(f"  {sum(vistas) / len(vistas):>8,.0f} · {valor} ({len(vistas)} videos)".replace(",", " "))
+    return "\n".join(lineas)
+
