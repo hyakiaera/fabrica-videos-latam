@@ -179,11 +179,13 @@ def revisar() -> None:
     if faltan:
         logger.warning(f"Segundo canal de YouTube: faltan los secretos {', '.join(faltan)}")
         return
-    if not tipos():
-        logger.warning("Segundo canal de YouTube: falta la variable YT2_TIPOS (ej. vertical,horizontal,anuncio)")
-        return
     try:
         _acceso()
-        logger.success(f"Segundo canal de YouTube: permiso OK — subirá: {', '.join(sorted(tipos()))}")
     except Exception as e:
         logger.error(f"Segundo canal de YouTube: {e}")
+        return
+    if not tipos():
+        logger.warning("Segundo canal de YouTube: permiso OK, pero falta la variable YT2_TIPOS "
+                       "(ej. vertical,horizontal,anuncio); por ahora no sube nada")
+        return
+    logger.success(f"Segundo canal de YouTube: permiso OK — subirá: {', '.join(sorted(tipos()))}")

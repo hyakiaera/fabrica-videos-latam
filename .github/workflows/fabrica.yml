@@ -154,9 +154,9 @@ jobs:
           YT2_CLIENT_ID: ${{ secrets.YT2_CLIENT_ID }}          # segundo canal de YouTube
           YT2_CLIENT_SECRET: ${{ secrets.YT2_CLIENT_SECRET }}
           YT2_REFRESH_TOKEN: ${{ secrets.YT2_REFRESH_TOKEN }}
-          YT2_TIPOS: ${{ vars.YT2_TIPOS }}
-          YT2_PRIVACIDAD: ${{ vars.YT2_PRIVACIDAD }}
-          YT2_MAXIMO: ${{ vars.YT2_MAXIMO }}
+          YT2_TIPOS: ${{ vars.YT2_TIPOS || secrets.YT2_TIPOS }}
+          YT2_PRIVACIDAD: ${{ vars.YT2_PRIVACIDAD || secrets.YT2_PRIVACIDAD }}
+          YT2_MAXIMO: ${{ vars.YT2_MAXIMO || secrets.YT2_MAXIMO }}
           EVENTO: ${{ github.event_name }}
           CRON: ${{ github.event.schedule }}
           IN_CANTIDAD: ${{ inputs.cantidad || '1' }}
@@ -271,12 +271,17 @@ jobs:
         run: |
           git config user.name "fabrica-bot"
           git config user.email "fabrica-bot@users.noreply.github.com"
-          for f in estado/fotos_usadas.json estado/reporte_youtube.txt estado/youtube_canal2.json; do [ -f "$f" ] && git add "$f"; done; git add estado/historial.json estado/avatares.json estado/rendimiento.json 2>/dev/null || git add estado/historial.json estado/avatares.json 2>/dev/null || git add estado/historial.json 2>/dev/null || exit 0
-          git diff --cached --quiet && exit 0
-          git commit -q -m "Historial de temas"
-          # Si mientras tanto se subió otro cambio, se junta y se reintenta.
-          for intento in 1 2 3 4; do
-            git pull -q --rebase origin main && git push -q && exit 0
+          ARCHIVOS="estado/historial.json estado/avatares.json estado/rendimiento.json estado/fotos_usadas.json estado/reporte_youtube.txt estado/youtube_canal2.json"
+          # Si otra corrida guardó primero, se JUNTAN los dos historiales (nunca se pierde ninguno)
+          # y se sube encima de lo último de GitHub.
+          for intento in 1 2 3 4 5; do
+            git fetch -q origin main || { sleep $((intento * 5)); continue; }
+            python -m fabrica.fusionar_estado origin/main $ARCHIVOS
+            git reset -q origin/main
+            for f in $ARCHIVOS; do [ -f "$f" ] && git add "$f"; done
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Historial de temas"
+            git push -q origin HEAD:main && exit 0
             sleep $((intento * 5))
           done
           echo "::warning::No se pudo guardar el historial (el video sí se hizo)"

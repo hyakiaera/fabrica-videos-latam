@@ -2264,3 +2264,21 @@ class TestTextoPublicacion(unittest.TestCase):
             r = viralfinder.publicar(Path("/v.mp4"), dict(self.DATOS, tipo_video="vertical"))
         self.assertEqual(llamadas, [(["youtube", "facebook"], ""), (["instagram"], "-ig")])
         self.assertTrue(r["success"])
+
+
+class TestFusionarEstado(unittest.TestCase):
+    def test_no_pierde_ninguna_corrida(self):
+        from fabrica.fusionar_estado import fusionar
+        remoto = [{"numero": 1, "fecha": "2026-12-01T06:00", "tema": "a", "publicado": True},
+                  {"numero": 2, "fecha": "2026-12-01T07:00", "tema": "b"}]
+        local = [{"numero": 1, "fecha": "2026-12-01T06:00", "tema": "a", "publicado": False, "nota": 80},
+                 {"numero": 2, "fecha": "2026-12-01T07:30", "tema": "c"}]
+        junto = fusionar(remoto, local)
+        self.assertEqual([e["tema"] for e in junto], ["a", "b", "c"])
+        self.assertTrue(junto[0]["publicado"])
+        self.assertEqual(junto[0]["nota"], 80)
+
+    def test_fotos_y_avatares(self):
+        from fabrica.fusionar_estado import fusionar
+        self.assertEqual(fusionar({"u1": "x"}, {"u2": "y"}), {"u1": "x", "u2": "y"})
+        self.assertEqual(fusionar(["a.mp4", "b.mp4"], ["b.mp4", "c.mp4"]), ["a.mp4", "b.mp4", "c.mp4"])
