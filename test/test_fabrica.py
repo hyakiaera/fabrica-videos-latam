@@ -2213,10 +2213,10 @@ class TestViralFinderCuidado(unittest.TestCase):
         from datetime import datetime, timezone
         from fabrica import viralfinder
         ahora = datetime(2026, 12, 1, 12, 0, tzinfo=timezone.utc)
-        with mock.patch.dict("os.environ", {"VIRALFINDER_ESPERA": ""}):
+        with mock.patch.dict("os.environ", {"VIRALFINDER_ESPERA": "15-90"}):
             salida = datetime.fromisoformat(viralfinder.hora_de_salida(ahora))
         self.assertTrue(15 <= (salida - ahora).total_seconds() / 60 <= 91)
-        with mock.patch.dict("os.environ", {"VIRALFINDER_ESPERA": "0"}):
+        with mock.patch.dict("os.environ", {"VIRALFINDER_ESPERA": ""}):
             self.assertIsNone(viralfinder.hora_de_salida(ahora))
 
     def test_no_publica_shorts_del_horizontal(self):

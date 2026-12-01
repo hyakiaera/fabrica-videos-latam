@@ -449,8 +449,9 @@ video en los últimos 5 segundos (lo permite la licencia CC BY). Tu @ se cambia 
 También manda el formato
 (9:16 o 16:9) y un `clip_id` fijo: si algo se repite, tu API devuelve lo ya publicado y nunca duplica.
 
-Para que se vea como un canal cuidado y no como spam: cada video sale a una **hora al azar entre 15 y 90
-minutos** después de terminarlo (se manda programado con `publish_at`), con hashtags sin repetir (máx. 10)
+Para que se vea como un canal cuidado y no como spam: si tu página tiene el programador externo funcionando
+(`run-due` cada minuto), pon la variable `VIRALFINDER_ESPERA` = `15-90` y cada video saldrá a una **hora al azar
+entre 15 y 90 minutos** después (por defecto se publica al instante), con hashtags sin repetir (máx. 10)
 y descripción que nunca va vacía. Los **Shorts sacados del video horizontal no se publican** (solo quedan
 en Drive). Para publicar al instante, crea la variable `VIRALFINDER_ESPERA` con valor `0`.
 

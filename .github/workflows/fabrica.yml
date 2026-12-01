@@ -145,7 +145,7 @@ jobs:
           POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
           UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
           UPLOAD_POST_USERNAME: ${{ secrets.UPLOAD_POST_USERNAME }}
-          VIRALFINDER_API_KEY: ${{ secrets.VIRALFINDER_API_KEY }}   # tu API (desvergueofficial.com)
+          VIRALFINDER_API_KEY: ${{ secrets.VIRALFINDER_API_KEY || secrets.VFP_API_KEY || secrets.VIRALFINDER_KEY || secrets.VIRALFINDER }}   # tu API (desvergueofficial.com)
           VIRALFINDER_REDES: ${{ vars.VIRALFINDER_REDES }}
           VIRALFINDER_REDES_HORIZONTAL: ${{ vars.VIRALFINDER_REDES_HORIZONTAL }}
           VIRALFINDER_REDES_ANUNCIO: ${{ vars.VIRALFINDER_REDES_ANUNCIO }}

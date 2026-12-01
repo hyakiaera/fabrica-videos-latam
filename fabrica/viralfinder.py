@@ -5,8 +5,8 @@ de 10 al mes de Upload-Post. Upload-Post queda solo para X y Threads.
 
 Secreto en GitHub: VIRALFINDER_API_KEY (tu clave de PRODUCCIÓN de la página API settings).
 Variable opcional VIRALFINDER_REDES (por defecto: youtube,facebook,instagram).
-Variable opcional VIRALFINDER_ESPERA: cada video sale a una hora al azar entre 15 y 90 minutos después
-(por defecto "15-90"; "0" = publicar al instante). Los Shorts del video horizontal nunca se publican.
+Variable opcional VIRALFINDER_ESPERA: "15-90" = cada video sale a una hora al azar entre 15 y 90 minutos
+después (necesita el programador externo de tu página); por defecto "0" = al instante. Los Shorts del video horizontal nunca se publican.
 
 Reglas de tu API que se respetan aquí:
   - title máx 100, description máx 4500, hashtags máx 400, format 9:16 | 16:9, clip_id único.
@@ -100,7 +100,9 @@ def hora_de_salida(ahora=None) -> str | None:
     salgan siempre al mismo minuto como un robot. Variable VIRALFINDER_ESPERA: "15-90", o "0" = al instante."""
     import random
     from datetime import datetime, timedelta, timezone
-    rango = (os.environ.get("VIRALFINDER_ESPERA", "") or "15-90").strip()
+    # Por defecto al instante: programar necesita que tu página tenga el programador externo
+    # (run-due cada minuto) funcionando de verdad. Con él listo, pon VIRALFINDER_ESPERA = 15-90.
+    rango = (os.environ.get("VIRALFINDER_ESPERA", "") or "0").strip()
     try:
         bajo, _, alto = rango.partition("-")
         bajo, alto = int(bajo), int(alto or bajo)
