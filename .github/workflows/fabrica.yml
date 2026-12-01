@@ -154,6 +154,7 @@ jobs:
           YT2_REFRESH_TOKEN: ${{ secrets.YT2_REFRESH_TOKEN }}
           YT2_TIPOS: ${{ vars.YT2_TIPOS }}
           YT2_PRIVACIDAD: ${{ vars.YT2_PRIVACIDAD }}
+          YT2_MAXIMO: ${{ vars.YT2_MAXIMO }}
           EVENTO: ${{ github.event_name }}
           CRON: ${{ github.event.schedule }}
           IN_CANTIDAD: ${{ inputs.cantidad || '1' }}
@@ -268,7 +269,7 @@ jobs:
         run: |
           git config user.name "fabrica-bot"
           git config user.email "fabrica-bot@users.noreply.github.com"
-          git add estado/fotos_usadas.json estado/reporte_youtube.txt 2>/dev/null; git add estado/historial.json estado/avatares.json estado/rendimiento.json 2>/dev/null || git add estado/historial.json estado/avatares.json 2>/dev/null || git add estado/historial.json 2>/dev/null || exit 0
+          for f in estado/fotos_usadas.json estado/reporte_youtube.txt estado/youtube_canal2.json; do [ -f "$f" ] && git add "$f"; done; git add estado/historial.json estado/avatares.json estado/rendimiento.json 2>/dev/null || git add estado/historial.json estado/avatares.json 2>/dev/null || git add estado/historial.json 2>/dev/null || exit 0
           git diff --cached --quiet && exit 0
           git commit -q -m "Historial de temas"
           # Si mientras tanto se subió otro cambio, se junta y se reintenta.

@@ -210,6 +210,7 @@ def hacer_video(cfg: dict, tema: dict, opciones_salida: set[str]) -> Path:
                      "drive": f"{ruta_relativa}/{nombre}.mp4" if en_drive else "",
                      "hashtags": datos.get("hashtags", [])[:8], "publicado": publicado,
                      "credito_musica": datos.get("credito_musica", ""),
+                     "descripcion": (datos.get("descripcion") or "")[:1500],
                      "musica": datos.get("musica_usada", ""), "edicion": datos.get("edicion", ""),
                      "calidad": datos.get("calidad", []),
                      "arranque": re.split(r"(?<=[.!?])\s", datos.get("guion", "").strip(), maxsplit=1)[0][:120]})

@@ -137,6 +137,8 @@ def publicar(cfg: dict, entradas: list[dict], guardar) -> bool:
     resultado = salidas.publicar(cfg, video, {"titulo": mejor.get("titulo", mejor.get("tema", "")),
                                               "hashtags": mejor.get("hashtags", []),
                                               "credito_musica": mejor.get("credito_musica", ""),
+                                              "descripcion": mejor.get("descripcion", ""),
+                                              "categoria": mejor.get("categoria", ""),
                                               "numero": mejor.get("numero"), "formato_video": "9:16"})
     if temporal:
         shutil.rmtree(temporal, ignore_errors=True)

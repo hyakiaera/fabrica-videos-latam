@@ -475,7 +475,7 @@ Una sola vez (unos 15 minutos), en la computadora:
 7. Presiona **Exchange authorization code for tokens** y copia el **Refresh token**.
 8. GitHub → Secrets → New repository secret, tres secretos:
    `YT2_CLIENT_ID`, `YT2_CLIENT_SECRET`, `YT2_REFRESH_TOKEN`.
-9. Variable `YT2_TIPOS`: qué videos van a ese canal — `vertical`, `horizontal`, `anuncio`
+9. Variable `YT2_TIPOS`: qué videos van a ese canal — ej. `vertical,horizontal,anuncio`
    (puedes poner varios separados por coma). Opcional `YT2_PRIVACIDAD`: `public`, `unlisted` o `private`.
 
 Los videos se suben marcados como "contenido alterado o sintético" (lo pide YouTube para videos con IA)

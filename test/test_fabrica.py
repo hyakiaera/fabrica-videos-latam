@@ -2178,3 +2178,29 @@ class TestEstadisticasYCanal2(unittest.TestCase):
             self.assertFalse(youtube_canal2.le_toca({"tipo_video": "vertical"}))
         with mock.patch.object(youtube_canal2, "secreto", return_value=""):
             self.assertFalse(youtube_canal2.le_toca({"tipo_video": "horizontal"}))
+
+    def test_canal2_lee_la_variable_como_la_escribiste(self):
+        from fabrica import youtube_canal2
+        with mock.patch.dict("os.environ", {"YT2_TIPOS": "(vertical, horizontal, anuncio)"}):
+            self.assertEqual(youtube_canal2.tipos(), {"vertical", "horizontal", "anuncio"})
+
+    def test_canal2_video_cuidado(self):
+        from fabrica import youtube_canal2
+        with mock.patch.dict("os.environ", {"YT2_PRIVACIDAD": ""}):
+            c = youtube_canal2.cuerpo({"titulo": "T" * 120, "hashtags": ["#futbol", "futbol", "#messi"],
+                                       "categoria": "Deportes", "tipo_video": "vertical"})
+        self.assertLessEqual(len(c["snippet"]["title"]), 100)
+        self.assertEqual(c["snippet"]["categoryId"], "17")
+        self.assertEqual(c["snippet"]["tags"], ["futbol", "messi"])
+        self.assertTrue(c["snippet"]["description"])  # nunca vacía
+        self.assertEqual(c["status"]["privacyStatus"], "private")  # programado...
+        self.assertIn("publishAt", c["status"])                     # ...a una hora al azar
+        self.assertTrue(c["status"]["containsSyntheticMedia"])
+
+    def test_canal2_no_repite_y_tiene_maximo(self):
+        from datetime import datetime, timezone
+        from fabrica import youtube_canal2
+        ahora = datetime.now(timezone.utc).isoformat()
+        reg = {"subidos": [{"clave": "5|hola", "fecha": ahora}] * 4}
+        self.assertTrue(youtube_canal2.ya_subido({"numero": 5, "titulo": "Hola"}, reg))
+        self.assertEqual(youtube_canal2.subidos_hoy(reg), 4)
