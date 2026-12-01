@@ -175,3 +175,21 @@ def publicar(video: Path, datos: dict) -> dict:
     except Exception as e:
         logger.error(f"Segundo canal de YouTube: no se publicó ({e})")
         return {"success": False, "error": str(e)}
+
+
+def revisar() -> None:
+    """Al inicio de cada corrida: dice en el registro si el segundo canal está bien conectado (no sube nada)."""
+    faltan = [k for k in ("YT2_CLIENT_ID", "YT2_CLIENT_SECRET", "YT2_REFRESH_TOKEN") if not secreto(k)]
+    if len(faltan) == 3 and not tipos():
+        return
+    if faltan:
+        logger.warning(f"Segundo canal de YouTube: faltan los secretos {', '.join(faltan)}")
+        return
+    if not tipos():
+        logger.warning("Segundo canal de YouTube: falta la variable YT2_TIPOS (ej. vertical,horizontal,anuncio)")
+        return
+    try:
+        _acceso()
+        logger.success(f"Segundo canal de YouTube: permiso OK — subirá: {', '.join(sorted(tipos()))}")
+    except Exception as e:
+        logger.error(f"Segundo canal de YouTube: {e}")

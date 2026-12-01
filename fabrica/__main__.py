@@ -374,6 +374,12 @@ def main(argv=None) -> int:
     p.add_argument("--estilos", action="store_true", help="listar estilos y salir")
     p.add_argument("--config", type=Path, help="archivo de perillas (por defecto fabrica.toml)")
     args = p.parse_args(argv)
+    if not args.estilos:
+        try:
+            from fabrica import youtube_canal2
+            youtube_canal2.revisar()
+        except Exception:
+            pass
 
     if args.estilos:
         for clave, e in estilos.ESTILOS.items():
