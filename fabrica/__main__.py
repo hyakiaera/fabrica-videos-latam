@@ -199,6 +199,7 @@ def hacer_video(cfg: dict, tema: dict, opciones_salida: set[str]) -> Path:
     elif "publicar" in opciones_salida:
         datos["numero"] = numero
         datos["formato_video"] = "16:9" if horizontal else "9:16"
+        datos["tipo_video"] = "horizontal" if horizontal else ("anuncio" if tema.get("formato") == "anuncio" else "vertical")
         publicado = bool(salidas.publicar(cfg, guardado, datos).get("success"))
 
     entradas = _historial()

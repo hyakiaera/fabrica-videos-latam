@@ -35,9 +35,15 @@ def activa() -> bool:
     return bool(clave())
 
 
-def redes() -> list[str]:
-    elegidas = os.environ.get("VIRALFINDER_REDES", "").strip()
-    lista = [r.strip().lower() for r in elegidas.split(",") if r.strip()] if elegidas else list(REDES)
+# Redes por tipo de video (se cambian con las variables VIRALFINDER_REDES_<TIPO> en GitHub).
+POR_TIPO = {"vertical": "youtube,facebook,instagram", "horizontal": "youtube,facebook", "anuncio": "facebook"}
+
+
+def redes(tipo: str = "vertical") -> list[str]:
+    elegidas = (os.environ.get(f"VIRALFINDER_REDES_{tipo.upper()}", "").strip()
+                or (os.environ.get("VIRALFINDER_REDES", "").strip() if tipo == "vertical" else "")
+                or POR_TIPO.get(tipo, POR_TIPO["vertical"]))
+    lista = [r.strip().lower() for r in elegidas.split(",") if r.strip()]
     return [r for r in lista if r in REDES]
 
 
@@ -101,7 +107,7 @@ def publicar(video: Path, datos: dict, formato: str = "9:16", publicar_en: str |
     campos = {
         "title": _titulo(datos.get("titulo", "")), "description": descripcion[:4500], "hashtags": hashtags,
         "format": formato if formato in ("9:16", "16:9", "1:1") else "original", "clip_id": clip_id,
-        "targets": ",".join(redes()),
+        "targets": ",".join(redes(datos.get("tipo_video", "vertical"))),
     }
     if publicar_en:
         campos["publish_at"] = publicar_en

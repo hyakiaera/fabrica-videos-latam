@@ -436,7 +436,11 @@ Threads (y de respaldo si tu API falla).
 1. En tu página **API settings** copia tu clave de **producción**.
 2. GitHub → Settings → Secrets and variables → Actions → **New repository secret**:
    nombre `VIRALFINDER_API_KEY`, valor: tu clave.
-3. (Opcional) variable `VIRALFINDER_REDES` = `youtube,facebook` si no quieres Instagram.
+3. Redes por tipo de video (ya vienen así; se cambian con variables de GitHub):
+   - Verticales (mejor del día y los que pides): YouTube, Facebook e Instagram → `VIRALFINDER_REDES`
+   - Horizontales: YouTube y Facebook → `VIRALFINDER_REDES_HORIZONTAL`
+   - Anuncios de la mueblería: solo Facebook → `VIRALFINDER_REDES_ANUNCIO`
+   Los horizontales y anuncios nunca van a X ni Threads.
 
 **Qué videos se publican** lo sigue decidiendo `PUBLICAR` (`mejor`, `manual`, `horizontal`, `anuncios`).
 Cada video manda título (máx. 100), descripción (con el crédito de la música), hashtags, el formato

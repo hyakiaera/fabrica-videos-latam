@@ -137,11 +137,13 @@ def _publicar(cfg: dict, video: Path, datos: dict) -> dict:
         return {"success": False, "error": "sin clave"}
     if propio and propio.get("success"):
         # Esas redes ya salieron por tu API: Upload-Post solo para las demás (X, Threads...).
-        ya = set(viralfinder.redes())
+        ya = set(viralfinder.redes(datos.get("tipo_video", "vertical")))
         elegidas = os.environ.get("PLATAFORMAS", "").strip()
         resto = [x.strip().lower() for x in elegidas.split(",") if x.strip()] if elegidas \
             else p.get("plataformas", ["youtube", "facebook", "x", "threads"])
         resto = [r for r in resto if r not in ya]
+        if datos.get("tipo_video") in ("horizontal", "anuncio"):
+            resto = []  # horizontales y anuncios: SOLO las redes elegidas para ellos (nada de X ni Threads)
         if not resto:
             return propio
         os.environ["_PLATAFORMAS_RESTANTES"] = ",".join(resto)

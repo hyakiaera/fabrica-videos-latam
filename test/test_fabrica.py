@@ -2,6 +2,7 @@ import unittest
 from unittest import mock
 
 import base64
+import os
 import tempfile
 from pathlib import Path
 
@@ -2122,3 +2123,33 @@ class TestViralFinder(unittest.TestCase):
             r = salidas.publicar({}, Path("/v.mp4"), {"titulo": "T", "hashtags": []})
         self.assertTrue(r["success"])  # tu API publicó: cuenta como publicado
         self.assertTrue(all(p in ("x", "threads") for grupo in usadas for p in grupo))
+
+
+class TestRedesPorTipo(unittest.TestCase):
+    def test_redes_de_cada_tipo(self):
+        from fabrica import viralfinder
+        with mock.patch.dict("os.environ", {}, clear=False):
+            for k in ("VIRALFINDER_REDES", "VIRALFINDER_REDES_HORIZONTAL", "VIRALFINDER_REDES_ANUNCIO"):
+                os.environ.pop(k, None)
+            self.assertEqual(viralfinder.redes("vertical"), ["youtube", "facebook", "instagram"])
+            self.assertEqual(viralfinder.redes("horizontal"), ["youtube", "facebook"])
+            self.assertEqual(viralfinder.redes("anuncio"), ["facebook"])
+
+    def test_anuncio_no_va_a_x_ni_threads(self):
+        import sys, types
+        from fabrica import viralfinder
+        usadas = []
+
+        def cross(video, titulo, platforms, youtube_extra, account):
+            usadas.append(platforms)
+            return {"success": True}
+
+        falso = types.ModuleType("app.services.upload_post")
+        falso.cross_post_video = cross
+        with mock.patch.dict(sys.modules, {"app.services.upload_post": falso}), \
+             mock.patch.object(salidas, "secreto", side_effect=lambda k: "x"), \
+             mock.patch.object(viralfinder, "activa", return_value=True), \
+             mock.patch.object(viralfinder, "publicar", return_value={"success": True, "links": {"facebook": "f"}}):
+            r = salidas.publicar({}, Path("/v.mp4"), {"titulo": "T", "hashtags": [], "tipo_video": "anuncio"})
+        self.assertTrue(r["success"])
+        self.assertEqual(usadas, [])

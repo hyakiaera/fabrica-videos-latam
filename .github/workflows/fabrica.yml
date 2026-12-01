@@ -147,6 +147,8 @@ jobs:
           UPLOAD_POST_USERNAME: ${{ secrets.UPLOAD_POST_USERNAME }}
           VIRALFINDER_API_KEY: ${{ secrets.VIRALFINDER_API_KEY }}   # tu API (desvergueofficial.com)
           VIRALFINDER_REDES: ${{ vars.VIRALFINDER_REDES }}
+          VIRALFINDER_REDES_HORIZONTAL: ${{ vars.VIRALFINDER_REDES_HORIZONTAL }}
+          VIRALFINDER_REDES_ANUNCIO: ${{ vars.VIRALFINDER_REDES_ANUNCIO }}
           EVENTO: ${{ github.event_name }}
           CRON: ${{ github.event.schedule }}
           IN_CANTIDAD: ${{ inputs.cantidad || '1' }}
