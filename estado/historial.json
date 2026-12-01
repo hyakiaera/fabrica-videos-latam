@@ -3451,5 +3451,32 @@
   "edicion": "",
   "calidad": [],
   "arranque": "El 100 por ciento de los expertos usa pruebas caseras."
+ },
+ {
+  "mezcla": "deportes",
+  "numero": 160,
+  "fecha": "2026-12-01T22:36",
+  "tema": "El paro patronal y la crisis salarial que amenaza a la temporada de MLB",
+  "categoria": "deportes",
+  "estilo": "explicativo",
+  "titulo": "¿Tú aceptarías un límite salarial que podría congelar toda la temporada?",
+  "archivo": "salida/2026-12-01/deportes/el-paro-patronal-y-la-crisis-salarial-que-amenaza-a-la-tempo #160.mp4",
+  "automatico": true,
+  "nota": 68.8,
+  "drive": "2026-12-01/deportes/el-paro-patronal-y-la-crisis-salarial-que-amenaza-a-la-tempo #160.mp4",
+  "hashtags": [
+   "#MLB",
+   "#Beisbol",
+   "#ParoPatronal",
+   "#Deportes",
+   "#Noticias"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Investigations» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "El béisbol de Estados Unidos enfrenta una paralización total por una disputa sobre límites salariales. Entérate de los detalles del conflicto.",
+  "musica": "Investigations.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "¿Tú aceptarías un límite salarial que podría congelar toda la temporada?"
  }
 ]
