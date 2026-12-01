@@ -443,7 +443,10 @@ Threads (y de respaldo si tu API falla).
    Los horizontales y anuncios nunca van a X ni Threads.
 
 **Qué videos se publican** lo sigue decidiendo `PUBLICAR` (`mejor`, `manual`, `horizontal`, `anuncios`).
-Cada video manda título (máx. 100), descripción (con el crédito de la música), hashtags, el formato
+Cada publicación lleva: **título**, tu **@DESVERGUEOFFICIAL**, la **descripción** y los **hashtags** (Instagram 5,
+YouTube y Facebook 8, X 2). Sin ficha técnica y sin créditos: el crédito de la música va escrito dentro del
+video en los últimos 5 segundos (lo permite la licencia CC BY). Tu @ se cambia con la variable `MARCA_USUARIO`.
+También manda el formato
 (9:16 o 16:9) y un `clip_id` fijo: si algo se repite, tu API devuelve lo ya publicado y nunca duplica.
 
 Para que se vea como un canal cuidado y no como spam: cada video sale a una **hora al azar entre 15 y 90

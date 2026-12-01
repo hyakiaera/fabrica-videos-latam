@@ -356,14 +356,71 @@ def logo_cierre(cfg: dict) -> Path | None:
     return ruta if ruta.is_file() else None
 
 
-def poner_logo(cfg: dict, video: Path, salida: Path, titulo: str = "") -> Path:
-    """Pone el logo (si hay), tu logo grande al final del video y firma el archivo con tu marca."""
+def imagen_credito(cfg: dict, credito: str, carpeta: Path) -> Path | None:
+    """El crédito de la música (licencia CC BY) como imagen chiquita, para ponerla abajo al final."""
+    from PIL import Image, ImageDraw, ImageFont
+    from fabrica import textos
+    from fabrica.config import RAIZ
+    texto_credito = textos.credito_en_pantalla(credito)
+    if not texto_credito:
+        return None
+    ancho = ANCHOS.get(cfg.get("video", {}).get("aspecto", "9:16"), 1080)
+    tam = max(16, int(ancho * (0.016 if ancho > 1500 else 0.026)))
+    fuente = ImageFont.truetype(str(RAIZ / "resource" / "fonts" / "Montserrat-Bold.ttf"), tam)
+    borde = tam // 2
+    caja = ImageDraw.Draw(Image.new("RGBA", (1, 1))).textbbox((0, 0), texto_credito, font=fuente)
+    while caja[2] - caja[0] > ancho * 0.92 and tam > 14:  # que quepa en el ancho del video
+        tam -= 1
+        fuente = ImageFont.truetype(str(RAIZ / "resource" / "fonts" / "Montserrat-Bold.ttf"), tam)
+        caja = ImageDraw.Draw(Image.new("RGBA", (1, 1))).textbbox((0, 0), texto_credito, font=fuente)
+    img = Image.new("RGBA", (caja[2] - caja[0] + borde * 2, caja[3] - caja[1] + borde * 2), (0, 0, 0, 115))
+    ImageDraw.Draw(img).text((borde - caja[0], borde - caja[1]), texto_credito, font=fuente, fill=(255, 255, 255, 220))
+    carpeta.mkdir(parents=True, exist_ok=True)
+    ruta = carpeta / "credito_musica.png"
+    img.save(ruta)
+    return ruta
+
+
+def _filtro_credito(entrada: str, base: str, total: float, salida: str) -> str:
+    inicio = max(0.0, total - 5)
+    return f"{base}{entrada}overlay=(W-w)/2:H-h-H*0.015:enable='gte(t,{inicio:.2f})'{salida}"
+
+
+def _poner_credito(cfg: dict, video: Path, credito: str) -> Path:
+    from fabrica import efectos
+    png = imagen_credito(cfg, credito, video.parent)
+    if not png:
+        return video
+    salida = video.with_name(video.stem + "-credito.mp4")
+    subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error", "-i", str(video), "-i", str(png),
+                    "-filter_complex", _filtro_credito("[1:v]", "[0:v]", efectos.duracion(video), "[v]"),
+                    "-map", "[v]", "-map", "0:a?", "-map_metadata", "0", "-c:v", "libx264", "-preset", "veryfast",
+                    "-crf", "20", "-c:a", "copy", "-movflags", "+faststart", str(salida)], check=True, timeout=1200)
+    salida.replace(video)
+    return video
+
+
+def poner_logo(cfg: dict, video: Path, salida: Path, titulo: str = "", credito: str = "") -> Path:
+    """Pone el logo (si hay), tu logo grande al final del video, el crédito de la música en los últimos
+    segundos y firma el archivo con tu marca."""
+    hecho = _poner_logo(cfg, video, salida, titulo, credito)
+    if credito and not getattr(_poner_logo, "credito_puesto", False):
+        try:
+            _poner_credito(cfg, hecho, credito)
+            logger.info("Crédito de la música: escrito en los últimos 5 s del video")
+        except Exception as e:
+            logger.warning(f"Crédito de la música: no se pudo escribir en el video ({e})")
+    return hecho
+
+
+def _poner_logo(cfg: dict, video: Path, salida: Path, titulo: str = "", credito: str = "") -> Path:
+    _poner_logo.credito_puesto = False
     logo = obtener_logo(cfg, salida.parent)
     ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
     cierre = logo_cierre(cfg)
     if cierre:
         try:
-            return _con_cierre(cfg, video, salida, titulo, logo, cierre)
+            return _con_cierre(cfg, video, salida, titulo, logo, cierre, credito)
         except Exception as e:
             logger.warning(f"Logo de cierre: no se pudo poner ({e}); el video sale sin él")
     if not logo:
@@ -380,7 +437,8 @@ def poner_logo(cfg: dict, video: Path, salida: Path, titulo: str = "") -> Path:
     return salida
 
 
-def _con_cierre(cfg: dict, video: Path, salida: Path, titulo: str, logo: Path | None, cierre: Path) -> Path:
+def _con_cierre(cfg: dict, video: Path, salida: Path, titulo: str, logo: Path | None, cierre: Path,
+                credito: str = "") -> Path:
     """Los últimos segundos: tu logo grande al centro (debajo de la tarjeta de "Síguenos" y de la
     marquita, encima de los subtítulos), apareciendo suave. La marquita sigue igual todo el video."""
     from fabrica import efectos
@@ -408,12 +466,20 @@ def _con_cierre(cfg: dict, video: Path, salida: Path, titulo: str, logo: Path | 
     entradas += ["-loop", "1", "-t", f"{total:.2f}", "-i", str(cierre)]
     partes.append(f"[{indice}:v]scale={ancho}:-1,format=rgba,"
                   f"fade=t=in:st={inicio:.2f}:d=0.45:alpha=1[cierre]")
-    partes.append(f"{base}[cierre]overlay=(W-w)/2:H*{altura:.3f}-h/2:enable='gte(t,{inicio:.2f})':shortest=1[v]")
+    png = imagen_credito(cfg, credito, salida.parent) if credito else None
+    if png:
+        entradas += ["-loop", "1", "-t", f"{total:.2f}", "-i", str(png)]
+        partes.append(f"{base}[cierre]overlay=(W-w)/2:H*{altura:.3f}-h/2:enable='gte(t,{inicio:.2f})':shortest=1[v2]")
+        partes.append(_filtro_credito(f"[{indice + 1}:v]", "[v2]", total, "[v]"))
+    else:
+        partes.append(f"{base}[cierre]overlay=(W-w)/2:H*{altura:.3f}-h/2:enable='gte(t,{inicio:.2f})':shortest=1[v]")
+    texto_credito = bool(png)
     comando = entradas + ["-filter_complex", ";".join(partes), "-map", "[v]", "-map", "0:a?",
                           "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-c:a", "copy",
                           *firma(cfg, titulo), "-movflags", "+faststart", str(salida)]
     subprocess.run(comando, check=True, timeout=1200)
-    logger.info(f"Logo de cierre: últimos {segundos:.1f} s")
+    _poner_logo.credito_puesto = bool(texto_credito)
+    logger.info(f"Logo de cierre: últimos {segundos:.1f} s" + (" + crédito de la música" if texto_credito else ""))
     return salida
 
 

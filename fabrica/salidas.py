@@ -29,7 +29,7 @@ def ficha_texto(datos: dict, tema: dict, creditos: list[str], conteo: dict | Non
     if datos.get("musica_usada"):
         lineas += [f"MÚSICA: {datos['musica_usada']}"]
     if datos.get("credito_musica"):
-        lineas += ["", "CRÉDITO OBLIGATORIO (pégalo en la descripción al publicar):", datos["credito_musica"]]
+        lineas += ["", "CRÉDITO DE LA MÚSICA (ya va escrito dentro del video, al final):", datos["credito_musica"]]
     if datos.get("calidad"):
         lineas += [f"⚠️ NO SE PUBLICÓ (revisión automática): {'; '.join(datos['calidad'])}"]
     if datos.get("nota_gancho") is not None:
@@ -157,28 +157,16 @@ def _publicar(cfg: dict, video: Path, datos: dict) -> dict:
                                                    (secreto("UPLOAD_POST_USERNAME") or p.get("usuario", "")).strip()),
         "upload_post_enabled": True,
     }
-    titulo = f"{datos['titulo']} {' '.join(datos.get('hashtags', [])[:5])}"
-    if datos.get("credito_musica"):  # obligatorio por la licencia CC BY de la música
-        titulo += f"\n\n{datos['credito_musica']}"
-    titulo = titulo[:2000]
+    from fabrica import textos
+    titulo = textos.texto(datos, "threads")[:2000]
     elegidas = os.environ.pop("_PLATAFORMAS_RESTANTES", "") or os.environ.get("PLATAFORMAS", "").strip()
     plataformas = ([x.strip().lower() for x in elegidas.split(",") if x.strip()] if elegidas
                    else p.get("plataformas", ["youtube", "facebook", "x", "threads"]))
-    # X (Twitter) solo acepta 280 letras: va aparte, con el título corto, el crédito de la música
-    # (obligatorio) y menos hashtags.
-    corto = f"{datos['titulo']} {' '.join(datos.get('hashtags', [])[:2])}"
-    if datos.get("credito_musica"):
-        corto = f"{datos['titulo'][:90]}\n{datos['credito_musica']}"
-    corto = corto[:280]
-
-    # YouTube acepta títulos de máximo 100 letras (uno de 119 hizo fallar la publicación).
-    titulo_yt = datos["titulo"].strip()
-    if len(titulo_yt) > 100:
-        titulo_yt = titulo_yt[:100].rsplit(" ", 1)[0].rstrip(" ,.:;-")
-    extra_yt = {"selfDeclaredMadeForKids": False, "youtube_title": titulo_yt}
-    if datos.get("descripcion"):
-        extra_yt["youtube_description"] = (datos["descripcion"] + (f"\n\n{datos['credito_musica']}"
-                                                                   if datos.get("credito_musica") else ""))[:4900]
+    # X (Twitter) solo acepta 280 letras: título, tu @ y 2 hashtags.
+    corto = textos.texto(datos, "x")[:280]
+    # YouTube acepta títulos de máximo 100 letras.
+    extra_yt = {"selfDeclaredMadeForKids": False, "youtube_title": textos.titulo_youtube(datos["titulo"]),
+                "youtube_description": textos.texto(datos, "youtube")}
 
     def subir(redes):
         texto = corto if redes == ["x"] else (titulo[:500] if redes == ["threads"] else titulo)

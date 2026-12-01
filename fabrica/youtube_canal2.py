@@ -89,15 +89,9 @@ def categoria(datos: dict) -> str:
 
 
 def descripcion(datos: dict) -> str:
-    texto = (datos.get("descripcion") or "").strip()
-    if not texto:  # nunca vacía: YouTube ve mal las descripciones vacías o repetidas
-        texto = (datos.get("titulo") or "").strip()
-    etiquetas = [h if h.startswith("#") else f"#{h}" for h in datos.get("hashtags", []) if h][:5]
-    if etiquetas:
-        texto += "\n\n" + " ".join(etiquetas)
-    if datos.get("credito_musica"):
-        texto += f"\n\n{datos['credito_musica']}"
-    return texto[:4900]
+    """Título, tu @, descripción y hashtags (sin ficha técnica ni créditos: el de la música va en el video)."""
+    from fabrica import textos
+    return textos.texto(datos, "youtube")
 
 
 def hora_de_salida(ahora: datetime | None = None) -> str:

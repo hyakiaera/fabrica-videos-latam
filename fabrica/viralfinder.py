@@ -114,33 +114,43 @@ def hora_de_salida(ahora=None) -> str | None:
 
 
 def publicar(video: Path, datos: dict, formato: str = "9:16", publicar_en: str | None = None) -> dict:
-    """Publica el video. Devuelve {"success", "links", "error", ...}."""
-    if not activa():
-        return {"success": False, "error": "falta VIRALFINDER_API_KEY"}
+    """Publica el video. Instagram va aparte (acepta solo 5 hashtags); las demás redes juntas.
+    Devuelve {"success", "links", "error", ...}."""
     if datos.get("es_short_del_largo"):  # los Shorts sacados del horizontal solo se guardan en Drive
         return {"success": False, "error": "los shorts del video horizontal no se publican"}
+    todas = redes(datos.get("tipo_video", "vertical"))
+    grupos = [[r for r in todas if r != "instagram"], ["instagram"] if "instagram" in todas else []]
+    grupos = [g for g in grupos if g]
+    if not grupos:
+        return {"success": False, "error": "no hay redes elegidas"}
+    publicar_en = publicar_en or hora_de_salida()
+    resultados = [_publicar_grupo(video, datos, g, "-ig" if g == ["instagram"] and len(grupos) > 1 else "",
+                                  formato, publicar_en) for g in grupos]
+    links = {}
+    for r in resultados:
+        links.update(r.get("links") or {})
+    ok = any(r.get("success") for r in resultados)
+    return {"success": ok, "links": links, "status": next((r.get("status") for r in resultados if r.get("success")), None),
+            "error": "; ".join(r.get("error", "") for r in resultados if not r.get("success") and r.get("error")),
+            "plataformas": list(links)}
+
+
+def _publicar_grupo(video: Path, datos: dict, targets: list[str], sufijo: str, formato: str,
+                    publicar_en: str | None) -> dict:
+    if not activa():
+        return {"success": False, "error": "falta VIRALFINDER_API_KEY"}
     if Path(video).stat().st_size > 200 * 1024 * 1024:
         return {"success": False, "error": "el video pasa de 200 MB (límite de tu API)"}
-    clip_id = id_del_clip(datos, Path(video))
-    unicos, vistos = [], set()
-    for h in datos.get("hashtags", []):
-        h = h.strip() if isinstance(h, str) else ""
-        h = h if h.startswith("#") or not h else f"#{h}"
-        if h and h.lower() not in vistos:
-            vistos.add(h.lower())
-            unicos.append(h)
-    hashtags = " ".join(unicos[:10])[:400]  # pocos y sin repetir: muchos hashtags se ven como spam
-    descripcion = (datos.get("descripcion") or "").strip() or (datos.get("titulo") or "").strip()
-    if datos.get("credito_musica"):  # obligatorio por la licencia CC BY de la música
-        descripcion = f"{descripcion}\n\n{datos['credito_musica']}".strip()
+    from fabrica import textos
+    clip_id = id_del_clip(datos, Path(video)) + sufijo
+    red_texto = "instagram" if targets == ["instagram"] else ("youtube" if "youtube" in targets else (targets or ["facebook"])[0])
+    # El texto completo (título, tu @, descripción y los hashtags de esa red) va en la descripción;
+    # el campo hashtags va vacío para que no salgan repetidos.
     campos = {
-        "title": _titulo(datos.get("titulo", "")), "description": descripcion[:4500], "hashtags": hashtags,
+        "title": _titulo(datos.get("titulo", "")), "description": textos.texto(datos, red_texto)[:4500], "hashtags": "",
         "format": formato if formato in ("9:16", "16:9", "1:1") else "original", "clip_id": clip_id,
-        "targets": ",".join(redes(datos.get("tipo_video", "vertical"))),
+        "targets": ",".join(targets),
     }
-    publicar_en = publicar_en or hora_de_salida()
-    if publicar_en:
-        campos["publish_at"] = publicar_en
     logger.info(f"ViralFinder: publicando «{campos['title']}» en {campos['targets']} (clip {clip_id})")
     try:
         with open(video, "rb") as archivo:

@@ -1511,7 +1511,7 @@ class TestMusicaLibre(unittest.TestCase):
 
     def test_el_credito_va_en_la_publicacion_y_la_ficha(self):
         datos = {"titulo": "T", "guion": "g", "hashtags": ["#a"], "descripcion": "", "credito_musica": "Música: X (CC BY 4.0)"}
-        self.assertIn("CRÉDITO OBLIGATORIO", salidas.ficha_texto(datos, {"tema": "t", "categoria": "c", "fuentes": []}, []))
+        self.assertIn("CRÉDITO DE LA MÚSICA", salidas.ficha_texto(datos, {"tema": "t", "categoria": "c", "fuentes": []}, []))
 
 
 class TestStoryboardMapas(unittest.TestCase):
@@ -2064,7 +2064,8 @@ class TestViralFinder(unittest.TestCase):
         enviado = {}
 
         def post(url, headers, data, files, timeout):
-            enviado.update(url=url, data=data, auth=headers["Authorization"], archivo=files["video"][0])
+            if "instagram" != data["targets"]:  # Instagram va en otra llamada (solo 5 hashtags)
+                enviado.update(url=url, data=data, auth=headers["Authorization"], archivo=files["video"][0])
             return mock.Mock(status_code=200, json=lambda: {"ok": True, "status": "publicado",
                                                              "links": {"youtube": "https://y/1"}})
 
@@ -2078,10 +2079,11 @@ class TestViralFinder(unittest.TestCase):
         self.assertEqual(enviado["auth"], "Bearer CLAVE")
         self.assertLessEqual(len(enviado["data"]["title"]), 100)
         self.assertEqual(enviado["data"]["format"], "16:9")
-        self.assertEqual(enviado["data"]["targets"], "youtube,facebook,instagram")
+        self.assertEqual(enviado["data"]["targets"], "youtube,facebook")
         self.assertTrue(enviado["data"]["clip_id"].startswith("fabrica-0145-"))
-        self.assertIn("CC BY", enviado["data"]["description"])
-        self.assertEqual(enviado["data"]["hashtags"], "#messi #futbol")
+        self.assertNotIn("CC BY", enviado["data"]["description"])  # el crédito va dentro del video
+        self.assertIn("@DESVERGUEOFFICIAL\ndesc\n\n#messi #futbol", enviado["data"]["description"])
+        self.assertEqual(enviado["data"]["hashtags"], "")
 
     def test_mismo_video_mismo_clip_id(self):
         from fabrica import viralfinder
@@ -2099,7 +2101,7 @@ class TestViralFinder(unittest.TestCase):
              mock.patch.object(viralfinder.requests, "post", side_effect=viralfinder.requests.Timeout()) as post, \
              mock.patch.object(viralfinder, "historial", return_value=[guardado]), \
              mock.patch.object(viralfinder.time, "sleep"):
-            r = viralfinder.publicar(c / "v.mp4", datos)
+            r = viralfinder.publicar(c / "v.mp4", dict(datos, tipo_video="anuncio"))
         self.assertEqual(post.call_count, 1)
         self.assertTrue(r["success"])
         self.assertIn("facebook", r["links"])
@@ -2222,3 +2224,43 @@ class TestViralFinderCuidado(unittest.TestCase):
         with mock.patch.object(viralfinder, "activa", return_value=True):
             r = viralfinder.publicar(Path("/v.mp4"), {"titulo": "T", "es_short_del_largo": True})
         self.assertFalse(r["success"])
+
+
+class TestTextoPublicacion(unittest.TestCase):
+    DATOS = {"titulo": "Leo Messi contra Cristiano Ronaldo en la pelea por el gol 1000",
+             "descripcion": "Lionel Messi acecha a Cristiano Ronaldo en la tabla de goleadores.",
+             "hashtags": ["#Messi", "#CristianoRonaldo", "#Argentina", "#Futbol", "#Gol1000", "#Deportes", "#Soccer", "#messi"],
+             "credito_musica": "Música: «Dark Fog» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://x"}
+
+    def test_formato_como_lo_pediste(self):
+        from fabrica import textos
+        with mock.patch.dict("os.environ", {"MARCA_USUARIO": ""}):
+            t = textos.texto(self.DATOS, "facebook")
+        self.assertEqual(t, "Leo Messi contra Cristiano Ronaldo en la pelea por el gol 1000\n\n@DESVERGUEOFFICIAL\n"
+                            "Lionel Messi acecha a Cristiano Ronaldo en la tabla de goleadores.\n\n"
+                            "#Messi #CristianoRonaldo #Argentina #Futbol #Gol1000 #Deportes #Soccer")
+        self.assertNotIn("Kevin", t)
+
+    def test_instagram_5_hashtags(self):
+        from fabrica import textos
+        self.assertEqual(len(textos.hashtags(self.DATOS, "instagram")), 5)
+        self.assertLessEqual(len(textos.texto(self.DATOS, "x")), 280)
+
+    def test_credito_en_pantalla_corto(self):
+        from fabrica import textos
+        self.assertEqual(textos.credito_en_pantalla(self.DATOS["credito_musica"]),
+                         "Música: «Dark Fog» de Kevin MacLeod (incompetech.com) · CC BY 4.0")
+
+    def test_viralfinder_instagram_aparte(self):
+        from fabrica import viralfinder
+        llamadas = []
+
+        def grupo(video, datos, targets, sufijo, formato, publicar_en):
+            llamadas.append((targets, sufijo))
+            return {"success": True, "links": {t: "l" for t in targets}}
+
+        with mock.patch.object(viralfinder, "_publicar_grupo", side_effect=grupo), \
+             mock.patch.dict("os.environ", {"VIRALFINDER_REDES": "", "VIRALFINDER_REDES_VERTICAL": ""}):
+            r = viralfinder.publicar(Path("/v.mp4"), dict(self.DATOS, tipo_video="vertical"))
+        self.assertEqual(llamadas, [(["youtube", "facebook"], ""), (["instagram"], "-ig")])
+        self.assertTrue(r["success"])

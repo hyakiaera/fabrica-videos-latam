@@ -129,7 +129,8 @@ def hacer_video(cfg: dict, tema: dict, opciones_salida: set[str]) -> Path:
     crudo = efectos.agregar(cfg, crudo, datos.get("cortes", []), trabajo / "con-efectos.mp4")
     from fabrica import avatar
     crudo = avatar.agregar(cfg, crudo, datos, _slug(tema.get("categoria", "general")), trabajo, numero)
-    final = video.poner_logo(cfg, crudo, trabajo / f"{nombre}.mp4", titulo=datos.get("titulo", ""))
+    final = video.poner_logo(cfg, crudo, trabajo / f"{nombre}.mp4", titulo=datos.get("titulo", ""),
+                             credito=datos.get("credito_musica", ""))
     if tema.get("formato") == "anuncio":
         # Anuncio de la mueblería: su logo grande al inicio y al final, y la dirección todo el video.
         from fabrica import anuncios, efectos
@@ -170,9 +171,8 @@ def hacer_video(cfg: dict, tema: dict, opciones_salida: set[str]) -> Path:
     if horizontal:
         from fabrica import efectos, horizontal as hz
         capitulos = hz.capitulos_en_descripcion(datos, efectos.duracion(final))
-        if capitulos:
-            datos["descripcion"] = f"{datos.get('descripcion', '')}\n\n{capitulos}".strip()
-            ficha = salidas.ficha_texto(datos, tema, creditos, conteo)
+        if capitulos:  # quedan en la ficha; las publicaciones llevan solo título, tu @, descripción y hashtags
+            datos["capitulos"] = capitulos
     carpeta_dia = Path(cfg.get("salida", {}).get("carpeta", "salida"))
     if not carpeta_dia.is_absolute():
         carpeta_dia = config.RAIZ / carpeta_dia
