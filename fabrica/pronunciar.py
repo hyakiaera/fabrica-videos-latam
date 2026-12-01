@@ -70,8 +70,27 @@ def _aplicar(texto: str, cambios: dict[str, str]) -> str:
     return texto
 
 
+DIGITOS = ["cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve"]
+# Teléfonos: (713) 555-0123, 713-555-0123, 713.555.0123, 7135550123, +1 713 555 0123, 555-0123
+TELEFONO = re.compile(r"(?<![\w$])(?:\+?1[\s.-]?)?(?:\(\d{3}\)\s?|\d{3}[\s.-]?)?\d{3}[\s.-]\d{4}(?![\w])"
+                      r"|(?<![\w$])\d{10}(?![\w])")
+
+
+def telefonos_por_digito(texto: str) -> str:
+    """Los teléfonos se dicen número por número: 832 → "ocho, tres, dos" (no "ochocientos treinta y dos")."""
+    def decir(m):
+        numeros = re.sub(r"\D", "", m.group(0))
+        if len(numeros) == 11 and numeros.startswith("1"):
+            numeros = numeros[1:]
+        grupos = [numeros[:-7], numeros[-7:-4], numeros[-4:]] if len(numeros) > 7 else [numeros[:-4], numeros[-4:]]
+        return "... ".join(", ".join(DIGITOS[int(d)] for d in g) for g in grupos if g)
+    return TELEFONO.sub(decir, texto)
+
+
 def para_voz(texto: str, extra: dict | None = None) -> str:
-    """El texto que se lee en voz alta, con los nombres extranjeros escritos como suenan."""
+    """El texto que se lee en voz alta, con los nombres extranjeros escritos como suenan
+    y los teléfonos número por número."""
+    texto = telefonos_por_digito(texto)
     cambios = dict(DICCIONARIO)
     if isinstance(extra, dict):
         cambios.update({str(k): str(v) for k, v in extra.items() if k and v})

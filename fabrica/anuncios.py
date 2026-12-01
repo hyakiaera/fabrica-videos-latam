@@ -145,6 +145,7 @@ def tema_del_dia(cfg: dict, historial: list[dict], trabajo: Path) -> dict:
     promo = elegida["tema"] if elegida else promo_automatica(cfg, negocio, recientes)
     direccion = negocio.get("direccion") or cfg.get("anuncios", {}).get("direccion", DIRECCION)
     nombre = negocio.get("nombre") or cfg.get("anuncios", {}).get("nombre", NOMBRE)
+    telefono = negocio.get("telefono") or negocio.get("whatsapp") or cfg.get("anuncios", {}).get("telefono", "")
     datos = [f"Dirección: {direccion}"] + [f"{k}: {v}" for k, v in negocio.items() if k not in ("direccion",)]
     tema = {
         "tema": f"Anuncio {nombre or 'mueblería'}: {promo}", "categoria": "anuncio", "estilo": "realista",
@@ -153,9 +154,10 @@ def tema_del_dia(cfg: dict, historial: list[dict], trabajo: Path) -> dict:
                          f"(muebles nuevos y usados) en Houston. Promoción de hoy: {promo}. Tono de oferta, "
                          "urgencia amable y alegría; frases cortas; llamado a visitar la tienda HOY. Datos del "
                          f"negocio: {'; '.join(datos)}. Usa SOLO precios o descuentos que estén en la promoción."),
-        "obligatorio": f"Decir la dirección: {direccion}" + (f". Nombre: {nombre}" if nombre else ""),
+        "obligatorio": (f"Decir la dirección: {direccion}" + (f". Nombre: {nombre}" if nombre else "")
+                        + (f". Decir el teléfono escrito con números tal cual: {telefono}" if telefono else "")),
         "formato": "anuncio",
-        "anuncio": {"direccion": direccion, "nombre": nombre, "telefono": negocio.get("telefono", "")},
+        "anuncio": {"direccion": direccion, "nombre": nombre, "telefono": telefono},
         "_lista": elegida, "_texto_lista": texto, "_archivo_lista": archivo_txt, "fuentes": [],
     }
     if remoto:
@@ -185,8 +187,8 @@ def logo_de(fotos_propias: dict) -> Path | None:
     return logos[0] if logos else None
 
 
-def franja(texto: str, ancho: int, salida: Path) -> Path:
-    """La dirección en una franja (con ícono de ubicación) para que se vea en todo el video."""
+def franja(texto: str, ancho: int, salida: Path, color=(200, 20, 30, 235), icono: bool = True) -> Path:
+    """La dirección (o el teléfono) en una franja para que se vea en todo el video."""
     from PIL import Image, ImageDraw, ImageFont
     from fabrica.config import RAIZ
     letra = ImageFont.truetype(str(RAIZ / "resource" / "fonts" / "Montserrat-ExtraBold.ttf"), 40)
@@ -194,21 +196,25 @@ def franja(texto: str, ancho: int, salida: Path) -> Path:
     while medida[2] - medida[0] > ancho - 160 and letra.size > 22:
         letra = ImageFont.truetype(letra.path, letra.size - 2)
         medida = ImageDraw.Draw(Image.new("RGBA", (1, 1))).textbbox((0, 0), texto, font=letra)
-    w, h = medida[2] - medida[0] + 110, medida[3] - medida[1] + 36
+    izquierda = 70 if icono else 40
+    w, h = medida[2] - medida[0] + izquierda + 40, medida[3] - medida[1] + 36
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    d.rounded_rectangle([0, 0, w - 1, h - 1], h // 2, fill=(200, 20, 30, 235))
-    cx, cy = 40, h / 2  # pin de ubicación dibujado
-    d.ellipse([cx - 14, cy - 18, cx + 14, cy + 8], fill="white")
-    d.polygon([(cx - 12, cy + 2), (cx + 12, cy + 2), (cx, cy + 22)], fill="white")
-    d.ellipse([cx - 6, cy - 11, cx + 6, cy + 1], fill=(200, 20, 30))
-    d.text((70, (h - (medida[3] - medida[1])) / 2 - medida[1]), texto, font=letra, fill="white")
+    d.rounded_rectangle([0, 0, w - 1, h - 1], h // 2, fill=color)
+    if icono:
+        cx, cy = 40, h / 2  # pin de ubicación dibujado
+        d.ellipse([cx - 14, cy - 18, cx + 14, cy + 8], fill="white")
+        d.polygon([(cx - 12, cy + 2), (cx + 12, cy + 2), (cx, cy + 22)], fill="white")
+        d.ellipse([cx - 6, cy - 11, cx + 6, cy + 1], fill=color)
+    d.text((izquierda, (h - (medida[3] - medida[1])) / 2 - medida[1]), texto, font=letra, fill="white")
     img.save(salida)
     return salida
 
 
-def marcar_video(video: Path, salida: Path, direccion: str, logo: Path | None, total: float) -> Path:
-    """Tu logo grande al inicio (2.5 s) y al final (3.5 s), y la dirección en todo el video."""
+def marcar_video(video: Path, salida: Path, direccion: str, logo: Path | None, total: float,
+                 telefono: str = "") -> Path:
+    """Tu logo grande al inicio (2.5 s) y al final (3.5 s), la dirección abajo y el teléfono arriba
+    en todo el video."""
     import imageio_ffmpeg
     ff = imageio_ffmpeg.get_ffmpeg_exe()
     ancho, alto = 1080, 1920
@@ -216,13 +222,20 @@ def marcar_video(video: Path, salida: Path, direccion: str, logo: Path | None, t
     entradas = [ff, "-y", "-loglevel", "error", "-i", str(video), "-loop", "1", "-t", f"{total:.2f}", "-i", str(banda)]
     filtro = f"[0:v][1:v]overlay=(W-w)/2:H*0.875[v1]"
     final = "[v1]"
+    siguiente = 2
+    if telefono:
+        tel = franja(f"LLÁMANOS: {telefono}", ancho, salida.with_name("franja-telefono.png"),
+                     color=(20, 140, 60, 235), icono=False)
+        entradas += ["-loop", "1", "-t", f"{total:.2f}", "-i", str(tel)]
+        filtro += f";[v1][2:v]overlay=(W-w)/2:H*0.045[v1t]"
+        final, siguiente = "[v1t]", 3
     if logo:
         fin = max(0.0, total - 3.5)
         entradas += ["-loop", "1", "-t", f"{total:.2f}", "-i", str(logo)]
-        filtro += (f";[2:v]scale={int(ancho * 0.72)}:-1,format=rgba,split=2[la][lb];"
+        filtro += (f";[{siguiente}:v]scale={int(ancho * 0.72)}:-1,format=rgba,split=2[la][lb];"
                    f"[la]fade=t=out:st=2.0:d=0.5:alpha=1[logo1];"
                    f"[lb]fade=t=in:st={fin:.2f}:d=0.45:alpha=1[logo2];"
-                   f"[v1][logo1]overlay=(W-w)/2:H*0.40-h/2:enable='lt(t,2.5)'[v2];"
+                   f"{final}[logo1]overlay=(W-w)/2:H*0.40-h/2:enable='lt(t,2.5)'[v2];"
                    f"[v2][logo2]overlay=(W-w)/2:H*0.50-h/2:enable='gte(t,{fin:.2f})':shortest=1[v3]")
         final = "[v3]"
     subprocess.run(entradas + ["-filter_complex", filtro, "-map", final, "-map", "0:a?", "-c:v", "libx264",

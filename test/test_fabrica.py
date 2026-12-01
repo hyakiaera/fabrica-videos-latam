@@ -2282,3 +2282,19 @@ class TestFusionarEstado(unittest.TestCase):
         from fabrica.fusionar_estado import fusionar
         self.assertEqual(fusionar({"u1": "x"}, {"u2": "y"}), {"u1": "x", "u2": "y"})
         self.assertEqual(fusionar(["a.mp4", "b.mp4"], ["b.mp4", "c.mp4"]), ["a.mp4", "b.mp4", "c.mp4"])
+
+
+class TestTelefonoAnuncio(unittest.TestCase):
+    def test_telefono_numero_por_numero(self):
+        from fabrica.pronunciar import para_voz
+        self.assertIn("ocho, tres, dos... cinco, cinco, cinco... cero, uno, dos, tres", para_voz("Llama al (832) 555-0123"))
+        self.assertIn("$299", para_voz("Solo $299"))  # los precios se dicen normal
+        self.assertIn("catorce mil ciento nueve", para_voz("14109 S Post Oak Rd"))
+
+    def test_telefono_obligatorio_en_el_guion(self):
+        from fabrica import anuncios
+        with mock.patch.object(anuncios, "_remoto", return_value=None), \
+             mock.patch.object(anuncios, "promo_automatica", return_value="Salas en oferta"):
+            tema = anuncios.tema_del_dia({"anuncios": {"telefono": "(832) 555-0123"}}, [], Path(tempfile.mkdtemp()))
+        self.assertIn("(832) 555-0123", tema["obligatorio"])
+        self.assertEqual(tema["anuncio"]["telefono"], "(832) 555-0123")

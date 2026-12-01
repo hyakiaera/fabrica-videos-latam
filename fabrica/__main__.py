@@ -136,7 +136,8 @@ def hacer_video(cfg: dict, tema: dict, opciones_salida: set[str]) -> Path:
         from fabrica import anuncios, efectos
         try:
             final = anuncios.marcar_video(final, trabajo / f"{nombre}-anuncio.mp4", tema["anuncio"]["direccion"],
-                                          anuncios.logo_de(fotos_propias), efectos.duracion(final))
+                                          anuncios.logo_de(fotos_propias), efectos.duracion(final),
+                                          telefono=tema["anuncio"].get("telefono", ""))
         except Exception as e:
             logger.warning(f"Anuncio: no se pudo poner el logo y la dirección ({e})")
     from fabrica import calidad
