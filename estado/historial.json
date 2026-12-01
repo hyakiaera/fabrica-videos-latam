@@ -3337,5 +3337,33 @@
   "edicion": "anton_amarillo",
   "calidad": [],
   "arranque": "Si eres fan de la Selección Mexicana, esto te importa."
+ },
+ {
+  "mezcla": "",
+  "numero": 156,
+  "fecha": "2026-12-01T06:55",
+  "tema": "Cómo viaja la internet por el mundo",
+  "categoria": "tecnologia",
+  "estilo": "explicativo",
+  "titulo": "Nadie te dice que el 99% de internet viaja por el fondo del mar",
+  "archivo": "salida/2026-12-01/tecnologia/como-viaja-la-internet-por-el-mundo #156.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "2026-12-01/tecnologia/como-viaja-la-internet-por-el-mundo #156.mp4",
+  "hashtags": [
+   "#tecnologia",
+   "#internet",
+   "#cablesubmarino",
+   "#google",
+   "#ciencia",
+   "#curiosidades"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Easy Lemon» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre cómo viaja la internet por el mundo a través de cables submarinos gigantescos y cómo se reparan en el fondo del mar.",
+  "musica": "Easy Lemon.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "Nadie te dice que el 99 por ciento de internet viaja por cables bajo el mar."
  }
 ]
