@@ -3310,5 +3310,32 @@
   "edicion": "",
   "calidad": [],
   "arranque": "58 mil dólares fue el piso que tocó el Bitcoin hoy."
+ },
+ {
+  "mezcla": "deportes",
+  "numero": 155,
+  "fecha": "2026-12-01T03:59",
+  "tema": "Escándalo de dopaje sacude a la Selección Mexicana rumbo al Mundial 2026",
+  "categoria": "deportes",
+  "estilo": "comic",
+  "titulo": "¡Dopaje en la Selección Mexicana! Esto cambia todo rumbo al Mundial 2026",
+  "archivo": "salida/2026-12-01/deportes/escandalo-de-dopaje-sacude-a-la-seleccion-mexicana-rumbo-al- #155.mp4",
+  "automatico": true,
+  "nota": 82.0,
+  "drive": "2026-12-01/deportes/escandalo-de-dopaje-sacude-a-la-seleccion-mexicana-rumbo-al- #155.mp4",
+  "hashtags": [
+   "#SeleccionMexicana",
+   "#Mundial2026",
+   "#FutbolMexicano",
+   "#Dopaje",
+   "#Deportes",
+   "#Mexico"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Dreamer» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "musica": "Dreamer.mp3",
+  "edicion": "anton_amarillo",
+  "calidad": [],
+  "arranque": "Si eres fan de la Selección Mexicana, esto te importa."
  }
 ]
