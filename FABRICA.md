@@ -427,6 +427,21 @@ cero cuatro cinco* (en pantalla va escrita normal).
 - A mano: Run workflow → Tema: `anuncio`.
 - Publicarlo solo: agrega `anuncios` a PUBLICAR (ojo: se publica en las redes de DESVERGUE).
 
+## 20. Publicar con tu propia API (ViralFinder Pro)
+
+Tu página `desvergueofficial.com/viralfinderpro` publica en **YouTube, Facebook e Instagram** sin el
+límite de 10 al mes de Upload-Post. La fábrica la usa **primero**; Upload-Post queda solo para X y
+Threads (y de respaldo si tu API falla).
+
+1. En tu página **API settings** copia tu clave de **producción**.
+2. GitHub → Settings → Secrets and variables → Actions → **New repository secret**:
+   nombre `VIRALFINDER_API_KEY`, valor: tu clave.
+3. (Opcional) variable `VIRALFINDER_REDES` = `youtube,facebook` si no quieres Instagram.
+
+**Qué videos se publican** lo sigue decidiendo `PUBLICAR` (`mejor`, `manual`, `horizontal`, `anuncios`).
+Cada video manda título (máx. 100), descripción (con el crédito de la música), hashtags, el formato
+(9:16 o 16:9) y un `clip_id` fijo: si algo se repite, tu API devuelve lo ya publicado y nunca duplica.
+
 ## Recomendaciones
 
 - **Revisa cada video antes de publicarlo.** La IA se puede equivocar con cifras o nombres, y

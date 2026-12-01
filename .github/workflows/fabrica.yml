@@ -145,6 +145,8 @@ jobs:
           POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
           UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
           UPLOAD_POST_USERNAME: ${{ secrets.UPLOAD_POST_USERNAME }}
+          VIRALFINDER_API_KEY: ${{ secrets.VIRALFINDER_API_KEY }}   # tu API (desvergueofficial.com)
+          VIRALFINDER_REDES: ${{ vars.VIRALFINDER_REDES }}
           EVENTO: ${{ github.event_name }}
           CRON: ${{ github.event.schedule }}
           IN_CANTIDAD: ${{ inputs.cantidad || '1' }}

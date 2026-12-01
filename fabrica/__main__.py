@@ -197,6 +197,8 @@ def hacer_video(cfg: dict, tema: dict, opciones_salida: set[str]) -> Path:
     if "publicar" in opciones_salida and datos.get("calidad"):
         logger.warning("Publicar: este video NO se publica por la revisión: " + "; ".join(datos["calidad"]))
     elif "publicar" in opciones_salida:
+        datos["numero"] = numero
+        datos["formato_video"] = "16:9" if horizontal else "9:16"
         publicado = bool(salidas.publicar(cfg, guardado, datos).get("success"))
 
     entradas = _historial()

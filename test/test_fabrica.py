@@ -2053,3 +2053,72 @@ class TestVozYMusicaHorizontalAnuncios(unittest.TestCase):
         r = subprocess.run([ff, "-i", str(salida), "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True)
         integrado = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr)[-1])
         self.assertAlmostEqual(integrado, -30, delta=2.5)
+
+
+class TestViralFinder(unittest.TestCase):
+    def test_manda_los_campos_de_tu_api(self):
+        from fabrica import viralfinder
+        c = Path(tempfile.mkdtemp())
+        (c / "v.mp4").write_bytes(b"0" * 1000)
+        enviado = {}
+
+        def post(url, headers, data, files, timeout):
+            enviado.update(url=url, data=data, auth=headers["Authorization"], archivo=files["video"][0])
+            return mock.Mock(status_code=200, json=lambda: {"ok": True, "status": "publicado",
+                                                             "links": {"youtube": "https://y/1"}})
+
+        datos = {"titulo": "¡Messi rompe otro récord! " + "x" * 120, "descripcion": "desc", "numero": 145,
+                 "hashtags": ["#messi", "#futbol"], "credito_musica": "Música: X (CC BY 4.0)"}
+        with mock.patch.object(viralfinder, "clave", return_value="CLAVE"), \
+             mock.patch.object(viralfinder.requests, "post", side_effect=post):
+            r = viralfinder.publicar(c / "v.mp4", datos, formato="16:9")
+        self.assertTrue(r["success"])
+        self.assertTrue(enviado["url"].endswith("/viralfinderpro/api/hyakiaera/clip"))
+        self.assertEqual(enviado["auth"], "Bearer CLAVE")
+        self.assertLessEqual(len(enviado["data"]["title"]), 100)
+        self.assertEqual(enviado["data"]["format"], "16:9")
+        self.assertEqual(enviado["data"]["targets"], "youtube,facebook,instagram")
+        self.assertTrue(enviado["data"]["clip_id"].startswith("fabrica-0145-"))
+        self.assertIn("CC BY", enviado["data"]["description"])
+        self.assertEqual(enviado["data"]["hashtags"], "#messi #futbol")
+
+    def test_mismo_video_mismo_clip_id(self):
+        from fabrica import viralfinder
+        d = {"titulo": "Un título", "numero": 7}
+        self.assertEqual(viralfinder.id_del_clip(d, Path("a.mp4")), viralfinder.id_del_clip(d, Path("b.mp4")))
+
+    def test_si_se_corta_revisa_el_historial_y_no_reenvia(self):
+        from fabrica import viralfinder
+        c = Path(tempfile.mkdtemp())
+        (c / "v.mp4").write_bytes(b"0" * 1000)
+        datos = {"titulo": "Uno", "numero": 1}
+        guardado = {"clip_id": viralfinder.id_del_clip(datos, c / "v.mp4"), "status": "publicado", "ok": True,
+                    "response": {"ok": True, "links": {"facebook": "https://f/1"}}}
+        with mock.patch.object(viralfinder, "clave", return_value="K"), \
+             mock.patch.object(viralfinder.requests, "post", side_effect=viralfinder.requests.Timeout()) as post, \
+             mock.patch.object(viralfinder, "historial", return_value=[guardado]), \
+             mock.patch.object(viralfinder.time, "sleep"):
+            r = viralfinder.publicar(c / "v.mp4", datos)
+        self.assertEqual(post.call_count, 1)
+        self.assertTrue(r["success"])
+        self.assertIn("facebook", r["links"])
+
+    def test_tu_api_primero_y_upload_post_solo_para_x_y_threads(self):
+        import sys, types
+        from fabrica import viralfinder
+        usadas = []
+
+        def cross(video, titulo, platforms, youtube_extra, account):
+            usadas.append(list(platforms))
+            return {"success": False, "error": "429 Client Error"}  # sin cupo en Upload-Post
+
+        falso = types.ModuleType("app.services.upload_post")
+        falso.cross_post_video = cross
+        with mock.patch.dict(sys.modules, {"app.services.upload_post": falso}), \
+             mock.patch.object(salidas, "secreto", side_effect=lambda k: "x"), \
+             mock.patch.object(salidas, "perfil_upload_post", return_value="desvergueofficial"), \
+             mock.patch.object(viralfinder, "activa", return_value=True), \
+             mock.patch.object(viralfinder, "publicar", return_value={"success": True, "links": {"youtube": "y"}}):
+            r = salidas.publicar({}, Path("/v.mp4"), {"titulo": "T", "hashtags": []})
+        self.assertTrue(r["success"])  # tu API publicó: cuenta como publicado
+        self.assertTrue(all(p in ("x", "threads") for grupo in usadas for p in grupo))

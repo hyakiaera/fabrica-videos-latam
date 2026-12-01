@@ -1,6 +1,7 @@
 """Qué hacer con cada video terminado. Las tres opciones son independientes y
 se pueden combinar: guardar para descargar, subir a Google Drive y publicar."""
 
+import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -112,14 +113,39 @@ def perfil_upload_post(clave: str, escrito: str) -> str:
 
 
 def publicar(cfg: dict, video: Path, datos: dict) -> dict:
-    """Publica en TikTok/Instagram/YouTube Shorts con la integración Upload-Post
-    que ya trae MoneyPrinterTurbo."""
-    from app.services.upload_post import cross_post_video
+    """Publica el video. Primero con TU API (ViralFinder Pro: YouTube, Facebook, Instagram, sin
+    límite al mes); lo que falte (X, Threads) o si tu API falla, con Upload-Post. Si tu API publicó,
+    cuenta como publicado aunque Upload-Post no tenga cupo."""
+    resultado = _publicar(cfg, video, datos)
+    propio = datos.pop("_publicado_propio", None)
+    if propio and propio.get("success") and not resultado.get("success"):
+        return propio
+    return resultado
 
+
+def _publicar(cfg: dict, video: Path, datos: dict) -> dict:
+    from fabrica import viralfinder
     p = cfg.get("publicar", {})
+    propio = None
+    if viralfinder.activa():
+        propio = viralfinder.publicar(video, datos, formato=datos.get("formato_video", "9:16"))
+        datos["_publicado_propio"] = propio
     if not secreto("UPLOAD_POST_API_KEY"):
+        if propio is not None:
+            return propio
         logger.warning("Publicar: falta UPLOAD_POST_API_KEY; no se publicó")
         return {"success": False, "error": "sin clave"}
+    if propio and propio.get("success"):
+        # Esas redes ya salieron por tu API: Upload-Post solo para las demás (X, Threads...).
+        ya = set(viralfinder.redes())
+        elegidas = os.environ.get("PLATAFORMAS", "").strip()
+        resto = [x.strip().lower() for x in elegidas.split(",") if x.strip()] if elegidas \
+            else p.get("plataformas", ["youtube", "facebook", "x", "threads"])
+        resto = [r for r in resto if r not in ya]
+        if not resto:
+            return propio
+        os.environ["_PLATAFORMAS_RESTANTES"] = ",".join(resto)
+    from app.services.upload_post import cross_post_video
     cuenta = {
         "upload_post_api_key": secreto("UPLOAD_POST_API_KEY").strip(),
         "upload_post_username": perfil_upload_post(secreto("UPLOAD_POST_API_KEY").strip(),
@@ -130,8 +156,7 @@ def publicar(cfg: dict, video: Path, datos: dict) -> dict:
     if datos.get("credito_musica"):  # obligatorio por la licencia CC BY de la música
         titulo += f"\n\n{datos['credito_musica']}"
     titulo = titulo[:2000]
-    import os
-    elegidas = os.environ.get("PLATAFORMAS", "").strip()
+    elegidas = os.environ.pop("_PLATAFORMAS_RESTANTES", "") or os.environ.get("PLATAFORMAS", "").strip()
     plataformas = ([x.strip().lower() for x in elegidas.split(",") if x.strip()] if elegidas
                    else p.get("plataformas", ["youtube", "facebook", "x", "threads"]))
     # X (Twitter) solo acepta 280 letras: va aparte, con el título corto, el crédito de la música

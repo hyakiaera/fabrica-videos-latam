@@ -136,7 +136,8 @@ def publicar(cfg: dict, entradas: list[dict], guardar) -> bool:
     logger.info(f"Mejor del día: «{mejor.get('titulo', mejor.get('tema'))}» con {mejor['nota']}/100")
     resultado = salidas.publicar(cfg, video, {"titulo": mejor.get("titulo", mejor.get("tema", "")),
                                               "hashtags": mejor.get("hashtags", []),
-                                              "credito_musica": mejor.get("credito_musica", "")})
+                                              "credito_musica": mejor.get("credito_musica", ""),
+                                              "numero": mejor.get("numero"), "formato_video": "9:16"})
     if temporal:
         shutil.rmtree(temporal, ignore_errors=True)
     if resultado.get("success"):

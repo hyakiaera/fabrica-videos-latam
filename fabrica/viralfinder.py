@@ -1,0 +1,138 @@
+"""Publicar con TU propia API: ViralFinder Pro (desvergueofficial.com).
+
+Publica en YouTube, Facebook e Instagram (las redes que conectaste en tu página), sin el límite
+de 10 al mes de Upload-Post. Upload-Post queda solo para X y Threads.
+
+Secreto en GitHub: VIRALFINDER_API_KEY (tu clave de PRODUCCIÓN de la página API settings).
+Variable opcional VIRALFINDER_REDES (por defecto: youtube,facebook,instagram).
+
+Reglas de tu API que se respetan aquí:
+  - title máx 100, description máx 4500, hashtags máx 400, format 9:16 | 16:9, clip_id único.
+  - Mismo clip_id + mismo archivo devuelve lo ya publicado (no duplica): el clip_id sale del
+    número del video, así un reintento nunca publica dos veces.
+  - Si se corta la espera, se revisa el historial antes de volver a mandar nada.
+"""
+import os
+import re
+import time
+import unicodedata
+from pathlib import Path
+
+import requests
+from loguru import logger
+
+from fabrica.config import secreto
+
+BASE = "https://desvergueofficial.com/viralfinderpro/api/hyakiaera"
+REDES = ("youtube", "facebook", "instagram")
+
+
+def clave() -> str:
+    return (secreto("VIRALFINDER_API_KEY") or secreto("VFP_API_KEY") or "").strip()
+
+
+def activa() -> bool:
+    return bool(clave())
+
+
+def redes() -> list[str]:
+    elegidas = os.environ.get("VIRALFINDER_REDES", "").strip()
+    lista = [r.strip().lower() for r in elegidas.split(",") if r.strip()] if elegidas else list(REDES)
+    return [r for r in lista if r in REDES]
+
+
+def _cabeceras() -> dict:
+    return {"Authorization": f"Bearer {clave()}"}
+
+
+def ping() -> bool:
+    try:
+        r = requests.get(f"{BASE}/ping", headers=_cabeceras(), timeout=30)
+        return r.ok and r.json().get("ok") is True
+    except Exception:
+        return False
+
+
+def id_del_clip(datos: dict, video: Path) -> str:
+    """Identificador estable del clip (número del video + título): el mismo video, el mismo id."""
+    base = unicodedata.normalize("NFKD", datos.get("titulo", "")).encode("ascii", "ignore").decode().lower()
+    base = re.sub(r"[^a-z0-9]+", "-", base).strip("-")[:40] or video.stem[:40]
+    numero = datos.get("numero")
+    return f"fabrica-{int(numero):04d}-{base}" if isinstance(numero, int) else f"fabrica-{base}"
+
+
+def _titulo(texto: str) -> str:
+    texto = (texto or "Video").strip()
+    if len(texto) > 100:
+        texto = texto[:100].rsplit(" ", 1)[0].rstrip(" ,.:;-")
+    return texto
+
+
+def _resultado(respuesta: dict) -> dict:
+    links = respuesta.get("links") or (respuesta.get("response") or {}).get("links") or {}
+    ok = bool(respuesta.get("ok")) and respuesta.get("status") in ("publicado", "programado", None)
+    return {"success": ok, "status": respuesta.get("status"), "links": links,
+            "error": respuesta.get("error", ""), "plataformas": list(links)}
+
+
+def historial() -> list[dict]:
+    try:
+        r = requests.get(f"{BASE}/clips", headers=_cabeceras(), timeout=60)
+        return r.json().get("clips", []) if r.ok else []
+    except Exception:
+        return []
+
+
+def buscar(clip_id: str) -> dict | None:
+    return next((c for c in historial() if c.get("clip_id") == clip_id), None)
+
+
+def publicar(video: Path, datos: dict, formato: str = "9:16", publicar_en: str | None = None) -> dict:
+    """Publica el video. Devuelve {"success", "links", "error", ...}."""
+    if not activa():
+        return {"success": False, "error": "falta VIRALFINDER_API_KEY"}
+    if Path(video).stat().st_size > 200 * 1024 * 1024:
+        return {"success": False, "error": "el video pasa de 200 MB (límite de tu API)"}
+    clip_id = id_del_clip(datos, Path(video))
+    hashtags = " ".join(h for h in datos.get("hashtags", []) if h)[:400]
+    descripcion = (datos.get("descripcion") or "").strip()
+    if datos.get("credito_musica"):  # obligatorio por la licencia CC BY de la música
+        descripcion = f"{descripcion}\n\n{datos['credito_musica']}".strip()
+    campos = {
+        "title": _titulo(datos.get("titulo", "")), "description": descripcion[:4500], "hashtags": hashtags,
+        "format": formato if formato in ("9:16", "16:9", "1:1") else "original", "clip_id": clip_id,
+        "targets": ",".join(redes()),
+    }
+    if publicar_en:
+        campos["publish_at"] = publicar_en
+    logger.info(f"ViralFinder: publicando «{campos['title']}» en {campos['targets']} (clip {clip_id})")
+    try:
+        with open(video, "rb") as archivo:
+            r = requests.post(f"{BASE}/clip", headers=_cabeceras(), data=campos,
+                              files={"video": (Path(video).name, archivo, "video/mp4")}, timeout=1800)
+        try:
+            respuesta = r.json()
+        except ValueError:
+            respuesta = {"ok": False, "error": f"respuesta rara de tu API (HTTP {r.status_code})"}
+        if r.status_code == 409:
+            respuesta.setdefault("error", "ese clip_id ya existe con otros datos")
+    except requests.Timeout:
+        # La publicación pudo seguir en tu servidor: se revisa el historial, no se reenvía.
+        time.sleep(30)
+        guardado = buscar(clip_id)
+        if guardado:
+            logger.info("ViralFinder: se cortó la espera, pero tu historial dice que sí se procesó")
+            return _resultado(guardado)
+        return {"success": False, "error": "se agotó el tiempo; revisa tu historial antes de reenviar"}
+    except Exception as e:
+        return {"success": False, "error": f"{type(e).__name__}: {e}"}
+    resultado = _resultado(respuesta)
+    for red, r in (respuesta.get("results") or {}).items():  # una red puede fallar y las otras no
+        if isinstance(r, dict) and r.get("ok") is False:
+            logger.warning(f"ViralFinder: {red} falló ({r.get('error', 'sin detalle')})")
+    if resultado["success"]:
+        enlaces = ", ".join(f"{k}: {v}" for k, v in resultado["links"].items()) or resultado["status"]
+        logger.success(f"ViralFinder: {resultado['status']} → {enlaces}")
+    else:
+        logger.error(f"ViralFinder: no se publicó ({resultado['error'] or respuesta})")
+    return resultado
