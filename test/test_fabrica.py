@@ -2204,3 +2204,21 @@ class TestEstadisticasYCanal2(unittest.TestCase):
         reg = {"subidos": [{"clave": "5|hola", "fecha": ahora}] * 4}
         self.assertTrue(youtube_canal2.ya_subido({"numero": 5, "titulo": "Hola"}, reg))
         self.assertEqual(youtube_canal2.subidos_hoy(reg), 4)
+
+
+class TestViralFinderCuidado(unittest.TestCase):
+    def test_hora_al_azar(self):
+        from datetime import datetime, timezone
+        from fabrica import viralfinder
+        ahora = datetime(2026, 12, 1, 12, 0, tzinfo=timezone.utc)
+        with mock.patch.dict("os.environ", {"VIRALFINDER_ESPERA": ""}):
+            salida = datetime.fromisoformat(viralfinder.hora_de_salida(ahora))
+        self.assertTrue(15 <= (salida - ahora).total_seconds() / 60 <= 91)
+        with mock.patch.dict("os.environ", {"VIRALFINDER_ESPERA": "0"}):
+            self.assertIsNone(viralfinder.hora_de_salida(ahora))
+
+    def test_no_publica_shorts_del_horizontal(self):
+        from fabrica import viralfinder
+        with mock.patch.object(viralfinder, "activa", return_value=True):
+            r = viralfinder.publicar(Path("/v.mp4"), {"titulo": "T", "es_short_del_largo": True})
+        self.assertFalse(r["success"])

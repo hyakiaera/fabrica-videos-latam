@@ -149,6 +149,7 @@ jobs:
           VIRALFINDER_REDES: ${{ vars.VIRALFINDER_REDES }}
           VIRALFINDER_REDES_HORIZONTAL: ${{ vars.VIRALFINDER_REDES_HORIZONTAL }}
           VIRALFINDER_REDES_ANUNCIO: ${{ vars.VIRALFINDER_REDES_ANUNCIO }}
+          VIRALFINDER_ESPERA: ${{ vars.VIRALFINDER_ESPERA }}
           YT2_CLIENT_ID: ${{ secrets.YT2_CLIENT_ID }}          # segundo canal de YouTube
           YT2_CLIENT_SECRET: ${{ secrets.YT2_CLIENT_SECRET }}
           YT2_REFRESH_TOKEN: ${{ secrets.YT2_REFRESH_TOKEN }}

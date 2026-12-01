@@ -446,6 +446,11 @@ Threads (y de respaldo si tu API falla).
 Cada video manda título (máx. 100), descripción (con el crédito de la música), hashtags, el formato
 (9:16 o 16:9) y un `clip_id` fijo: si algo se repite, tu API devuelve lo ya publicado y nunca duplica.
 
+Para que se vea como un canal cuidado y no como spam: cada video sale a una **hora al azar entre 15 y 90
+minutos** después de terminarlo (se manda programado con `publish_at`), con hashtags sin repetir (máx. 10)
+y descripción que nunca va vacía. Los **Shorts sacados del video horizontal no se publican** (solo quedan
+en Drive). Para publicar al instante, crea la variable `VIRALFINDER_ESPERA` con valor `0`.
+
 ## 21. Estadísticas del canal y segundo canal de YouTube
 
 ### Ver qué videos funcionan mejor

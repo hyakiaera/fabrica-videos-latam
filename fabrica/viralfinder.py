@@ -5,6 +5,8 @@ de 10 al mes de Upload-Post. Upload-Post queda solo para X y Threads.
 
 Secreto en GitHub: VIRALFINDER_API_KEY (tu clave de PRODUCCIÓN de la página API settings).
 Variable opcional VIRALFINDER_REDES (por defecto: youtube,facebook,instagram).
+Variable opcional VIRALFINDER_ESPERA: cada video sale a una hora al azar entre 15 y 90 minutos después
+(por defecto "15-90"; "0" = publicar al instante). Los Shorts del video horizontal nunca se publican.
 
 Reglas de tu API que se respetan aquí:
   - title máx 100, description máx 4500, hashtags máx 400, format 9:16 | 16:9, clip_id único.
@@ -93,15 +95,42 @@ def buscar(clip_id: str) -> dict | None:
     return next((c for c in historial() if c.get("clip_id") == clip_id), None)
 
 
+def hora_de_salida(ahora=None) -> str | None:
+    """Hora de salida al azar (por defecto entre 15 y 90 minutos después), para que tus videos no
+    salgan siempre al mismo minuto como un robot. Variable VIRALFINDER_ESPERA: "15-90", o "0" = al instante."""
+    import random
+    from datetime import datetime, timedelta, timezone
+    rango = (os.environ.get("VIRALFINDER_ESPERA", "") or "15-90").strip()
+    try:
+        bajo, _, alto = rango.partition("-")
+        bajo, alto = int(bajo), int(alto or bajo)
+    except ValueError:
+        bajo, alto = 15, 90
+    if alto <= 0:
+        return None
+    ahora = ahora or datetime.now(timezone.utc)
+    salida = ahora + timedelta(minutes=random.randint(max(5, bajo), max(5, bajo, alto)), seconds=random.randint(0, 59))
+    return salida.replace(microsecond=0).isoformat()
+
+
 def publicar(video: Path, datos: dict, formato: str = "9:16", publicar_en: str | None = None) -> dict:
     """Publica el video. Devuelve {"success", "links", "error", ...}."""
     if not activa():
         return {"success": False, "error": "falta VIRALFINDER_API_KEY"}
+    if datos.get("es_short_del_largo"):  # los Shorts sacados del horizontal solo se guardan en Drive
+        return {"success": False, "error": "los shorts del video horizontal no se publican"}
     if Path(video).stat().st_size > 200 * 1024 * 1024:
         return {"success": False, "error": "el video pasa de 200 MB (límite de tu API)"}
     clip_id = id_del_clip(datos, Path(video))
-    hashtags = " ".join(h for h in datos.get("hashtags", []) if h)[:400]
-    descripcion = (datos.get("descripcion") or "").strip()
+    unicos, vistos = [], set()
+    for h in datos.get("hashtags", []):
+        h = h.strip() if isinstance(h, str) else ""
+        h = h if h.startswith("#") or not h else f"#{h}"
+        if h and h.lower() not in vistos:
+            vistos.add(h.lower())
+            unicos.append(h)
+    hashtags = " ".join(unicos[:10])[:400]  # pocos y sin repetir: muchos hashtags se ven como spam
+    descripcion = (datos.get("descripcion") or "").strip() or (datos.get("titulo") or "").strip()
     if datos.get("credito_musica"):  # obligatorio por la licencia CC BY de la música
         descripcion = f"{descripcion}\n\n{datos['credito_musica']}".strip()
     campos = {
@@ -109,6 +138,7 @@ def publicar(video: Path, datos: dict, formato: str = "9:16", publicar_en: str |
         "format": formato if formato in ("9:16", "16:9", "1:1") else "original", "clip_id": clip_id,
         "targets": ",".join(redes(datos.get("tipo_video", "vertical"))),
     }
+    publicar_en = publicar_en or hora_de_salida()
     if publicar_en:
         campos["publish_at"] = publicar_en
     logger.info(f"ViralFinder: publicando «{campos['title']}» en {campos['targets']} (clip {clip_id})")
