@@ -3563,5 +3563,33 @@
   "edicion": "verde_neon",
   "calidad": [],
   "arranque": "Renueva tu recámara hoy mismo con una oferta increíble."
+ },
+ {
+  "mezcla": "entretenimiento",
+  "numero": 164,
+  "fecha": "2026-12-02T17:27",
+  "tema": "El gran regreso de las divas a las telenovelas tras casi 10 años",
+  "categoria": "entretenimiento",
+  "estilo": "caricatura",
+  "titulo": "¡Vuelven las reinas! El gran regreso de Maite Perroni a las telenovelas",
+  "archivo": "salida/2026-12-02/entretenimiento/el-gran-regreso-de-las-divas-a-las-telenovelas-tras-casi-10- #164.mp4",
+  "automatico": true,
+  "nota": 72.0,
+  "drive": "2026-12-02/entretenimiento/el-gran-regreso-de-las-divas-a-las-telenovelas-tras-casi-10- #164.mp4",
+  "hashtags": [
+   "#MaitePerroni",
+   "#DanielaRomo",
+   "#Telenovelas",
+   "#CruzandoDestinos",
+   "#Entretenimiento",
+   "#NovelasMexicanas"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Thinking Music» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "El esperado regreso de Maite Perroni y Daniela Romo a las telenovelas tras casi diez años de ausencia. ¿Te lo vas a perder?",
+  "musica": "Thinking Music.mp3",
+  "edicion": "poppins_caja",
+  "calidad": [],
+  "arranque": "Dos grandes divas que regresan a la pantalla."
  }
 ]
