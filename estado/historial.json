@@ -3478,5 +3478,34 @@
   "edicion": "",
   "calidad": [],
   "arranque": "¿Tú aceptarías un límite salarial que podría congelar toda la temporada?"
+ },
+ {
+  "mezcla": "entretenimiento",
+  "numero": 161,
+  "fecha": "2026-12-02T11:54",
+  "tema": "Famosos latinos que casi fueron estrellas del deporte",
+  "categoria": "deportes",
+  "estilo": "comic",
+  "titulo": "Famosos latinos que casi fueron estrellas del deporte",
+  "archivo": "salida/2026-12-02/deportes/famosos-latinos-que-casi-fueron-estrellas-del-deporte #161.mp4",
+  "automatico": true,
+  "nota": 86.8,
+  "drive": "2026-12-02/deportes/famosos-latinos-que-casi-fueron-estrellas-del-deporte #161.mp4",
+  "hashtags": [
+   "#famosos",
+   "#deportes",
+   "#latinos",
+   "#curiosidades",
+   "#espectaculos",
+   "#historia",
+   "#viral"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Monkeys Spinning Monkeys» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre qué famosos latinos estuvieron muy cerca de convertirse en deportistas profesionales antes de ser famosos.",
+  "musica": "Monkeys Spinning Monkeys.mp3",
+  "edicion": "anton_amarillo",
+  "calidad": [],
+  "arranque": "Terminó aplaudido en los escenarios pero pudo estar brillando en una cancha."
  }
 ]
