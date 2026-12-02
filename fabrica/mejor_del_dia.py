@@ -108,6 +108,24 @@ def _bajar_de_drive(cfg: dict, ruta: str, destino: Path) -> Path | None:
         return None
 
 
+def _anotar_en_drive(cfg: dict, mejor: dict, resultado: dict) -> None:
+    """En la ficha del video ganador (en Drive) queda anotado dónde se publicó o qué falló."""
+    from fabrica import salidas
+    if not (mejor.get("drive") and shutil.which("rclone")):
+        return
+    ruta_txt = mejor["drive"].rsplit(".", 1)[0] + ".txt"
+    carpeta = Path(tempfile.mkdtemp(prefix="ficha-"))
+    d = cfg.get("drive", {})
+    try:
+        subprocess.run(["rclone", "copyto", f"{d.get('remoto', 'drive')}:{d.get('carpeta', 'Fabrica de Videos')}/{ruta_txt}",
+                        str(carpeta / "ficha.txt")], capture_output=True, timeout=300)
+        lineas = [f"🏆 Ganó el «mejor del día» con {mejor.get('nota')}/100."]
+        lineas += resultado.get("reporte") or ["❌ No se publicó (sin detalle)"]
+        salidas.anotar_publicacion(cfg, carpeta / "ficha.txt", lineas, ruta_txt)
+    finally:
+        shutil.rmtree(carpeta, ignore_errors=True)
+
+
 def publicar(cfg: dict, entradas: list[dict], guardar) -> bool:
     """Elige, baja de Drive y publica. `guardar(entradas)` guarda el historial marcado."""
     from fabrica import config, salidas
@@ -140,6 +158,7 @@ def publicar(cfg: dict, entradas: list[dict], guardar) -> bool:
                                               "descripcion": mejor.get("descripcion", ""),
                                               "categoria": mejor.get("categoria", ""),
                                               "numero": mejor.get("numero"), "formato_video": "9:16"})
+    _anotar_en_drive(cfg, mejor, resultado)
     if temporal:
         shutil.rmtree(temporal, ignore_errors=True)
     if resultado.get("success"):

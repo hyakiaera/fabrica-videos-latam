@@ -14,6 +14,7 @@
 
 import argparse
 import json
+import os
 import re
 import shutil
 import sys
@@ -202,6 +203,18 @@ def hacer_video(cfg: dict, tema: dict, opciones_salida: set[str]) -> Path:
         datos["formato_video"] = "16:9" if horizontal else "9:16"
         datos["tipo_video"] = "horizontal" if horizontal else ("anuncio" if tema.get("formato") == "anuncio" else "vertical")
         publicado = bool(salidas.publicar(cfg, guardado, datos).get("success"))
+    # En la ficha (el texto de información del video) queda anotado si se publicó, dónde, o por qué no.
+    if "publicar" in opciones_salida and datos.get("calidad"):
+        lineas_pub = ["❌ NO SE PUBLICÓ por la revisión automática: " + "; ".join(datos["calidad"])]
+    elif "publicar" in opciones_salida:
+        lineas_pub = datos.get("reporte_publicacion") or ["❌ No se publicó (sin detalle)"]
+    elif tema.get("automatico") and "mejor" in os.environ.get("PUBLICAR", "").lower():
+        lineas_pub = ["⏳ AÚN NO SE PUBLICA: es automático y compite por el «mejor del día».",
+                      "   Si gana, aquí se anotará dónde salió."]
+    else:
+        lineas_pub = ["⏸ NO SE PUBLICA: tu variable PUBLICAR no incluye este tipo de video."]
+    salidas.anotar_publicacion(cfg, carpeta_dia / f"{nombre}.txt", lineas_pub,
+                               f"{ruta_relativa}/{nombre}.txt" if en_drive else None)
 
     entradas = _historial()
     entradas.append({"mezcla": tema.get("mezcla", ""), "numero": numero, "fecha": datetime.now().isoformat(timespec="minutes"), "tema": tema["tema"],

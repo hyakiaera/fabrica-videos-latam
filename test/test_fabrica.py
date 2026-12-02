@@ -2301,3 +2301,33 @@ class TestTelefonoAnuncio(unittest.TestCase):
             tema = anuncios.tema_del_dia({"anuncios": {"telefono": "(832) 555-0123"}}, [], Path(tempfile.mkdtemp()))
         self.assertIn("(832) 555-0123", tema["obligatorio"])
         self.assertEqual(tema["anuncio"]["telefono"], "(832) 555-0123")
+
+
+class TestReportePublicacion(unittest.TestCase):
+    def test_dice_donde_salio_y_que_fallo(self):
+        from fabrica import viralfinder
+        propio = {"success": True, "links": {"youtube": "https://y/1", "facebook": "https://f/1"},
+                  "fallos": {"instagram": "token vencido"}}
+        up = [(["x"], {"success": False, "error": "429 Too Many"})]
+        with mock.patch.object(viralfinder, "activa", return_value=True), \
+             mock.patch.dict("os.environ", {"VIRALFINDER_REDES": "", "VIRALFINDER_REDES_VERTICAL": ""}):
+            lineas = salidas.reporte_publicacion({"tipo_video": "vertical"}, propio, up,
+                                                 {"success": True, "links": {"youtube_2": "https://y/2"}})
+        texto = "\n".join(lineas)
+        self.assertIn("✅ YouTube: https://y/1", texto)
+        self.assertIn("❌ Instagram: token vencido", texto)
+        self.assertIn("10 publicaciones gratis", texto)
+        self.assertIn("✅ YouTube 2º canal: https://y/2", texto)
+
+    def test_sin_clave_lo_dice(self):
+        from fabrica import viralfinder
+        with mock.patch.object(viralfinder, "activa", return_value=False):
+            self.assertIn("VIRALFINDER_API_KEY", salidas.reporte_publicacion({}, None, [], None)[0])
+
+    def test_se_anota_en_la_ficha(self):
+        ficha = Path(tempfile.mkdtemp()) / "v.txt"
+        ficha.write_text("TÍTULO:\nT\n", encoding="utf-8")
+        salidas.anotar_publicacion({}, ficha, ["✅ Facebook: https://f/1"])
+        texto = ficha.read_text(encoding="utf-8")
+        self.assertIn("PUBLICACIÓN (", texto)
+        self.assertIn("✅ Facebook: https://f/1", texto)

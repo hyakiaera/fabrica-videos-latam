@@ -144,13 +144,17 @@ def publicar(video: Path, datos: dict, formato: str = "9:16", publicar_en: str |
         logger.warning("ViralFinder: tu página no despertó a tiempo; se intenta publicar igual")
     resultados = [_publicar_grupo(video, datos, g, "-ig" if g == ["instagram"] and len(grupos) > 1 else "",
                                   formato, publicar_en) for g in grupos]
-    links = {}
-    for r in resultados:
+    links, fallos = {}, {}
+    for g, r in zip(grupos, resultados):
         links.update(r.get("links") or {})
+        fallos.update(r.get("fallos") or {})
+        if not r.get("success"):
+            for red in g:
+                fallos.setdefault(red, r.get("error") or "no se publicó")
     ok = any(r.get("success") for r in resultados)
     return {"success": ok, "links": links, "status": next((r.get("status") for r in resultados if r.get("success")), None),
             "error": "; ".join(r.get("error", "") for r in resultados if not r.get("success") and r.get("error")),
-            "plataformas": list(links)}
+            "plataformas": list(links), "fallos": fallos}
 
 
 def _publicar_grupo(video: Path, datos: dict, targets: list[str], sufijo: str, formato: str,
@@ -191,8 +195,11 @@ def _publicar_grupo(video: Path, datos: dict, targets: list[str], sufijo: str, f
     except Exception as e:
         return {"success": False, "error": f"{type(e).__name__}: {e}"}
     resultado = _resultado(respuesta)
+    nombres = {"yt": "youtube", "fb": "facebook", "ig": "instagram"}
+    resultado["fallos"] = {}
     for red, r in (respuesta.get("results") or {}).items():  # una red puede fallar y las otras no
         if isinstance(r, dict) and r.get("ok") is False:
+            resultado["fallos"][nombres.get(red, red)] = str(r.get("error", "sin detalle"))[:200]
             logger.warning(f"ViralFinder: {red} falló ({r.get('error', 'sin detalle')})")
     if resultado["success"]:
         enlaces = ", ".join(f"{k}: {v}" for k, v in resultado["links"].items()) or resultado["status"]

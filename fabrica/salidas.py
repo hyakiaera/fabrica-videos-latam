@@ -116,14 +116,85 @@ def publicar(cfg: dict, video: Path, datos: dict) -> dict:
     """Publica el video. Primero con TU API (ViralFinder Pro: YouTube, Facebook, Instagram, sin
     límite al mes); lo que falte (X, Threads) o si tu API falla, con Upload-Post. Si tu API publicó,
     cuenta como publicado aunque Upload-Post no tenga cupo."""
+    datos["_upload_post"] = []
     resultado = _publicar(cfg, video, datos)
     from fabrica import youtube_canal2
+    canal2 = None
     if youtube_canal2.le_toca(datos):  # además, tu segundo canal de YouTube (si este tipo de video le toca)
-        youtube_canal2.publicar(video, datos)
+        canal2 = youtube_canal2.publicar(video, datos)
+    datos["reporte_publicacion"] = reporte_publicacion(datos, datos.get("_publicado_propio"),
+                                                       datos.pop("_upload_post", []), canal2)
     propio = datos.pop("_publicado_propio", None)
     if propio and propio.get("success") and not resultado.get("success"):
-        return propio
+        resultado = propio
+    resultado = dict(resultado or {})
+    resultado["reporte"] = datos["reporte_publicacion"]
     return resultado
+
+
+NOMBRES_REDES = {"youtube": "YouTube", "facebook": "Facebook", "instagram": "Instagram", "x": "X", "threads": "Threads"}
+
+
+def reporte_publicacion(datos: dict, propio: dict | None, upload_post: list, canal2: dict | None) -> list[str]:
+    """Una línea por red: ✅ dónde salió (con el link) o ❌ por qué no."""
+    from fabrica import viralfinder
+    lineas = []
+    tipo = datos.get("tipo_video", "vertical")
+    if viralfinder.activa():
+        propio = propio or {}
+        links, fallos = propio.get("links") or {}, propio.get("fallos") or {}
+        for red in viralfinder.redes(tipo):
+            nombre = NOMBRES_REDES.get(red, red)
+            if links.get(red):
+                lineas.append(f"✅ {nombre}: {links[red]}")
+            elif propio.get("success") and not fallos.get(red):
+                lineas.append(f"✅ {nombre}: publicado")
+            else:
+                lineas.append(f"❌ {nombre}: {fallos.get(red) or propio.get('error') or 'no se publicó'}")
+    else:
+        lineas.append("❌ Tu API (ViralFinder): falta el secreto VIRALFINDER_API_KEY en GitHub")
+    for redes, r in upload_post:
+        nombres = ", ".join(NOMBRES_REDES.get(x, x) for x in redes)
+        error = str(r.get("error", ""))
+        if r.get("success"):
+            lineas.append(f"✅ {nombres} (Upload-Post): publicado")
+        elif "429" in error:
+            lineas.append(f"❌ {nombres} (Upload-Post): se acabaron las 10 publicaciones gratis del mes")
+        else:
+            lineas.append(f"❌ {nombres} (Upload-Post): {error[:200] or 'no se publicó'}")
+    if canal2 is not None:
+        enlaces = canal2.get("links") or {}
+        if canal2.get("success"):
+            lineas.append(f"✅ YouTube 2º canal: {enlaces.get('youtube_2') or 'ya estaba subido'}")
+        else:
+            lineas.append(f"❌ YouTube 2º canal: {canal2.get('error') or 'no se publicó'}")
+    return lineas
+
+
+def anotar_publicacion(cfg: dict, ficha: Path, lineas: list[str], ruta_drive: str | None = None) -> None:
+    """Agrega al final de la ficha (texto de información del video) qué pasó al publicar, y la
+    vuelve a subir a Drive para que lo veas ahí."""
+    from datetime import datetime
+    try:
+        from zoneinfo import ZoneInfo
+        ahora = datetime.now(ZoneInfo("America/Chicago"))
+    except Exception:
+        ahora = datetime.now()
+    hora = ahora.strftime("%d/%m/%Y %I:%M %p").lower()
+    bloque = "\n".join(["", "=" * 40, f"PUBLICACIÓN ({hora}, hora de Houston):", *lineas, "=" * 40, ""])
+    try:
+        texto = ficha.read_text(encoding="utf-8") if ficha.exists() else ""
+        ficha.write_text(texto.rstrip() + "\n" + bloque, encoding="utf-8")
+    except Exception as e:
+        logger.warning(f"Ficha: no se pudo anotar la publicación ({e})")
+        return
+    if ruta_drive and shutil.which("rclone"):
+        d = cfg.get("drive", {})
+        destino = f"{d.get('remoto', 'drive')}:{d.get('carpeta', 'Fabrica de Videos')}/{ruta_drive}"
+        try:
+            subprocess.run(["rclone", "copyto", str(ficha), destino], check=True, timeout=300)
+        except Exception as e:
+            logger.warning(f"Ficha: no se pudo actualizar en Drive ({e})")
 
 
 def _publicar(cfg: dict, video: Path, datos: dict) -> dict:
@@ -170,7 +241,9 @@ def _publicar(cfg: dict, video: Path, datos: dict) -> dict:
 
     def subir(redes):
         texto = corto if redes == ["x"] else (titulo[:500] if redes == ["threads"] else titulo)
-        return cross_post_video(str(video), texto, platforms=redes, youtube_extra=extra_yt, account=cuenta)
+        r = cross_post_video(str(video), texto, platforms=redes, youtube_extra=extra_yt, account=cuenta)
+        datos.setdefault("_upload_post", []).append((list(redes), r if isinstance(r, dict) else {}))
+        return r
 
     if "x" in plataformas and len(plataformas) > 1:
         otras = [r for r in plataformas if r != "x"]
