@@ -180,7 +180,7 @@ jobs:
           ANIMAR: ${{ vars.ANIMAR }}
           EFECTOS: ${{ vars.EFECTOS }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
-          YOUTUBE_CANAL: ${{ vars.YOUTUBE_CANAL }}
+          YOUTUBE_CANAL: ${{ vars.YOUTUBE_CANAL || secrets.YOUTUBE_CANAL || secrets.YOUTUBE_CANA || vars.YOUTUBE_CANA }}
         run: |
           cp config.example.toml config.toml
           MARCA=()
