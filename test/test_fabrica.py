@@ -2072,6 +2072,7 @@ class TestViralFinder(unittest.TestCase):
         datos = {"titulo": "¡Messi rompe otro récord! " + "x" * 120, "descripcion": "desc", "numero": 145,
                  "hashtags": ["#messi", "#futbol"], "credito_musica": "Música: X (CC BY 4.0)"}
         with mock.patch.object(viralfinder, "clave", return_value="CLAVE"), \
+             mock.patch.object(viralfinder, "despertar", return_value=True), \
              mock.patch.object(viralfinder.requests, "post", side_effect=post):
             r = viralfinder.publicar(c / "v.mp4", datos, formato="16:9")
         self.assertTrue(r["success"])
@@ -2098,6 +2099,7 @@ class TestViralFinder(unittest.TestCase):
         guardado = {"clip_id": viralfinder.id_del_clip(datos, c / "v.mp4"), "status": "publicado", "ok": True,
                     "response": {"ok": True, "links": {"facebook": "https://f/1"}}}
         with mock.patch.object(viralfinder, "clave", return_value="K"), \
+             mock.patch.object(viralfinder, "despertar", return_value=True), \
              mock.patch.object(viralfinder.requests, "post", side_effect=viralfinder.requests.Timeout()) as post, \
              mock.patch.object(viralfinder, "historial", return_value=[guardado]), \
              mock.patch.object(viralfinder.time, "sleep"):
@@ -2260,6 +2262,7 @@ class TestTextoPublicacion(unittest.TestCase):
             return {"success": True, "links": {t: "l" for t in targets}}
 
         with mock.patch.object(viralfinder, "_publicar_grupo", side_effect=grupo), \
+             mock.patch.object(viralfinder, "despertar", return_value=True), \
              mock.patch.dict("os.environ", {"VIRALFINDER_REDES": "", "VIRALFINDER_REDES_VERTICAL": ""}):
             r = viralfinder.publicar(Path("/v.mp4"), dict(self.DATOS, tipo_video="vertical"))
         self.assertEqual(llamadas, [(["youtube", "facebook"], ""), (["instagram"], "-ig")])

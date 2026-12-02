@@ -61,6 +61,20 @@ def ping() -> bool:
         return False
 
 
+def despertar(intentos: int = 4) -> bool:
+    """Toca la puerta de tu página SOLO cuando hay algo que publicar (Replit la duerme si nadie
+    la visita; la primera visita la despierta y puede tardar un poco). Nada de tenerla despierta siempre."""
+    for intento in range(intentos):
+        try:
+            r = requests.get(f"{BASE}/ping", headers=_cabeceras(), timeout=90)
+            if r.ok:
+                return True
+        except Exception:
+            pass
+        time.sleep(15 * (intento + 1))
+    return False
+
+
 def id_del_clip(datos: dict, video: Path) -> str:
     """Identificador estable del clip (número del video + título): el mismo video, el mismo id."""
     base = unicodedata.normalize("NFKD", datos.get("titulo", "")).encode("ascii", "ignore").decode().lower()
@@ -126,6 +140,8 @@ def publicar(video: Path, datos: dict, formato: str = "9:16", publicar_en: str |
     if not grupos:
         return {"success": False, "error": "no hay redes elegidas"}
     publicar_en = publicar_en or hora_de_salida()
+    if activa() and not despertar():
+        logger.warning("ViralFinder: tu página no despertó a tiempo; se intenta publicar igual")
     resultados = [_publicar_grupo(video, datos, g, "-ig" if g == ["instagram"] and len(grupos) > 1 else "",
                                   formato, publicar_en) for g in grupos]
     links = {}
