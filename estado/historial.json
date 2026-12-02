@@ -3535,5 +3535,33 @@
   "edicion": "caja_negra",
   "calidad": [],
   "arranque": "Esta serie cambia el catálogo de Netflix."
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 163,
+  "fecha": "2026-12-02T16:04",
+  "tema": "Anuncio Mueblería (Resale Furniture ): recamaras nuevas completa 7 pc mas colchon ortepedigo de las mejores marcas (algunas marcas famosas)",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "Recámara 7 piezas más colchón ortopédico en Houston",
+  "archivo": "salida/anuncios muebleria/2026-12-02/anuncio-muebleria-resale-furniture-recamaras-nuevas-completa #163.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-12-02/anuncio-muebleria-resale-furniture-recamaras-nuevas-completa #163.mp4",
+  "hashtags": [
+   "#ResaleFurniture",
+   "#Houston",
+   "#Recamaras",
+   "#Colchones",
+   "#MueblesHouston",
+   "#Oferta"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Long Note Two» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Aprovecha la promoción de hoy en Mueblería Resale Furniture. Recámara nueva completa de 7 piezas más colchón ortopédico. Visítanos en Houston.",
+  "musica": "Long Note Two-28lufs.mp3",
+  "edicion": "verde_neon",
+  "calidad": [],
+  "arranque": "Renueva tu recámara hoy mismo con una oferta increíble."
  }
 ]
