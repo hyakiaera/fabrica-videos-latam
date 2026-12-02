@@ -181,6 +181,7 @@ jobs:
           EFECTOS: ${{ vars.EFECTOS }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           YOUTUBE_CANAL: ${{ vars.YOUTUBE_CANAL || secrets.YOUTUBE_CANAL || secrets.YOUTUBE_CANA || vars.YOUTUBE_CANA }}
+          YOUTUBE_CANAL2: ${{ vars.YOUTUBE_CANAL2 || secrets.YOUTUBE_CANAL2 }}
         run: |
           cp config.example.toml config.toml
           MARCA=()
@@ -271,7 +272,7 @@ jobs:
         run: |
           git config user.name "fabrica-bot"
           git config user.email "fabrica-bot@users.noreply.github.com"
-          ARCHIVOS="estado/historial.json estado/avatares.json estado/rendimiento.json estado/fotos_usadas.json estado/reporte_youtube.txt estado/youtube_canal2.json"
+          ARCHIVOS="estado/historial.json estado/avatares.json estado/rendimiento.json estado/fotos_usadas.json estado/reporte_youtube.txt estado/reporte_youtube_2.txt estado/youtube_canal2.json"
           # Si otra corrida guardó primero, se JUNTAN los dos historiales (nunca se pierde ninguno)
           # y se sube encima de lo último de GitHub.
           for intento in 1 2 3 4 5; do

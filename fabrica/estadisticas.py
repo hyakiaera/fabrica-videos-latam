@@ -97,13 +97,21 @@ def actualizar(cfg: dict, historial: list[dict]) -> dict:
     import os
     guardado = json.loads(ARCHIVO.read_text(encoding="utf-8")) if ARCHIVO.exists() else {}
     canal = os.environ.get("YOUTUBE_CANAL", "").strip() or cfg.get("estadisticas", {}).get("canal", "")
-    if not (secreto("YOUTUBE_API_KEY") and canal):
+    canal2 = os.environ.get("YOUTUBE_CANAL2", "").strip()
+    if not (secreto("YOUTUBE_API_KEY") and (canal or canal2)):
         return guardado
     try:
         if guardado and datetime.fromisoformat(guardado["fecha"]) > datetime.now() - timedelta(hours=20):
             return guardado
     except (KeyError, ValueError):
         pass
+    if canal2:  # tu segundo canal: solo el informe (no cambia la mezcla de temas del principal)
+        try:
+            guardar_reporte(cfg, reporte(videos_del_canal(canal2), historial), segundo=True)
+        except Exception as e:
+            logger.warning(f"Estadísticas: no se pudo leer tu segundo canal ({e})")
+    if not canal:
+        return guardado
     try:
         videos = videos_del_canal(canal)
         nuevo = calcular(historial, videos)
@@ -117,18 +125,19 @@ def actualizar(cfg: dict, historial: list[dict]) -> dict:
         return guardado
 
 
-def guardar_reporte(cfg: dict, texto: str) -> None:
-    """El informe queda en estado/reporte_youtube.txt y en tu Drive (Fabrica de Videos/reporte canal.txt)."""
+def guardar_reporte(cfg: dict, texto: str, segundo: bool = False) -> None:
+    """El informe queda en estado/reporte_youtube.txt y en tu Drive (Fabrica de Videos/reporte canal.txt);
+    el del segundo canal en reporte_youtube_2.txt y 'reporte canal 2.txt'."""
     import shutil
     import subprocess
-    ruta = RAIZ / "estado" / "reporte_youtube.txt"
+    ruta = RAIZ / "estado" / ("reporte_youtube_2.txt" if segundo else "reporte_youtube.txt")
     ruta.parent.mkdir(parents=True, exist_ok=True)
     ruta.write_text(texto + "\n", encoding="utf-8")
-    logger.info("Estadísticas: informe del canal\n" + texto)
+    logger.info(f"Estadísticas: informe del {'segundo canal' if segundo else 'canal'}\n" + texto)
     if shutil.which("rclone"):
         d = cfg.get("drive", {})
         subprocess.run(["rclone", "copyto", str(ruta),
-                        f"{d.get('remoto', 'drive')}:{d.get('carpeta', 'Fabrica de Videos')}/reporte canal.txt"],
+                        f"{d.get('remoto', 'drive')}:{d.get('carpeta', 'Fabrica de Videos')}/reporte canal{' 2' if segundo else ''}.txt"],
                        capture_output=True, timeout=120)
 
 
