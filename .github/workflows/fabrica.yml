@@ -5,15 +5,15 @@ on:
     # Hora de México (UTC-6). 1 video por ronda.
     # Lunes a viernes: 7am, 12pm, 4pm y 10pm (4 videos)
     # Sábado y domingo: 7am, 11am, 3pm, 7pm y 10pm (5 videos)
-    - cron: "5 13 * * *"      # 7am todos los días
-    - cron: "5 16 * * *"      # 10am todos los días: video largo HORIZONTAL (tu lista "videos horizontales info")
+    - cron: "17 13 * * *"      # 7am todos los días
+    - cron: "17 16 * * *"      # 10am todos los días: video largo HORIZONTAL (tu lista "videos horizontales info")
     - cron: "35 19 * * *"     # 1:35pm todos los días: ANUNCIO de la mueblería (carpeta "muebleria anuncios")
-    - cron: "5 4 * * *"       # 10pm todos los días (en UTC ya es el día siguiente)
-    - cron: "5 18 * * 1-5"    # 12pm lunes a viernes
-    - cron: "5 22 * * 1-5"    # 4pm lunes a viernes
-    - cron: "5 17 * * 0,6"    # 11am sábado y domingo
-    - cron: "5 21 * * 0,6"    # 3pm sábado y domingo
-    - cron: "5 1 * * 0,1"     # 7pm sábado y domingo (en UTC ya es domingo y lunes)
+    - cron: "17 4 * * *"       # 10pm todos los días (en UTC ya es el día siguiente)
+    - cron: "17 18 * * 1-5"    # 12pm lunes a viernes
+    - cron: "17 22 * * 1-5"    # 4pm lunes a viernes
+    - cron: "17 17 * * 0,6"    # 11am sábado y domingo
+    - cron: "17 21 * * 0,6"    # 3pm sábado y domingo
+    - cron: "17 1 * * 0,1"     # 7pm sábado y domingo (en UTC ya es domingo y lunes)
   workflow_dispatch:
     inputs:
       cantidad:
@@ -205,8 +205,10 @@ jobs:
           if [ "$PUB" = "si" ]; then SALIDAS="$SALIDAS,publicar"; fi
           if [[ ",$PUB," == *,manual,* ]] && [ "$EVENTO" = "workflow_dispatch" ]; then SALIDAS="$SALIDAS,publicar"; fi
           ARGS=(--salidas "$SALIDAS" --cantidad "$IN_CANTIDAD" --estilo "$IN_ESTILO" --duracion "$IN_DURACION" --avatar "$IN_AVATAR")
-          # La ronda de las 10pm (la última del día) publica el mejor de las últimas 24 horas.
-          if [[ ",$PUB," == *,mejor,* ]] && [ "$CRON" = "5 4 * * *" ]; then ARGS+=(--publicar-mejor); fi
+          # Desde las 4pm (hora de Houston) cualquier ronda automática publica el mejor de las últimas
+          # 24 horas si hoy todavía no salió ninguno (GitHub a veces se salta o atrasa la de las 10pm).
+          HORA_HOUSTON=$(TZ=America/Chicago date +%-H)
+          if [[ ",$PUB," == *,mejor,* ]] && [ -n "$CRON" ] && { [ "$HORA_HOUSTON" -ge 16 ] || [ "$HORA_HOUSTON" -lt 6 ]; }; then ARGS+=(--publicar-mejor); fi
           if [ -n "$IN_TEMA" ]; then ARGS+=(--tema "$IN_TEMA"); fi
           if [ -n "$IN_DETALLES" ]; then ARGS+=(--detalles "$IN_DETALLES"); fi
           # Si pegaste el link de tu modelo en el formulario, se usa tu voz aunque la casilla diga hombre.
@@ -232,7 +234,7 @@ jobs:
             exit $?
           fi
           # Video largo horizontal: la ronda de las 10am, o a mano escribiendo "horizontal" en Tema.
-          if [ "$CRON" = "5 16 * * *" ] || [ "$(echo "$IN_TEMA" | tr '[:upper:]' '[:lower:]' | xargs)" = "horizontal" ]; then
+          if [ "$CRON" = "17 16 * * *" ] || [ "$(echo "$IN_TEMA" | tr '[:upper:]' '[:lower:]' | xargs)" = "horizontal" ]; then
             SAL_H="descargar,drive"
             if [[ ",$PUB," == *,horizontal,* ]] || [ "$PUB" = "si" ]; then SAL_H="$SAL_H,publicar"; fi
             if [ "$EVENTO" = "workflow_dispatch" ] && [[ ",$PUB," == *,manual,* ]]; then SAL_H="$SAL_H,publicar"; fi
