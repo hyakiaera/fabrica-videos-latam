@@ -3591,5 +3591,35 @@
   "edicion": "poppins_caja",
   "calidad": [],
   "arranque": "Dos grandes divas que regresan a la pantalla."
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 165,
+  "fecha": "2026-12-03T20:41",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡Llegó mercancía nueva y tenemos usados como nuevos! Salas, recámaras y comedores con precios que no vas a creer, ven a verlos y aparta el tuyo hoy mismo.",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¡MERCANCÍA NUEVA! Salas, recámaras y comedores en Mueblería (Resale Furniture )",
+  "archivo": "salida/anuncios muebleria/2026-12-03/anuncio-muebleria-resale-furniture-llego-mercancia-nueva-y-t #165.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-12-03/anuncio-muebleria-resale-furniture-llego-mercancia-nueva-y-t #165.mp4",
+  "hashtags": [
+   "#muebleria",
+   "#resalefurniture",
+   "#houston",
+   "#muebles",
+   "#salas",
+   "#recamaras",
+   "#comedores",
+   "#ofertas"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Dark Fog» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "¡Llegó mercancía nueva y usados como nuevos! Salas, recámaras y comedores increíbles en Mueblería (Resale Furniture ) en Houston.",
+  "musica": "misterio-28lufs.mp3",
+  "edicion": "caja_roja",
+  "calidad": [],
+  "arranque": "Buscas muebles increíbles y creíste que gastarías una fortuna."
  }
 ]
