@@ -174,7 +174,7 @@ def hacer_video(cfg: dict, tema: dict, opciones_salida: set[str]) -> Path:
         from fabrica import efectos, horizontal as hz
         capitulos = hz.capitulos_en_descripcion(datos, efectos.duracion(final))
         if capitulos:  # quedan en la ficha; las publicaciones llevan solo título, tu @, descripción y hashtags
-            datos["capitulos"] = capitulos
+            datos["capitulos_texto"] = capitulos
     carpeta_dia = Path(cfg.get("salida", {}).get("carpeta", "salida"))
     if not carpeta_dia.is_absolute():
         carpeta_dia = config.RAIZ / carpeta_dia

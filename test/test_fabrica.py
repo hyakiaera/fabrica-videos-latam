@@ -2331,3 +2331,10 @@ class TestReportePublicacion(unittest.TestCase):
         texto = ficha.read_text(encoding="utf-8")
         self.assertIn("PUBLICACIÓN (", texto)
         self.assertIn("✅ Facebook: https://f/1", texto)
+
+
+class TestCapitulosNoSePisan(unittest.TestCase):
+    def test_main_no_reemplaza_la_lista_de_capitulos(self):
+        # Un horizontal falló porque la lista de capítulos se reemplazó por texto
+        fuente = (Path(__file__).resolve().parent.parent / "fabrica" / "__main__.py").read_text(encoding="utf-8")
+        self.assertNotIn('datos["capitulos"] = capitulos', fuente)
