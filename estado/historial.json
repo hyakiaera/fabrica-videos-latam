@@ -3736,5 +3736,34 @@
   "edicion": "clasico",
   "calidad": [],
   "arranque": "Tres momentos de la cena de F1."
+ },
+ {
+  "mezcla": "",
+  "numero": 169,
+  "fecha": "2026-12-04T15:42",
+  "tema": "Cómo ganar dinero con tus videos",
+  "categoria": "tecnologia",
+  "estilo": "explicativo",
+  "titulo": "Nadie te dice que tus redes pueden pagarte mil dólares por video",
+  "archivo": "salida/2026-12-04/tecnologia/como-ganar-dinero-con-tus-videos #169.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "2026-12-04/tecnologia/como-ganar-dinero-con-tus-videos #169.mp4",
+  "hashtags": [
+   "#monetizacion",
+   "#redessociales",
+   "#tiktok",
+   "#creadordesecundario",
+   "#ganardinero",
+   "#instagram",
+   "#facebook"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Thinking Music» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre cómo ganar dinero con tus redes sociales, los nuevos videos de pago y los diez pasos para crecer.",
+  "musica": "Thinking Music.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "Nadie te dice que tus redes sociales pueden pagarte mil dólares por cada video exclusivo que subas."
  }
 ]
