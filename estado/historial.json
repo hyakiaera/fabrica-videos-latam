@@ -3680,5 +3680,33 @@
   "edicion": "grande_centro",
   "calidad": [],
   "arranque": "Bad Bunny contra el mundo."
+ },
+ {
+  "mezcla": "",
+  "numero": 168,
+  "fecha": "2026-12-04T11:30",
+  "tema": "La Guerra del Fútbol: El partido que desató un conflicto armado entre El Salvador y Honduras",
+  "categoria": "documental",
+  "estilo": "realista",
+  "titulo": "La Guerra del Fútbol: el insólito conflicto armado entre El Salvador y Honduras",
+  "archivo": "salida/videos horizontales/2026-12-04/la-guerra-del-futbol-el-partido-que-desato-un-conflicto-arma #168.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "videos horizontales/2026-12-04/la-guerra-del-futbol-el-partido-que-desato-un-conflicto-arma #168.mp4",
+  "hashtags": [
+   "#GuerraDelFutbol",
+   "#Honduras",
+   "#ElSalvador",
+   "#HistoriaMundial",
+   "#FutbolInternacional",
+   "#Centroamerica"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Heroic Age» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre la historia real detrás de la llamada Guerra del Fútbol entre El Salvador y Honduras en el contexto de los mundiales. A cincuenta años del suceso, exploramos qué ocurrió realmente más allá de la cancha deportiva.",
+  "musica": "Heroic Age-30lufs.mp3",
+  "edicion": "poppins_caja",
+  "calidad": [],
+  "arranque": "Cinco décadas después de aquel partido, los protagonistas siguen desmitificando el conflicto entre El Salvador y Hondura"
  }
 ]
