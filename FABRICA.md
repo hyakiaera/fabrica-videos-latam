@@ -517,3 +517,12 @@ Si la conexión propia falla, la fábrica prueba la de antes. El registro dice "
 - Estilo explicativo animado con objetos en movimiento (Remotion)
 - Avatares opcionales generados en Kaggle/Colab (GPU gratis), solo en algunos videos
 - Pestaña de la fábrica dentro de la WebUI
+
+
+## 23. Informe de cada semana
+
+Una vez por semana la fábrica hace sola un informe con lo que funcionó en cada canal y red:
+- **YouTube** (tus dos canales): videos de la semana contra la anterior, los 3 mejores, y qué temas, estilos y formatos tienen más vistas (últimas 4 semanas).
+- **Facebook e Instagram:** salen cuando tu API ViralFinder tenga `/stats` (pídelo pegando `docs/pedido_para_viralfinder.md` en Replit). Mientras tanto, el informe lo avisa.
+
+Dónde verlo: Drive → `Fabrica de Videos/Informes semanales/informe AAAA-MM-DD.txt` (uno por semana, para comparar). No cambia nada solo: tú decides qué hacer más.

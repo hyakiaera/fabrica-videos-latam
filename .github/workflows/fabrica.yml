@@ -288,7 +288,7 @@ jobs:
         run: |
           git config user.name "fabrica-bot"
           git config user.email "fabrica-bot@users.noreply.github.com"
-          ARCHIVOS="estado/historial.json estado/avatares.json estado/rendimiento.json estado/fotos_usadas.json estado/reporte_youtube.txt estado/reporte_youtube_2.txt estado/youtube_canal2.json"
+          ARCHIVOS="estado/historial.json estado/avatares.json estado/rendimiento.json estado/fotos_usadas.json estado/reporte_youtube.txt estado/reporte_youtube_2.txt estado/youtube_canal2.json estado/semanal.json estado/informe_semanal.txt"
           # Si otra corrida guardó primero, se JUNTAN los dos historiales (nunca se pierde ninguno)
           # y se sube encima de lo último de GitHub.
           for intento in 1 2 3 4 5; do

@@ -2338,3 +2338,44 @@ class TestCapitulosNoSePisan(unittest.TestCase):
         # Un horizontal falló porque la lista de capítulos se reemplazó por texto
         fuente = (Path(__file__).resolve().parent.parent / "fabrica" / "__main__.py").read_text(encoding="utf-8")
         self.assertNotIn('datos["capitulos"] = capitulos', fuente)
+
+
+class TestInformeSemanal(unittest.TestCase):
+    def test_seccion_youtube_compara_semanas_y_temas(self):
+        from datetime import date
+        from fabrica import semanal
+        hoy = date(2026, 12, 7)
+        videos = [{"titulo": "Messi rompe récord", "fecha": "2026-12-05", "vistas": 900},
+                  {"titulo": "El secreto del espacio", "fecha": "2026-12-03", "vistas": 300},
+                  {"titulo": "GTA nuevo mapa", "fecha": "2026-11-28", "vistas": 100}]
+        historial = [{"titulo": "Messi rompe récord", "mezcla": "deportes", "estilo": "artistico"},
+                     {"titulo": "El secreto del espacio", "mezcla": "ciencia", "estilo": "realista"},
+                     {"titulo": "GTA nuevo mapa", "mezcla": "gta", "estilo": "videojuego"}]
+        texto = "\n".join(semanal.seccion_youtube("Canal", videos, historial, hoy))
+        self.assertIn("Esta semana: 2 videos, promedio 600", texto)
+        self.assertIn("semana anterior: 1 videos, promedio 100", texto)
+        self.assertIn("Mejoró", texto)
+        self.assertLess(texto.index("deportes"), texto.index("gta"))
+
+    def test_redes_sin_stats_no_falla(self):
+        from unittest import mock
+        from fabrica import semanal, viralfinder
+        r = mock.Mock(status_code=404)
+        with mock.patch.object(viralfinder, "activa", return_value=True), \
+             mock.patch.object(viralfinder, "despertar", return_value=True), \
+             mock.patch("requests.get", return_value=r):
+            self.assertIn("todavía no tiene /stats", semanal.seccion_redes()[0])
+
+    def test_una_vez_por_semana(self):
+        import tempfile
+        from datetime import date
+        from pathlib import Path
+        from unittest import mock
+        from fabrica import semanal
+        with tempfile.TemporaryDirectory() as d:
+            archivo = Path(d) / "semanal.json"
+            with mock.patch.object(semanal, "ESTADO", archivo):
+                self.assertTrue(semanal.toca(date(2026, 12, 7)))
+                archivo.write_text('{"fecha": "2026-12-07"}')
+                self.assertFalse(semanal.toca(date(2026, 12, 10)))
+                self.assertTrue(semanal.toca(date(2026, 12, 14)))

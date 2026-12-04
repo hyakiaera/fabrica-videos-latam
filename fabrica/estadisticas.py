@@ -106,15 +106,21 @@ def actualizar(cfg: dict, historial: list[dict]) -> dict:
             return guardado
     except (KeyError, ValueError):
         pass
+    canales = []  # para el informe semanal
     if canal2:  # tu segundo canal: solo el informe (no cambia la mezcla de temas del principal)
         try:
-            guardar_reporte(cfg, reporte(videos_del_canal(canal2), historial), segundo=True)
+            videos2 = videos_del_canal(canal2)
+            canales.append((videos2[0]["canal"] if videos2 else canal2, videos2))
+            guardar_reporte(cfg, reporte(videos2, historial), segundo=True)
         except Exception as e:
             logger.warning(f"Estadísticas: no se pudo leer tu segundo canal ({e})")
     if not canal:
+        _semanal(cfg, historial, canales)
         return guardado
     try:
         videos = videos_del_canal(canal)
+        canales.insert(0, (videos[0]["canal"] if videos else canal, videos))
+        _semanal(cfg, historial, canales)
         nuevo = calcular(historial, videos)
         ARCHIVO.parent.mkdir(parents=True, exist_ok=True)
         ARCHIVO.write_text(json.dumps(nuevo, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -124,6 +130,14 @@ def actualizar(cfg: dict, historial: list[dict]) -> dict:
     except Exception as e:
         logger.warning(f"Estadísticas: no se pudo leer YouTube ({e})")
         return guardado
+
+
+def _semanal(cfg: dict, historial: list[dict], canales: list) -> None:
+    try:
+        from fabrica import semanal
+        semanal.hacer(cfg, historial, canales)
+    except Exception as e:
+        logger.warning(f"Informe semanal: no se pudo hacer ({e})")
 
 
 def guardar_reporte(cfg: dict, texto: str, segundo: bool = False) -> None:
