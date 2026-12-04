@@ -3764,6 +3764,35 @@
   "musica": "Thinking Music.mp3",
   "edicion": "",
   "calidad": [],
-  "arranque": "Nadie te dice que tus redes sociales pueden pagarte mil dólares por cada video exclusivo que subas."
+  "arranque": "Nadie te dice que tus redes sociales pueden pagarte mil dólares por cada video exclusivo que subas.",
+  "publicado_mejor": null
+ },
+ {
+  "mezcla": "mundo",
+  "numero": 170,
+  "fecha": "2026-12-04T21:42",
+  "tema": "El peligroso truco viral en el río de Los Ángeles que indigna a todos",
+  "categoria": "entretenimiento",
+  "estilo": "caricatura",
+  "titulo": "Un streamer desafía la corriente y causa furor. ¿Fue buena idea?",
+  "archivo": "salida/2026-12-04/entretenimiento/el-peligroso-truco-viral-en-el-rio-de-los-angeles-que-indign #170.mp4",
+  "automatico": true,
+  "nota": 72.0,
+  "drive": "2026-12-04/entretenimiento/el-peligroso-truco-viral-en-el-rio-de-los-angeles-que-indign #170.mp4",
+  "hashtags": [
+   "#LA",
+   "#Viral",
+   "#Noticias",
+   "#Streamer",
+   "#California",
+   "#Trending"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Sneaky Snitch» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Un streamer canadiense genera indignación tras realizar una arriesgada acrobacia en las peligrosas aguas del río de Los Ángeles.",
+  "musica": "Sneaky Snitch.mp3",
+  "edicion": "grande_centro",
+  "calidad": [],
+  "arranque": "Terminó en una tremenda polémica que indignó a miles en redes sociales."
  }
 ]
