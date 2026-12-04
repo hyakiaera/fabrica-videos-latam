@@ -3652,5 +3652,33 @@
   "calidad": [],
   "arranque": "Todos vieron la transmisión en vivo.",
   "publicado_mejor": true
+ },
+ {
+  "mezcla": "general",
+  "numero": 167,
+  "fecha": "2026-12-04T08:33",
+  "tema": "Bad Bunny rompe récord histórico en Spotify",
+  "categoria": "entretenimiento",
+  "estilo": "anime",
+  "titulo": "Spotify Wrapped 2026: Bad Bunny rompe récord histórico",
+  "archivo": "salida/2026-12-04/entretenimiento/bad-bunny-rompe-record-historico-en-spotify #167.mp4",
+  "automatico": true,
+  "nota": 88.0,
+  "drive": "2026-12-04/entretenimiento/bad-bunny-rompe-record-historico-en-spotify #167.mp4",
+  "hashtags": [
+   "#BadBunny",
+   "#SpotifyWrapped",
+   "#MusicaUrbana",
+   "#Spotify",
+   "#Entretenimiento",
+   "#Musica"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Dark Fog» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Bad Bunny hace historia al convertirse en el artista más escuchado en Spotify por quinta vez según el reporte anual de Spotify Wrapped.",
+  "musica": "misterio.mp3",
+  "edicion": "grande_centro",
+  "calidad": [],
+  "arranque": "Bad Bunny contra el mundo."
  }
 ]
