@@ -42,13 +42,14 @@ def videos_del_canal(canal: str, maximo: int = 100) -> list[dict]:
     """[{titulo, vistas, likes, comentarios, fecha, id}] de los últimos videos del canal."""
     canal = limpiar_canal(canal)
     if canal.startswith("@"):
-        datos = _get("channels", part="contentDetails", forHandle=canal)
+        datos = _get("channels", part="snippet,contentDetails", forHandle=canal)
     else:
-        datos = _get("channels", part="contentDetails", id=canal)
+        datos = _get("channels", part="snippet,contentDetails", id=canal)
     items = datos.get("items", [])
     if not items:
         raise RuntimeError(f"no encontré el canal {canal}")
     subidos = items[0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    nombre_canal = f"{items[0].get('snippet', {}).get('title', '')} ({canal})"
     ids, pagina = [], None
     while len(ids) < maximo:
         lista = _get("playlistItems", part="contentDetails", playlistId=subidos, maxResults=50,
@@ -64,7 +65,7 @@ def videos_del_canal(canal: str, maximo: int = 100) -> list[dict]:
             videos.append({"titulo": v["snippet"]["title"], "fecha": v["snippet"]["publishedAt"][:10],
                            "vistas": int(e.get("viewCount", 0)), "likes": int(e.get("likeCount", 0)),
                            "comentarios": int(e.get("commentCount", 0)), "id": v["id"],
-                           "duracion": v.get("contentDetails", {}).get("duration", "")})
+                           "duracion": v.get("contentDetails", {}).get("duration", ""), "canal": nombre_canal})
     return videos
 
 
@@ -153,7 +154,7 @@ def reporte(videos: list[dict], historial: list[dict]) -> str:
     ordenados = sorted(videos, key=lambda v: -v["vistas"])
     total = sum(v["vistas"] for v in videos)
     promedio = total / len(videos)
-    lineas = [f"INFORME DE TU CANAL ({len(videos)} videos, {total:,} vistas, promedio {promedio:,.0f})".replace(",", " "), ""]
+    lineas = [f"INFORME DE TU CANAL {videos[0].get('canal', '')} ({len(videos)} videos, {total:,} vistas, promedio {promedio:,.0f})".replace(",", " "), ""]
     lineas.append("LOS 10 QUE MEJOR FUNCIONARON:")
     for v in ordenados[:10]:
         interaccion = (v.get("likes", 0) + v.get("comentarios", 0)) / max(1, v["vistas"]) * 100
