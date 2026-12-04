@@ -3620,6 +3620,37 @@
   "musica": "misterio-28lufs.mp3",
   "edicion": "caja_roja",
   "calidad": [],
-  "arranque": "Buscas muebles increíbles y creíste que gastarías una fortuna."
+  "arranque": "Buscas muebles increíbles y creíste que gastarías una fortuna.",
+  "publicado_mejor": null
+ },
+ {
+  "mezcla": "entretenimiento",
+  "numero": 166,
+  "fecha": "2026-12-04T05:38",
+  "tema": "¿Romance a la vista? El polémico gesto entre Alofoke y Yailin",
+  "categoria": "entretenimiento",
+  "estilo": "noticiero",
+  "titulo": "¿Romance a la vista? El polémico gesto entre Alofoke y Yailin",
+  "archivo": "salida/2026-12-04/entretenimiento/romance-a-la-vista-el-polemico-gesto-entre-alofoke-y-yailin #166.mp4",
+  "automatico": true,
+  "nota": 82.0,
+  "drive": "2026-12-04/entretenimiento/romance-a-la-vista-el-polemico-gesto-entre-alofoke-y-yailin #166.mp4",
+  "hashtags": [
+   "#alofoke",
+   "#yailinlamasviral",
+   "#farandula",
+   "#chisme",
+   "#reality",
+   "#entretenimiento",
+   "#gossips"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Monkeys Spinning Monkeys» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Un gesto inesperado entre Alofoke y Yailin La Más Viral en pleno reality desata rumores de romance en las redes sociales. ¿Hay algo más? Comenta y sígueme para más.",
+  "musica": "Monkeys Spinning Monkeys.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "Todos vieron la transmisión en vivo.",
+  "publicado_mejor": true
  }
 ]
