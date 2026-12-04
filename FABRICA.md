@@ -490,6 +490,20 @@ Una sola vez (unos 15 minutos), en la computadora:
 Los videos se suben marcados como "contenido alterado o sintético" (lo pide YouTube para videos con IA)
 y "no es para niños". Límite gratis de YouTube: unos 6 videos al día por proyecto.
 
+## 22. Conexión propia a Google Drive (la de rclone se retira en 2026)
+
+La conexión de siempre (`RCLONE_DRIVE_TOKEN` / `RCLONE`) usa un permiso compartido de rclone que Google
+va a apagar. Para que Drive nunca se corte, usa tu propio permiso (mismo proyecto de Google Cloud del canal 2):
+1. console.cloud.google.com → tu proyecto → **APIs y servicios → Biblioteca** → **Google Drive API** → Habilitar.
+2. **Credenciales**: usa el mismo ID de cliente del canal 2 (o crea otro de tipo Aplicación web con el URI
+   `https://developers.google.com/oauthplayground`).
+3. developers.google.com/oauthplayground → ⚙️ → *Use your own OAuth credentials* (ID y Secreto), Access type
+   **Offline**, Force prompt **Consent Screen**.
+4. Scope: `https://www.googleapis.com/auth/drive` → **Authorize APIs** → entra con la cuenta **dueña de tu Drive**
+   (donde está "Fabrica de Videos") → **Exchange authorization code for tokens** → copia el **Refresh token** (`1//…`).
+5. GitHub → Secrets: `DRIVE_CLIENT_ID`, `DRIVE_CLIENT_SECRET` (los del paso 2) y `DRIVE_REFRESH_TOKEN`.
+Si la conexión propia falla, la fábrica prueba la de antes. El registro dice "Google Drive conectado (conexión propia)".
+
 ## Recomendaciones
 
 - **Revisa cada video antes de publicarlo.** La IA se puede equivocar con cifras o nombres, y
