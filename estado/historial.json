@@ -3708,5 +3708,33 @@
   "edicion": "poppins_caja",
   "calidad": [],
   "arranque": "Cinco décadas después de aquel partido, los protagonistas siguen desmitificando el conflicto entre El Salvador y Hondura"
+ },
+ {
+  "mezcla": "general",
+  "numero": 168,
+  "fecha": "2026-12-04T11:43",
+  "tema": "Checo Pérez y los pilotos de F1 en cena de fin de temporada",
+  "categoria": "deportes",
+  "estilo": "cinematografico",
+  "titulo": "La cena secreta de la F1 | ¿Sabías que los pilotos cenan juntos?",
+  "archivo": "salida/2026-12-04/deportes/checo-perez-y-los-pilotos-de-f1-en-cena-de-fin-de-temporada #168.mp4",
+  "automatico": true,
+  "nota": 72.0,
+  "drive": "2026-12-04/deportes/checo-perez-y-los-pilotos-de-f1-en-cena-de-fin-de-temporada #168.mp4",
+  "hashtags": [
+   "#Formula1",
+   "#ChecoPerez",
+   "#F1",
+   "#Deportes",
+   "#Automovilismo",
+   "#Motorsport"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Hiding Your Reality» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Los pilotos de la Fórmula 1, incluido el mexicano Checo Pérez, se reúnen en la tradicional cena de fin de temporada para dejar atrás la rivalidad.",
+  "musica": "curioso.mp3",
+  "edicion": "clasico",
+  "calidad": [],
+  "arranque": "Tres momentos de la cena de F1."
  }
 ]
