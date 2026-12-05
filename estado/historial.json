@@ -3910,5 +3910,35 @@
   "edicion": "",
   "calidad": [],
   "arranque": "Si te preocupa que te den dinero falso, este truco casero te interesa."
+ },
+ {
+  "mezcla": "musica",
+  "numero": 175,
+  "fecha": "2026-12-05T13:40",
+  "tema": "Steinberg regala 5 plugins VST pioneros para productores musicales",
+  "categoria": "tecnologia",
+  "estilo": "explicativo",
+  "titulo": "Nadie te dice que Steinberg regala estos 5 plugins VST pioneros",
+  "archivo": "salida/2026-12-05/tecnologia/steinberg-regala-5-plugins-vst-pioneros-para-productores-mus #175.mp4",
+  "automatico": true,
+  "nota": 78.5,
+  "drive": "2026-12-05/tecnologia/steinberg-regala-5-plugins-vst-pioneros-para-productores-mus #175.mp4",
+  "hashtags": [
+   "#Steinberg",
+   "#VST",
+   "#ProducccionMusical",
+   "#PluginsGratis",
+   "#Homestudio",
+   "#Musica",
+   "#Audio",
+   "#MusicProducer"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Inspired» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre cómo conseguir gratis el nuevo paquete Classics de Steinberg con cinco plugins VST pioneros.",
+  "musica": "Inspired.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "Cinco plugins pioneros que Steinberg regala ahora."
  }
 ]
