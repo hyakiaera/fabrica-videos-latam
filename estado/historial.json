@@ -3940,5 +3940,34 @@
   "edicion": "",
   "calidad": [],
   "arranque": "Cinco plugins pioneros que Steinberg regala ahora."
+ },
+ {
+  "mezcla": "general",
+  "numero": 176,
+  "fecha": "2026-12-05T21:31",
+  "tema": "¿Por qué te despiertas a las 3:00 AM? La ciencia responde",
+  "categoria": "ciencia",
+  "estilo": "artistico",
+  "titulo": "¿Por qué te despiertas a las 3:00 AM? La ciencia explica el misterio",
+  "archivo": "salida/2026-12-05/ciencia/por-que-te-despiertas-a-las-3-00-am-la-ciencia-responde #176.mp4",
+  "automatico": true,
+  "nota": 88.0,
+  "drive": "2026-12-05/ciencia/por-que-te-despiertas-a-las-3-00-am-la-ciencia-responde #176.mp4",
+  "hashtags": [
+   "#Ciencia",
+   "#Sueño",
+   "#SaludMental",
+   "#DatosCuriosos",
+   "#Insomnio",
+   "#SleepScience",
+   "#CerebroHumano"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Volatile Reaction» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "¿Siempre abres los ojos a las tres de la madrugada? La ciencia explica qué le sucede a tu cuerpo y a tu mente en ese momento exacto de la noche.",
+  "musica": "Volatile Reaction.mp3",
+  "edicion": "clasico",
+  "calidad": [],
+  "arranque": "Todos vieron el reloj."
  }
 ]
