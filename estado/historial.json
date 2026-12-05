@@ -3673,13 +3673,14 @@
    "#Entretenimiento",
    "#Musica"
   ],
-  "publicado": false,
+  "publicado": true,
   "credito_musica": "Música: «Dark Fog» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
   "descripcion": "Bad Bunny hace historia al convertirse en el artista más escuchado en Spotify por quinta vez según el reporte anual de Spotify Wrapped.",
   "musica": "misterio.mp3",
   "edicion": "grande_centro",
   "calidad": [],
-  "arranque": "Bad Bunny contra el mundo."
+  "arranque": "Bad Bunny contra el mundo.",
+  "publicado_mejor": true
  },
  {
   "mezcla": "",
@@ -3878,6 +3879,36 @@
   "musica": "Easy Lemon-28lufs.mp3",
   "edicion": "caja_roja",
   "calidad": [],
-  "arranque": "Si tu casa pide un cambio a gritos, esto te interesa."
+  "arranque": "Si tu casa pide un cambio a gritos, esto te interesa.",
+  "publicado_mejor": null
+ },
+ {
+  "mezcla": "curiosidades",
+  "numero": 174,
+  "fecha": "2026-12-05T03:48",
+  "tema": "Cómo detectar un billete falso de dólares con un simple plumón casero",
+  "categoria": "curiosidades",
+  "estilo": "pizarra",
+  "titulo": "Cuidado con los dólares falsos: detecta billetes con este simple truco",
+  "archivo": "salida/2026-12-05/curiosidades/como-detectar-un-billete-falso-de-dolares-con-un-simple-plum #174.mp4",
+  "automatico": true,
+  "nota": 72.0,
+  "drive": "2026-12-05/curiosidades/como-detectar-un-billete-falso-de-dolares-con-un-simple-plum #174.mp4",
+  "hashtags": [
+   "#dolaresfalsos",
+   "#consejos",
+   "#curiosidades",
+   "#finanzas",
+   "#trucos",
+   "#counterfeit",
+   "#money"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Long Note Two» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Aprende a detectar billetes falsos de dólares con un plumón casero y protege tu dinero de estafas.",
+  "musica": "Long Note Two.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "Si te preocupa que te den dinero falso, este truco casero te interesa."
  }
 ]
