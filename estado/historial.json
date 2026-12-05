@@ -3823,5 +3823,33 @@
   "edicion": "",
   "calidad": [],
   "arranque": "Buscaban chatarra entre escombros médicos..."
+ },
+ {
+  "mezcla": "entretenimiento",
+  "numero": 172,
+  "fecha": "2026-12-05T01:09",
+  "tema": "Pedro Pascal revela que tuvo que cambiarse el nombre",
+  "categoria": "entretenimiento",
+  "estilo": "comic",
+  "titulo": "Al revés del dicho: lo que se hereda no siempre se muestra, como descubrió Pedro Pascal.",
+  "archivo": "salida/2026-12-05/entretenimiento/pedro-pascal-revela-que-tuvo-que-cambiarse-el-nombre #172.mp4",
+  "automatico": true,
+  "nota": 62.0,
+  "drive": "2026-12-05/entretenimiento/pedro-pascal-revela-que-tuvo-que-cambiarse-el-nombre #172.mp4",
+  "hashtags": [
+   "#PedroPascal",
+   "#Cine",
+   "#Entretenimiento",
+   "#Hollywood",
+   "#Latinos",
+   "#Actores"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Carefree» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Pedro Pascal reveló que tuvo que usar el nombre de Alex en su juventud porque las oportunidades para los actores latinos eran muy limitadas.",
+  "musica": "Carefree.mp3",
+  "edicion": "poppins_caja",
+  "calidad": [],
+  "arranque": "Deja de juzgar por las apariencias."
  }
 ]
