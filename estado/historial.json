@@ -3851,5 +3851,33 @@
   "edicion": "poppins_caja",
   "calidad": [],
   "arranque": "Deja de juzgar por las apariencias."
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 173,
+  "fecha": "2026-12-05T02:31",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡Dale a tu hogar el cambio que merece con salas, recámaras y colchones nuevos o usados como nuevos: tenemos precios que no vas a creer, ven a verlos y aparta el tuyo antes de que vuelen!",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¡Muebles y colchones con precios de locura en Houston!",
+  "archivo": "salida/anuncios muebleria/2026-12-05/anuncio-muebleria-resale-furniture-dale-a-tu-hogar-el-cambio #173.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-12-05/anuncio-muebleria-resale-furniture-dale-a-tu-hogar-el-cambio #173.mp4",
+  "hashtags": [
+   "#HoustonFurniture",
+   "#MueblesHouston",
+   "#ResaleFurniture",
+   "#OfertasHouston",
+   "#MueblesEconomicos",
+   "#HoustonTX"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Easy Lemon» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Encuentra salas, recámaras y colchones nuevos o como nuevos en Houston. Visita Mueblería (Resale Furniture) en 14109 S Post Oak Rd y aprovecha nuestras ofertas antes de que se acaben. ¡Llámanos o visítanos hoy mismo!",
+  "musica": "Easy Lemon-28lufs.mp3",
+  "edicion": "caja_roja",
+  "calidad": [],
+  "arranque": "Si tu casa pide un cambio a gritos, esto te interesa."
  }
 ]
