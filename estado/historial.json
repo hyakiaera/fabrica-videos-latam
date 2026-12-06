@@ -3997,7 +3997,8 @@
   "musica": "Sneaky Snitch-30lufs.mp3",
   "edicion": "amarillo",
   "calidad": [],
-  "arranque": "La ingeniería moderna contra la selva del Darién."
+  "arranque": "La ingeniería moderna contra la selva del Darién.",
+  "publicado_mejor": null
  },
  {
   "mezcla": "curiosidades",
@@ -4027,5 +4028,33 @@
   "edicion": "amarillo",
   "calidad": [],
   "arranque": "Deja de buscar mal."
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 178,
+  "fecha": "2026-12-06T01:35",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡Amuebla tu hogar en Houston de esquina a esquina: llegó mercancía nueva en salas y colchones, además de comedores usados como nuevos con precios que no vas a creer, ¡ven a verlos y aparta el tuyo hoy!",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¡Muebles nuevos y usados en Houston! Mueblería Resale Furniture",
+  "archivo": "salida/anuncios muebleria/2026-12-06/anuncio-muebleria-resale-furniture-amuebla-tu-hogar-en-houst #178.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-12-06/anuncio-muebleria-resale-furniture-amuebla-tu-hogar-en-houst #178.mp4",
+  "hashtags": [
+   "#HoustonFurniture",
+   "#MueblesHouston",
+   "#ResaleFurniture",
+   "#OfertasHouston",
+   "#HoustonTX",
+   "#ColchonesNuevos"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Carefree» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "¡Amuebla tu hogar de esquina a esquina en Houston! Gran variedad en salas, colchones nuevos y comedores seminuevos con precios increíbles en Mueblería (Resale Furniture). Visítanos hoy mismo.",
+  "musica": "Carefree-28lufs.mp3",
+  "edicion": "caja_roja",
+  "calidad": [],
+  "arranque": "El 80 % de las familias posterga renovar su sala por altos precios."
  }
 ]
