@@ -3962,13 +3962,14 @@
    "#SleepScience",
    "#CerebroHumano"
   ],
-  "publicado": false,
+  "publicado": true,
   "credito_musica": "Música: «Volatile Reaction» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
   "descripcion": "¿Siempre abres los ojos a las tres de la madrugada? La ciencia explica qué le sucede a tu cuerpo y a tu mente en ese momento exacto de la noche.",
   "musica": "Volatile Reaction.mp3",
   "edicion": "clasico",
   "calidad": [],
-  "arranque": "Todos vieron el reloj."
+  "arranque": "Todos vieron el reloj.",
+  "publicado_mejor": true
  },
  {
   "mezcla": "",
@@ -3997,5 +3998,34 @@
   "edicion": "amarillo",
   "calidad": [],
   "arranque": "La ingeniería moderna contra la selva del Darién."
+ },
+ {
+  "mezcla": "curiosidades",
+  "numero": 177,
+  "fecha": "2026-12-06T00:40",
+  "tema": "3 máquinas baratas para empezar un negocio rentable desde casa",
+  "categoria": "curiosidades",
+  "estilo": "realista",
+  "titulo": "3 máquinas para empezar tu negocio en casa",
+  "archivo": "salida/2026-12-06/curiosidades/3-maquinas-baratas-para-empezar-un-negocio-rentable-desde-ca #177.mp4",
+  "automatico": true,
+  "nota": 60.0,
+  "drive": "2026-12-06/curiosidades/3-maquinas-baratas-para-empezar-un-negocio-rentable-desde-ca #177.mp4",
+  "hashtags": [
+   "#negocio",
+   "#emprendedor",
+   "#casa",
+   "#espresso",
+   "#herramientas",
+   "#business",
+   "#home"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Local Forecast - Elevator» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre tres opciones de máquinas para iniciar un negocio rentable desde casa según la información actual.",
+  "musica": "Local Forecast - Elevator.mp3",
+  "edicion": "amarillo",
+  "calidad": [],
+  "arranque": "Deja de buscar mal."
  }
 ]
