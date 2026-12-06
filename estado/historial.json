@@ -4172,5 +4172,33 @@
   "edicion": "",
   "calidad": [],
   "arranque": "El 100 por ciento de los conductores ignora la verdadera edad de sus neumáticos."
+ },
+ {
+  "mezcla": "",
+  "numero": 183,
+  "fecha": "2026-12-06T23:52",
+  "tema": "El día que un satélite artificial cayó en medio de la Patagonia argentina",
+  "categoria": "documental",
+  "estilo": "realista",
+  "titulo": "Satélite cae en la Patagonia argentina: Historia real",
+  "archivo": "salida/videos horizontales/2026-12-06/el-dia-que-un-satelite-artificial-cayo-en-medio-de-la-patago #183.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "videos horizontales/2026-12-06/el-dia-que-un-satelite-artificial-cayo-en-medio-de-la-patago #183.mp4",
+  "hashtags": [
+   "#Patagonia",
+   "#Argentina",
+   "#RioGrande",
+   "#TierraDelFuego",
+   "#Historia",
+   "#Satélite"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Heroic Age» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre la historia del día que un satélite artificial cayó en medio de la Patagonia argentina, en la ciudad de Río Grande.",
+  "musica": "Heroic Age-30lufs.mp3",
+  "edicion": "grande_centro",
+  "calidad": [],
+  "arranque": "Y justo ahí, en medio de la estepa patagónica, el viento azota sin piedad."
  }
 ]
