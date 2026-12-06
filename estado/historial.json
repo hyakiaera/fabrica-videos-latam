@@ -4055,6 +4055,35 @@
   "musica": "Carefree-28lufs.mp3",
   "edicion": "caja_roja",
   "calidad": [],
-  "arranque": "El 80 % de las familias posterga renovar su sala por altos precios."
+  "arranque": "El 80 % de las familias posterga renovar su sala por altos precios.",
+  "publicado_mejor": null
+ },
+ {
+  "mezcla": "entretenimiento",
+  "numero": 179,
+  "fecha": "2026-12-06T02:32",
+  "tema": "Una latina clasifica al reality show millonario de MrBeast",
+  "categoria": "entretenimiento",
+  "estilo": "caricatura",
+  "titulo": "Una paraguaya rumbo a MrBeast: ¿logrará ganar el premio millonario?",
+  "archivo": "salida/2026-12-06/entretenimiento/una-latina-clasifica-al-reality-show-millonario-de-mrbeast #179.mp4",
+  "automatico": true,
+  "nota": 73.1,
+  "drive": "2026-12-06/entretenimiento/una-latina-clasifica-al-reality-show-millonario-de-mrbeast #179.mp4",
+  "hashtags": [
+   "#MrBeast",
+   "#Paraguay",
+   "#RealityShow",
+   "#Noticias",
+   "#Entretenimiento",
+   "#YouTube"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Thinking Music» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Una creadora paraguaya fue seleccionada para participar en el esperado reality show internacional de MrBeast. Entérate de todos los detalles.",
+  "musica": "Thinking Music.mp3",
+  "edicion": "grande_centro",
+  "calidad": [],
+  "arranque": "Una paraguaya seleccionada para el reality show internacional de MrBeast."
  }
 ]
