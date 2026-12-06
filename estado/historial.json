@@ -3969,5 +3969,33 @@
   "edicion": "clasico",
   "calidad": [],
   "arranque": "Todos vieron el reloj."
+ },
+ {
+  "mezcla": "",
+  "numero": 177,
+  "fecha": "2026-12-06T00:29",
+  "tema": "El Tapón del Darién: Por qué la carretera más larga del mundo no puede cruzarlo",
+  "categoria": "documental",
+  "estilo": "cinematografico",
+  "titulo": "¿Por qué la carretera más larga del mundo no puede cruzar el Darién?",
+  "archivo": "salida/videos horizontales/2026-12-05/el-tapon-del-darien-por-que-la-carretera-mas-larga-del-mundo #177.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "videos horizontales/2026-12-05/el-tapon-del-darien-por-que-la-carretera-mas-larga-del-mundo #177.mp4",
+  "hashtags": [
+   "#TaponDelDarien",
+   "#DarienGap",
+   "#Documental",
+   "#HistoriaLatina",
+   "#Panamericana",
+   "#Geografia"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Sneaky Snitch» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "La Carretera Panamericana une casi todo el continente americano, pero se corta abruptamente en una densa selva de setenta millas. Descubre por qué el Tapón del Darién sigue siendo un territorio impenetrable y el epicentro de un drama humano sin precedentes.",
+  "musica": "Sneaky Snitch-30lufs.mp3",
+  "edicion": "amarillo",
+  "calidad": [],
+  "arranque": "La ingeniería moderna contra la selva del Darién."
  }
 ]
