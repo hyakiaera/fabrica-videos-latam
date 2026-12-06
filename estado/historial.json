@@ -4085,5 +4085,33 @@
   "edicion": "grande_centro",
   "calidad": [],
   "arranque": "Una paraguaya seleccionada para el reality show internacional de MrBeast."
+ },
+ {
+  "mezcla": "general",
+  "numero": 180,
+  "fecha": "2026-12-06T09:07",
+  "tema": "Cruz Azul a la Final: La Máquina va por el bicampeonato",
+  "categoria": "deportes",
+  "estilo": "comic",
+  "titulo": "Cruz Azul va por el bicampeonato tras eliminar a Toluca",
+  "archivo": "salida/2026-12-06/deportes/cruz-azul-a-la-final-la-maquina-va-por-el-bicampeonato #180.mp4",
+  "automatico": true,
+  "nota": 72.0,
+  "drive": "2026-12-06/deportes/cruz-azul-a-la-final-la-maquina-va-por-el-bicampeonato #180.mp4",
+  "hashtags": [
+   "#CruzAzul",
+   "#Toluca",
+   "#LigaMX",
+   "#Apertura2026",
+   "#FutbolMexicano",
+   "#Bicampeonato"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Wallpaper» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Cruz Azul elimina a Toluca y se instala en la gran final de la Liga MX. La Máquina va por el anhelado bicampeonato en el torneo Apertura.",
+  "musica": "Wallpaper.mp3",
+  "edicion": "verde_neon",
+  "calidad": [],
+  "arranque": "Cruz Azul y Toluca definieron al primer finalista de la Liga MX."
  }
 ]
