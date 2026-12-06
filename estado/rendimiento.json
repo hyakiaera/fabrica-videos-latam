@@ -1,7 +1,7 @@
 {
- "fecha": "2026-12-06T00:32",
+ "fecha": "2026-12-06T21:22",
  "factores": {
-  "entretenimiento": 1.39,
+  "entretenimiento": 1.4,
   "gta": 0.7,
   "finanzas": 0.7
  },
@@ -47,5 +47,5 @@
    "mezcla": "musica"
   }
  ],
- "videos_unidos": 20
+ "videos_unidos": 22
 }

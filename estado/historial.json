@@ -4142,5 +4142,35 @@
   "edicion": "clasico",
   "calidad": [],
   "arranque": "Antes buscaba rivales."
+ },
+ {
+  "mezcla": "curiosidades",
+  "numero": 182,
+  "fecha": "2026-12-06T21:34",
+  "tema": "Cómo saber si una llanta está vencida con el código DOT de 4 dígitos",
+  "categoria": "curiosidades",
+  "estilo": "explicativo",
+  "titulo": "¿Sabes cuándo caduca tu llanta? Descubre el misterio del código DOT",
+  "archivo": "salida/2026-12-06/curiosidades/como-saber-si-una-llanta-esta-vencida-con-el-codigo-dot-de-4 #182.mp4",
+  "automatico": true,
+  "nota": 88.0,
+  "drive": "2026-12-06/curiosidades/como-saber-si-una-llanta-esta-vencida-con-el-codigo-dot-de-4 #182.mp4",
+  "hashtags": [
+   "#neumaticos",
+   "#seguridadvial",
+   "#automoviles",
+   "#mecanica",
+   "#curiosidades",
+   "#tips",
+   "#carsofinstagram",
+   "#driving"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Inspired» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre cómo identificar la fecha de caducidad de tus neumáticos usando el código DOT de cuatro dígitos. Aprende a leerlo en segundos.",
+  "musica": "Inspired.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "El 100 por ciento de los conductores ignora la verdadera edad de sus neumáticos."
  }
 ]
