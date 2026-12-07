@@ -110,6 +110,7 @@ def actualizar(cfg: dict, historial: list[dict]) -> dict:
     if canal2:  # tu segundo canal: solo el informe (no cambia la mezcla de temas del principal)
         try:
             videos2 = videos_del_canal(canal2)
+            _al_cerebro(videos2, "notengorespuestas")
             canales.append((videos2[0]["canal"] if videos2 else canal2, videos2))
             guardar_reporte(cfg, reporte(videos2, historial), segundo=True)
         except Exception as e:
@@ -119,6 +120,7 @@ def actualizar(cfg: dict, historial: list[dict]) -> dict:
         return guardado
     try:
         videos = videos_del_canal(canal)
+        _al_cerebro(videos, "desvergue")
         canales.insert(0, (videos[0]["canal"] if videos else canal, videos))
         _semanal(cfg, historial, canales)
         nuevo = calcular(historial, videos)
@@ -130,6 +132,14 @@ def actualizar(cfg: dict, historial: list[dict]) -> dict:
     except Exception as e:
         logger.warning(f"Estadísticas: no se pudo leer YouTube ({e})")
         return guardado
+
+
+def _al_cerebro(videos: list[dict], marca: str) -> None:
+    try:
+        from fabrica import cerebro
+        cerebro.metricas(videos, marca)
+    except Exception:
+        pass
 
 
 def _semanal(cfg: dict, historial: list[dict], canales: list) -> None:

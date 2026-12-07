@@ -1,0 +1,248 @@
+{
+  "id": "fabrica-videos",
+  "nombre": "Fábrica de Videos LATAM",
+  "descripcion": "Hace videos solos de principio a fin (tendencias, guion, voz, imágenes, música, subtítulos) y los guarda en Drive y los publica en las redes de cada marca",
+  "version": "1.0",
+  "version_contrato": "0.1",
+  "ubicacion": "internet",
+  "marcas": [
+    "desvergue",
+    "notengorespuestas",
+    "muebleria"
+  ],
+  "capacidades": [
+    {
+      "accion": "analisis.canal",
+      "descripcion": "Informe de lo que funciona en tus canales de YouTube (vistas por tema, estilo y gancho; los mejores y los peores)",
+      "necesita": [
+        "internet"
+      ],
+      "entradas": {
+        "canal": "1 (desvergue) o 2 (notengorespuestas); vacío = los dos"
+      },
+      "salidas": {
+        "informe": "texto"
+      },
+      "compartida": true
+    },
+    {
+      "accion": "diagnostico.reparar",
+      "descripcion": "Revisa los últimos errores de la fábrica y explica qué pasó y qué hacer",
+      "necesita": [
+        "internet"
+      ],
+      "entradas": {
+        "instrucciones": "qué falló"
+      },
+      "salidas": {
+        "resumen": "texto"
+      },
+      "compartida": true
+    },
+    {
+      "accion": "mejora.aplicar",
+      "descripcion": "Recibe una mejora aprobada y la deja anotada con los pasos (no cambia la producción sola)",
+      "necesita": [
+        "humano"
+      ],
+      "entradas": {
+        "instrucciones": "la mejora"
+      },
+      "salidas": {
+        "resumen": "texto"
+      },
+      "compartida": true
+    },
+    {
+      "accion": "tendencias.buscar",
+      "descripcion": "Busca de qué habla la gente en Google Trends y Google News (LATAM, EE.UU., España)",
+      "necesita": [
+        "internet"
+      ],
+      "salidas": {
+        "temas": "lista"
+      },
+      "compartida": false
+    },
+    {
+      "accion": "guion.escribir",
+      "descripcion": "Escribe guion con gancho, título, descripción y hashtags por red",
+      "necesita": [
+        "internet"
+      ],
+      "entradas": {
+        "tema": "texto o link"
+      },
+      "salidas": {
+        "guion": "texto"
+      },
+      "compartida": false
+    },
+    {
+      "accion": "voz.generar",
+      "descripcion": "Narración en español latino (Edge TTS) o con la voz clonada del dueño",
+      "necesita": [
+        "internet"
+      ],
+      "entradas": {
+        "texto": "texto a decir"
+      },
+      "salidas": {
+        "audio": "mp3"
+      },
+      "compartida": false
+    },
+    {
+      "accion": "imagen.crear",
+      "descripcion": "Imágenes por escena en 11 estilos (IA o fotos con licencia), mapas animados y gráficas",
+      "necesita": [
+        "internet"
+      ],
+      "salidas": {
+        "imagen": "png/jpg"
+      },
+      "compartida": false
+    },
+    {
+      "accion": "video.crear",
+      "descripcion": "Video vertical (Shorts/Reels) de 1 a 3 minutos sobre un tema, pedido o link",
+      "necesita": [
+        "internet"
+      ],
+      "entradas": {
+        "tema": "texto o link"
+      },
+      "salidas": {
+        "video": "mp4 en Drive"
+      },
+      "compartida": false
+    },
+    {
+      "accion": "video.horizontal",
+      "descripcion": "Video largo horizontal (~5 minutos, 16:9) con capítulos",
+      "necesita": [
+        "internet"
+      ],
+      "salidas": {
+        "video": "mp4 en Drive"
+      },
+      "compartida": false
+    },
+    {
+      "accion": "anuncio.crear",
+      "descripcion": "Anuncio vertical diario de la mueblería con teléfono en pantalla",
+      "necesita": [
+        "internet"
+      ],
+      "salidas": {
+        "video": "mp4 en Drive"
+      },
+      "compartida": false
+    },
+    {
+      "accion": "avatar.crear",
+      "descripcion": "El dueño hablando con la boca sincronizada (GPU de Kaggle)",
+      "necesita": [
+        "internet",
+        "gpu"
+      ],
+      "compartida": false
+    },
+    {
+      "accion": "publicacion.facebook",
+      "descripcion": "Publica en Facebook de su marca",
+      "necesita": [
+        "internet"
+      ],
+      "compartida": false
+    },
+    {
+      "accion": "publicacion.instagram",
+      "descripcion": "Publica en Instagram de su marca",
+      "necesita": [
+        "internet"
+      ],
+      "compartida": false
+    },
+    {
+      "accion": "publicacion.youtube",
+      "descripcion": "Publica en los canales de YouTube de cada marca",
+      "necesita": [
+        "internet"
+      ],
+      "compartida": false
+    },
+    {
+      "accion": "publicacion.x",
+      "descripcion": "Publica en X y Threads (cupo de 10 al mes)",
+      "necesita": [
+        "internet"
+      ],
+      "compartida": false
+    }
+  ],
+  "formatos": [
+    "video_vertical",
+    "video_horizontal",
+    "clip",
+    "audio",
+    "imagen",
+    "texto"
+  ],
+  "destinos": [
+    {
+      "marca": "desvergue",
+      "plataforma": "youtube",
+      "via": "viralfinder (API propia del dueño)"
+    },
+    {
+      "marca": "desvergue",
+      "plataforma": "facebook",
+      "via": "viralfinder (API propia del dueño)"
+    },
+    {
+      "marca": "desvergue",
+      "plataforma": "instagram",
+      "via": "viralfinder (API propia del dueño)"
+    },
+    {
+      "marca": "desvergue",
+      "plataforma": "x",
+      "via": "upload-post"
+    },
+    {
+      "marca": "desvergue",
+      "plataforma": "threads",
+      "via": "upload-post"
+    },
+    {
+      "marca": "notengorespuestas",
+      "plataforma": "youtube",
+      "via": "directo (API oficial de YouTube)"
+    },
+    {
+      "marca": "muebleria",
+      "plataforma": "facebook",
+      "via": "viralfinder (API propia del dueño)"
+    },
+    {
+      "marca": "muebleria",
+      "plataforma": "instagram",
+      "via": "viralfinder (API propia del dueño)"
+    },
+    {
+      "marca": "muebleria",
+      "plataforma": "youtube",
+      "via": "directo (API oficial de YouTube, canal @NOTENGORESPUESTAS)"
+    }
+  ],
+  "eventos_envia": [
+    "publicacion.hecha",
+    "publicacion.fallida",
+    "video.creado",
+    "archivo.subido",
+    "error.ocurrido",
+    "resultado.metricas",
+    "mejora.propuesta"
+  ]
+}

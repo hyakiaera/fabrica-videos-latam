@@ -129,6 +129,11 @@ def publicar(cfg: dict, video: Path, datos: dict) -> dict:
         resultado = propio
     resultado = dict(resultado or {})
     resultado["reporte"] = datos["reporte_publicacion"]
+    try:  # aviso al cerebro HYAKIAERA, red por red (si está configurado)
+        from fabrica import cerebro
+        cerebro.publicaciones(datos, datos["reporte_publicacion"])
+    except Exception:
+        pass
     return resultado
 
 

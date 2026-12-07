@@ -76,6 +76,11 @@ def hacer_video(cfg: dict, tema: dict, opciones_salida: set[str]) -> Path:
     nombre = f"{_slug(tema['tema'])} #{numero:03d}"
     trabajo = config.RAIZ / "storage" / "fabrica" / nombre
     logger.info(f"=== {tema['tema']} | {tema['categoria']} | estilo {estilo.nombre} ===")
+    try:
+        from fabrica import cerebro
+        cerebro.actividad("trabajando", f"Video: {tema['tema']}")
+    except Exception:
+        pass
 
     fotos_propias = {}
     if tema.get("carpetas_fotos"):
@@ -195,6 +200,12 @@ def hacer_video(cfg: dict, tema: dict, opciones_salida: set[str]) -> Path:
             for k, corto in enumerate(hz.shorts_del_largo(guardado, datos, trabajo / "shorts"), 1):
                 shutil.copy(corto, temporal / f"{nombre} - short {k}.mp4")
         en_drive = salidas.subir_drive(cfg, temporal, ruta_relativa)
+    try:  # aviso al cerebro HYAKIAERA (si está configurado); no cambia nada del video
+        from fabrica import cerebro
+        cerebro.video_hecho(datos, tema, guardado, f"{ruta_relativa}/{nombre}.mp4" if en_drive else None)
+        cerebro.copiar_resultado(cfg, guardado, "muebleria" if tema.get("formato") == "anuncio" else "desvergue")
+    except Exception:
+        pass
     publicado = False
     if "publicar" in opciones_salida and datos.get("calidad"):
         logger.warning("Publicar: este video NO se publica por la revisión: " + "; ".join(datos["calidad"]))
@@ -392,6 +403,11 @@ def main(argv=None) -> int:
         try:
             from fabrica import youtube_canal2
             youtube_canal2.revisar()
+        except Exception:
+            pass
+        try:  # cerebro HYAKIAERA: solo avisa y muestra el estado de las conexiones
+            from fabrica import cerebro
+            cerebro.iniciar()
         except Exception:
             pass
 

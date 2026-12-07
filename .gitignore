@@ -52,3 +52,6 @@ htmlcov/
 /storage/fabrica/
 /.applio/
 /.applio_modelos/
+
+# Cerebro HYAKIAERA: clave y pendientes de la conexión (nunca a GitHub)
+hyakiaera/estado/

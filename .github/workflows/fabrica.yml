@@ -171,6 +171,13 @@ jobs:
           YT2_TIPOS: ${{ vars.YT2_TIPOS || secrets.YT2_TIPOS }}
           YT2_PRIVACIDAD: ${{ vars.YT2_PRIVACIDAD || secrets.YT2_PRIVACIDAD }}
           YT2_MAXIMO: ${{ vars.YT2_MAXIMO || secrets.YT2_MAXIMO }}
+          # Cerebro HYAKIAERA (opcional; vacío = la fábrica trabaja sola). FABRICA.md, sección 24
+          HYAKIAERA_URL: ${{ secrets.HYAKIAERA_URL || vars.HYAKIAERA_URL }}
+          HYAKIAERA_URL_RESPALDO: ${{ secrets.HYAKIAERA_URL_RESPALDO || vars.HYAKIAERA_URL_RESPALDO }}
+          HYAKIAERA_INVITACION: ${{ secrets.HYAKIAERA_INVITACION }}
+          HYAKIAERA_CLAVE: ${{ secrets.HYAKIAERA_CLAVE }}
+          HYAKIAERA_CIFRADO: ${{ secrets.HYAKIAERA_CIFRADO }}
+          HYAKIAERA_INSTANCIA: github
           EVENTO: ${{ github.event_name }}
           CRON: ${{ github.event.schedule }}
           IN_CANTIDAD: ${{ inputs.cantidad || '1' }}
@@ -288,7 +295,7 @@ jobs:
         run: |
           git config user.name "fabrica-bot"
           git config user.email "fabrica-bot@users.noreply.github.com"
-          ARCHIVOS="estado/historial.json estado/avatares.json estado/rendimiento.json estado/fotos_usadas.json estado/reporte_youtube.txt estado/reporte_youtube_2.txt estado/youtube_canal2.json estado/semanal.json estado/informe_semanal.txt"
+          ARCHIVOS="estado/historial.json estado/avatares.json estado/rendimiento.json estado/fotos_usadas.json estado/reporte_youtube.txt estado/reporte_youtube_2.txt estado/youtube_canal2.json estado/semanal.json estado/informe_semanal.txt estado/cerebro_clave.enc estado/conexiones.md estado/conexiones.json"
           # Si otra corrida guardó primero, se JUNTAN los dos historiales (nunca se pierde ninguno)
           # y se sube encima de lo último de GitHub.
           for intento in 1 2 3 4 5; do

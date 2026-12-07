@@ -526,3 +526,38 @@ Una vez por semana la fábrica hace sola un informe con lo que funcionó en cada
 - **Facebook e Instagram:** salen cuando tu API ViralFinder tenga `/stats` (pídelo pegando `docs/pedido_para_viralfinder.md` en Replit). Mientras tanto, el informe lo avisa.
 
 Dónde verlo: Drive → `Fabrica de Videos/Informes semanales/informe AAAA-MM-DD.txt` (uno por semana, para comparar). No cambia nada solo: tú decides qué hacer más.
+
+## 24. Cerebro HYAKIAERA (monitorear todo)
+
+La fábrica le **avisa** a tu cerebro HYAKIAERA lo que pasa. No cambia cómo se hacen ni se publican los videos. Si no hay cerebro, o no responde, todo sigue igual.
+
+**Qué le avisa:**
+- video creado (con su nota de calidad);
+- video subido a Drive;
+- publicado o fallido, red por red y con su marca (desvergue, notengorespuestas o muebleria);
+- errores;
+- vistas de YouTube de los últimos 30 días.
+
+**Órdenes que atiende:**
+- `analisis.canal`: manda tus informes;
+- `diagnostico.reparar`: explica qué falló;
+- `mejora.aplicar`: la anota, pero **no cambia la producción sola**.
+
+Con cerebro también guarda una copia de cada video en `Mi unidad/HYAKIAERA CEREBRO/fabrica-videos/<marca>/`.
+
+**Puntos de color** de todas las conexiones (cerebro, tu API, YouTube 2, Upload-Post, Drive, YouTube API):
+- en GitHub: `estado/conexiones.md`, actualizado en cada corrida;
+- en tu PC: doble clic en `panel-fabrica.bat`.
+
+### Casillas
+
+| Nombre | Dónde va en GitHub | Qué es |
+|---|---|---|
+| `HYAKIAERA_URL` | Secret | Dirección del cerebro (debe ser de internet, no `localhost`) |
+| `HYAKIAERA_URL_RESPALDO` | Secret (opcional) | Otra dirección, por si la principal no responde |
+| `HYAKIAERA_INVITACION` | Secret | Tu código de invitación |
+| `HYAKIAERA_CIFRADO` | Secret | Una contraseña que inventes tú (larga). Sirve para guardar cifrada la clave del cerebro entre corridas, porque el repositorio es público |
+
+En la PC las mismas casillas están en el panel (`panel-fabrica.bat` → Ajustes) y se guardan solo en tu archivo `.env`.
+
+**GitHub no puede llegar a `localhost`:** ese es el cerebro de tu PC. En GitHub se conectará cuando el cerebro tenga su dirección en internet.
