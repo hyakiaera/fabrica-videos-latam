@@ -172,6 +172,10 @@ def terminar() -> None:
             _cerebro.detener()
             guardar_cifrado()
             e = _cerebro.estado_conexion()
+            if not _cerebro.conectado and not _cerebro._visto and e["color"] == "gris":
+                local = any(x in _cerebro.url for x in ("localhost", "127.0.0.1"))
+                e = {"color": "rojo", "texto": "El cerebro no responde" + (
+                    ": su dirección es localhost (tu PC) y GitHub no puede llegar ahí" if local and en_github() else "")}
             _punto("cerebro", e["color"], e["texto"])
     except Exception as e:
         logger.warning(f"HYAKIAERA: no se pudo cerrar bien la conexión ({e})")
