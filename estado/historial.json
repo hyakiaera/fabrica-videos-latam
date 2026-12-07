@@ -4230,5 +4230,34 @@
   "edicion": "amarillo",
   "calidad": [],
   "arranque": "Antes llenaban estadios en Estados Unidos."
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 184,
+  "fecha": "2026-12-07T01:45",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡Renueva tu comedor y sala con lo que acaba de llegar! Tenemos comedores nuevos y salas usadas como nuevas con precios que no vas a creer, ¡ven a verlos y aparta el tuyo!",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¡Renueva tu comedor y sala! Ofertas increíbles en Mueblería (Resale Furniture )",
+  "archivo": "salida/anuncios muebleria/2026-12-07/anuncio-muebleria-resale-furniture-renueva-tu-comedor-y-sala #184.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-12-07/anuncio-muebleria-resale-furniture-renueva-tu-comedor-y-sala #184.mp4",
+  "hashtags": [
+   "#muebleria",
+   "#resalefurniture",
+   "#houston",
+   "#comedores",
+   "#salas",
+   "#mueblesusados",
+   "#ofertas"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Local Forecast - Elevator» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Renueva tu comedor y sala con lo nuevo que llegó a Mueblería Resale Furniture en Houston. ¡Visítanos hoy!",
+  "musica": "Local Forecast - Elevator-28lufs.mp3",
+  "edicion": "caja_negra",
+  "calidad": [],
+  "arranque": "Renovar tu casa nunca fue tan fácil."
  }
 ]
