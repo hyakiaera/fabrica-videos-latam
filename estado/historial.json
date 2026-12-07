@@ -4318,5 +4318,34 @@
   "edicion": "",
   "calidad": [],
   "arranque": "Nadie te dice que tu propia cara puede terminar protagonizando un chatbot viral en internet sin que sepas nada."
+ },
+ {
+  "mezcla": "deportes",
+  "numero": 187,
+  "fecha": "2026-12-07T15:48",
+  "tema": "La brutal carrera de Cristiano y Messi hacia los 1,000 goles",
+  "categoria": "deportes",
+  "estilo": "cinematografico",
+  "titulo": "¡Cristiano y Messi a los 1000 goles! La brutal carrera",
+  "archivo": "salida/2026-12-07/deportes/la-brutal-carrera-de-cristiano-y-messi-hacia-los-1-000-goles #187.mp4",
+  "automatico": true,
+  "nota": 78.0,
+  "drive": "2026-12-07/deportes/la-brutal-carrera-de-cristiano-y-messi-hacia-los-1-000-goles #187.mp4",
+  "hashtags": [
+   "#CristianoRonaldo",
+   "#LionelMessi",
+   "#Futbol",
+   "#Soccer",
+   "#Récord",
+   "#Deportes",
+   "#GOAT"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Volatile Reaction» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre cómo va la brutal carrera entre Cristiano Ronaldo y Lionel Messi por llegar a la histórica cifra de los mil goles en su carrera profesional.",
+  "musica": "Volatile Reaction.mp3",
+  "edicion": "poppins_caja",
+  "calidad": [],
+  "arranque": "Novecientos ochenta y ocho goles lleva Cristiano Ronaldo en su carrera."
  }
 ]

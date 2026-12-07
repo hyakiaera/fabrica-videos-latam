@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-07 10:06 UTC",
+ "fecha": "2026-12-07 15:48 UTC",
  "conexiones": {
   "viralfinder": {
    "color": "verde",
@@ -22,8 +22,8 @@
    "texto": "Google Drive: conectado"
   },
   "cerebro": {
-   "color": "gris",
-   "texto": "Conectando con el cerebro HYAKIAERA…"
+   "color": "rojo",
+   "texto": "El cerebro no responde: su dirección es localhost (tu PC) y GitHub no puede llegar ahí"
   }
  }
 }
