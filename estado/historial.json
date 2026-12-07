@@ -4289,5 +4289,34 @@
   "edicion": "caja_roja",
   "calidad": [],
   "arranque": "Todos vieron la carrera."
+ },
+ {
+  "mezcla": "mundo",
+  "numero": 186,
+  "fecha": "2026-12-07T10:06",
+  "tema": "Una mujer descubre que su rostro fue clonado en un chatbot de IA sin su permiso",
+  "categoria": "tecnologia",
+  "estilo": "explicativo",
+  "titulo": "Una mujer descubre que su rostro fue clonado en un chatbot de IA sin su permiso",
+  "archivo": "salida/2026-12-07/tecnologia/una-mujer-descubre-que-su-rostro-fue-clonado-en-un-chatbot-d #186.mp4",
+  "automatico": true,
+  "nota": 82.0,
+  "drive": "2026-12-07/tecnologia/una-mujer-descubre-que-su-rostro-fue-clonado-en-un-chatbot-d #186.mp4",
+  "hashtags": [
+   "#InteligenciaArtificial",
+   "#Tecnologia",
+   "#Privacidad",
+   "#Ciberseguridad",
+   "#Noticias",
+   "#AI",
+   "#Chatbot"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Dark Fog» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Una mujer descubre sorprendida que su rostro fue clonado para crear un chatbot viral de inteligencia artificial sin su autorización previa.",
+  "musica": "misterio.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "Nadie te dice que tu propia cara puede terminar protagonizando un chatbot viral en internet sin que sepas nada."
  }
 ]

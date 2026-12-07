@@ -1,0 +1,29 @@
+{
+ "fecha": "2026-12-07 10:06 UTC",
+ "conexiones": {
+  "viralfinder": {
+   "color": "verde",
+   "texto": "Tu API ViralFinder: clave puesta (se confirma al publicar)"
+  },
+  "youtube_2": {
+   "color": "verde",
+   "texto": "YouTube 2º canal (@NOTENGORESPUESTAS): permiso OK"
+  },
+  "upload_post": {
+   "color": "verde",
+   "texto": "Upload-Post (X y Threads): clave puesta"
+  },
+  "youtube_api": {
+   "color": "verde",
+   "texto": "YouTube API (estadísticas): clave puesta"
+  },
+  "drive": {
+   "color": "verde",
+   "texto": "Google Drive: conectado"
+  },
+  "cerebro": {
+   "color": "gris",
+   "texto": "Conectando con el cerebro HYAKIAERA…"
+  }
+ }
+}
