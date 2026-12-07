@@ -4165,13 +4165,14 @@
    "#carsofinstagram",
    "#driving"
   ],
-  "publicado": false,
+  "publicado": true,
   "credito_musica": "Música: «Inspired» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
   "descripcion": "Descubre cómo identificar la fecha de caducidad de tus neumáticos usando el código DOT de cuatro dígitos. Aprende a leerlo en segundos.",
   "musica": "Inspired.mp3",
   "edicion": "",
   "calidad": [],
-  "arranque": "El 100 por ciento de los conductores ignora la verdadera edad de sus neumáticos."
+  "arranque": "El 100 por ciento de los conductores ignora la verdadera edad de sus neumáticos.",
+  "publicado_mejor": true
  },
  {
   "mezcla": "",
@@ -4200,5 +4201,34 @@
   "edicion": "grande_centro",
   "calidad": [],
   "arranque": "Y justo ahí, en medio de la estepa patagónica, el viento azota sin piedad."
+ },
+ {
+  "mezcla": "entretenimiento",
+  "numero": 183,
+  "fecha": "2026-12-07T00:10",
+  "tema": "Por qué EE.UU. canceló la visa a estos famosos mexicanos",
+  "categoria": "entretenimiento",
+  "estilo": "realista",
+  "titulo": "Por qué EE.UU. canceló la visa a Grupo Firme y más famosos",
+  "archivo": "salida/2026-12-06/entretenimiento/por-que-ee-uu-cancelo-la-visa-a-estos-famosos-mexicanos #183.mp4",
+  "automatico": true,
+  "nota": 76.0,
+  "drive": "2026-12-06/entretenimiento/por-que-ee-uu-cancelo-la-visa-a-estos-famosos-mexicanos #183.mp4",
+  "hashtags": [
+   "#GrupoFirme",
+   "#KarinaTorres",
+   "#VisaAmericana",
+   "#Entretenimiento",
+   "#Famosos",
+   "#USVisas",
+   "#Noticias"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Fluffing a Duck» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre las razones por las cuales diversas figuras del entretenimiento mexicano han perdido sus permisos migratorios para ingresar a Estados Unidos.",
+  "musica": "Fluffing a Duck.mp3",
+  "edicion": "amarillo",
+  "calidad": [],
+  "arranque": "Antes llenaban estadios en Estados Unidos."
  }
 ]
