@@ -4258,6 +4258,36 @@
   "musica": "Local Forecast - Elevator-28lufs.mp3",
   "edicion": "caja_negra",
   "calidad": [],
-  "arranque": "Renovar tu casa nunca fue tan fácil."
+  "arranque": "Renovar tu casa nunca fue tan fácil.",
+  "publicado_mejor": null
+ },
+ {
+  "mezcla": "deportes",
+  "numero": 185,
+  "fecha": "2026-12-07T02:40",
+  "tema": "El divertido cruce entre Colapinto y Verstappen por Messi",
+  "categoria": "deportes",
+  "estilo": "caricatura",
+  "titulo": "¡Cruce divertido entre Colapinto y Verstappen por Messi!",
+  "archivo": "salida/2026-12-07/deportes/el-divertido-cruce-entre-colapinto-y-verstappen-por-messi #185.mp4",
+  "automatico": true,
+  "nota": 86.8,
+  "drive": "2026-12-07/deportes/el-divertido-cruce-entre-colapinto-y-verstappen-por-messi #185.mp4",
+  "hashtags": [
+   "#Colapinto",
+   "#Verstappen",
+   "#AbuDhabiGP",
+   "#Messi",
+   "#Formula1",
+   "#F1",
+   "#Deportes"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Monkeys Spinning Monkeys» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre el divertido intercambio entre Franco Colapinto y Max Verstappen sobre Lionel Messi en la previa del Gran Premio de Abu Dhabi.",
+  "musica": "Monkeys Spinning Monkeys.mp3",
+  "edicion": "caja_roja",
+  "calidad": [],
+  "arranque": "Todos vieron la carrera."
  }
 ]
