@@ -4347,5 +4347,34 @@
   "edicion": "poppins_caja",
   "calidad": [],
   "arranque": "Novecientos ochenta y ocho goles lleva Cristiano Ronaldo en su carrera."
+ },
+ {
+  "mezcla": "deportes",
+  "numero": 188,
+  "fecha": "2026-12-08T03:15",
+  "tema": "Polémica por pelotazo de Lionel Messi en la MLS",
+  "categoria": "deportes",
+  "estilo": "comic",
+  "titulo": "¿Fue roja para Lionel Messi? Polémica en la MLS",
+  "archivo": "salida/2026-12-08/deportes/polemica-por-pelotazo-de-lionel-messi-en-la-mls #188.mp4",
+  "automatico": true,
+  "nota": 88.0,
+  "drive": "2026-12-08/deportes/polemica-por-pelotazo-de-lionel-messi-en-la-mls #188.mp4",
+  "hashtags": [
+   "#Messi",
+   "#MLS",
+   "#InterMiami",
+   "#Futbol",
+   "#Deportes",
+   "#Soccer"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Long Note Two» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Polémica total en la Major League Soccer tras un pelotazo de Lionel Messi. ¿Era tarjeta roja o exageran? Coméntanos tu opinión.",
+  "musica": "Long Note Two.mp3",
+  "edicion": "verde_neon",
+  "calidad": [],
+  "arranque": "Si sigues cada partido de la Major League Soccer, esta jugada te interesa.",
+  "publicado_mejor": true
  }
 ]

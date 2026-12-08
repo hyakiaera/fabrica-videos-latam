@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-07 15:48 UTC",
+ "fecha": "2026-12-08 03:20 UTC",
  "conexiones": {
   "viralfinder": {
    "color": "verde",
@@ -24,6 +24,26 @@
   "cerebro": {
    "color": "rojo",
    "texto": "El cerebro no responde: su dirección es localhost (tu PC) y GitHub no puede llegar ahí"
+  },
+  "pub_youtube_desvergue": {
+   "color": "rojo",
+   "texto": "YouTube (desvergue): La cuenta no está conectada o no tiene credenciales disponibles."
+  },
+  "pub_facebook_desvergue": {
+   "color": "verde",
+   "texto": "Facebook (desvergue): publicó bien"
+  },
+  "pub_instagram_desvergue": {
+   "color": "verde",
+   "texto": "Instagram (desvergue): publicó bien"
+  },
+  "pub_x_threads_desvergue": {
+   "color": "rojo",
+   "texto": "X (Upload-Post) (desvergue): se acabaron las 10 publicaciones gratis del mes"
+  },
+  "pub_youtube_notengorespuestas": {
+   "color": "verde",
+   "texto": "YouTube 2º canal (notengorespuestas): publicó bien"
   }
  }
 }
