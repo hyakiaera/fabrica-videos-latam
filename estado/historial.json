@@ -4404,5 +4404,34 @@
   "edicion": "",
   "calidad": [],
   "arranque": "¿Sabías que la Torre Eiffel fue vendida dos veces como simple chatarra?"
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 190,
+  "fecha": "2026-12-08T06:56",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡Llegó mercancía nueva en recámaras y colchones, y tenemos comedores usados como nuevos! Precios que no vas a creer, ven a verlos y aparta el tuyo hoy.",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¿Sabías que llegó mercancía nueva en recámaras y colchones?",
+  "archivo": "salida/anuncios muebleria/2026-12-08/anuncio-muebleria-resale-furniture-llego-mercancia-nueva-en- #190.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-12-08/anuncio-muebleria-resale-furniture-llego-mercancia-nueva-en- #190.mp4",
+  "hashtags": [
+   "#muebles",
+   "#colchones",
+   "#houston",
+   "#recamaras",
+   "#resalefurniture",
+   "#comedores",
+   "#ofertas"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Fluffing a Duck» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "¡Llegó mercancía nueva en recámaras y colchones, y comedores usados como nuevos en Mueblería (Resale Furniture ) en Houston! Ven hoy.",
+  "musica": "Fluffing a Duck-28lufs.mp3",
+  "edicion": "anton_amarillo",
+  "calidad": [],
+  "arranque": "14109 S Post Oak Rd es la dirección que no debes olvidar hoy."
  }
 ]

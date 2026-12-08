@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-08 06:10 UTC",
+ "fecha": "2026-12-08 06:56 UTC",
  "conexiones": {
   "viralfinder": {
    "color": "verde",
@@ -44,6 +44,10 @@
   "pub_youtube_notengorespuestas": {
    "color": "verde",
    "texto": "YouTube 2º canal (notengorespuestas): publicó bien"
+  },
+  "pub_facebook_muebleria": {
+   "color": "verde",
+   "texto": "Facebook (muebleria): publicó bien"
   }
  }
 }
