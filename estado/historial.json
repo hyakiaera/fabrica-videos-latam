@@ -4376,5 +4376,33 @@
   "calidad": [],
   "arranque": "Si sigues cada partido de la Major League Soccer, esta jugada te interesa.",
   "publicado_mejor": true
+ },
+ {
+  "mezcla": "",
+  "numero": 189,
+  "fecha": "2026-12-08T05:56",
+  "tema": "El día que un hombre vendió la Torre Eiffel dos veces",
+  "categoria": "documental",
+  "estilo": "noticiero",
+  "titulo": "¿Sabías que un hombre logró vender la Torre Eiffel dos veces?",
+  "archivo": "salida/videos horizontales/2026-12-08/el-dia-que-un-hombre-vendio-la-torre-eiffel-dos-veces #189.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "videos horizontales/2026-12-08/el-dia-que-un-hombre-vendio-la-torre-eiffel-dos-veces #189.mp4",
+  "hashtags": [
+   "#TorreEiffel",
+   "#Historia",
+   "#VictorLustig",
+   "#Curiosidades",
+   "#EiffelTower",
+   "#History"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Carefree» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre la increíble historia de Victor Lustig, el estafador que logró vender la emblemática Torre Eiffel en dos ocasiones distintas.",
+  "musica": "Carefree-30lufs.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "¿Sabías que la Torre Eiffel fue vendida dos veces como simple chatarra?"
  }
 ]
