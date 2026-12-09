@@ -198,47 +198,47 @@
     {
       "marca": "desvergue",
       "plataforma": "youtube",
-      "via": "viralfinder (API propia del dueño)"
+      "via": "desvergue_api"
     },
     {
       "marca": "desvergue",
       "plataforma": "facebook",
-      "via": "viralfinder (API propia del dueño)"
+      "via": "desvergue_api"
     },
     {
       "marca": "desvergue",
       "plataforma": "instagram",
-      "via": "viralfinder (API propia del dueño)"
+      "via": "desvergue_api"
     },
     {
       "marca": "desvergue",
       "plataforma": "x",
-      "via": "upload-post"
+      "via": "directo"
     },
     {
       "marca": "desvergue",
       "plataforma": "threads",
-      "via": "upload-post"
+      "via": "directo"
     },
     {
       "marca": "notengorespuestas",
       "plataforma": "youtube",
-      "via": "directo (API oficial de YouTube)"
+      "via": "directo"
     },
     {
       "marca": "muebleria",
       "plataforma": "facebook",
-      "via": "viralfinder (API propia del dueño)"
+      "via": "desvergue_api"
     },
     {
       "marca": "muebleria",
       "plataforma": "instagram",
-      "via": "viralfinder (API propia del dueño)"
+      "via": "desvergue_api"
     },
     {
       "marca": "muebleria",
       "plataforma": "youtube",
-      "via": "directo (API oficial de YouTube, canal @NOTENGORESPUESTAS)"
+      "via": "directo"
     }
   ],
   "eventos_envia": [
@@ -249,5 +249,134 @@
     "error.ocurrido",
     "resultado.metricas",
     "mejora.propuesta"
+  ],
+  "publicacion": [
+    {
+      "marca": "desvergue",
+      "plataforma": "youtube",
+      "cuenta": "@DESVERGUEOFFICIAL",
+      "como": "La fábrica (GitHub Actions) manda el video a la API ViralFinder del dueño, que lo sube a YouTube",
+      "automatico": true,
+      "revision_humana": false,
+      "frecuencia": "1 al día (el automático con mejor nota) + los que pide el dueño",
+      "horario": "desde las 4pm hora de Houston",
+      "formatos": [
+        "video_vertical",
+        "video_horizontal"
+      ],
+      "necesita": [
+        "VIRALFINDER_API_KEY",
+        "YouTube conectado en ViralFinder"
+      ],
+      "limites": "una revisión automática de calidad decide si sale"
+    },
+    {
+      "marca": "desvergue",
+      "plataforma": "facebook",
+      "cuenta": "página del dueño",
+      "como": "API ViralFinder del dueño (Reels)",
+      "automatico": true,
+      "revision_humana": false,
+      "frecuencia": "1 al día + pedidos",
+      "horario": "desde las 4pm hora de Houston",
+      "formatos": [
+        "video_vertical",
+        "video_horizontal"
+      ],
+      "necesita": [
+        "VIRALFINDER_API_KEY"
+      ],
+      "limites": "200 MB por video"
+    },
+    {
+      "marca": "desvergue",
+      "plataforma": "instagram",
+      "cuenta": "cuenta del dueño",
+      "como": "API ViralFinder del dueño (Reels, publicación aparte)",
+      "automatico": true,
+      "revision_humana": false,
+      "frecuencia": "1 al día + pedidos",
+      "horario": "desde las 4pm hora de Houston",
+      "formatos": [
+        "video_vertical"
+      ],
+      "necesita": [
+        "VIRALFINDER_API_KEY"
+      ],
+      "limites": "5 hashtags"
+    },
+    {
+      "marca": "desvergue",
+      "plataforma": "x",
+      "cuenta": "cuenta del dueño",
+      "como": "Upload-Post",
+      "automatico": true,
+      "revision_humana": false,
+      "frecuencia": "cuando hay cupo",
+      "horario": "con los demás",
+      "formatos": [
+        "video_vertical"
+      ],
+      "necesita": [
+        "UPLOAD_POST_API_KEY",
+        "UPLOAD_POST_USERNAME"
+      ],
+      "limites": "10 publicaciones gratis al mes (también Threads)"
+    },
+    {
+      "marca": "notengorespuestas",
+      "plataforma": "youtube",
+      "cuenta": "@NOTENGORESPUESTAS",
+      "como": "Sube directo con la API oficial de YouTube desde GitHub Actions (sale entre 15 y 90 min después, al azar)",
+      "automatico": true,
+      "revision_humana": false,
+      "frecuencia": "hasta 4 al día",
+      "horario": "a cualquier hora en que trabaja la fábrica",
+      "formatos": [
+        "video_vertical",
+        "video_horizontal"
+      ],
+      "necesita": [
+        "YT2_CLIENT_ID",
+        "YT2_CLIENT_SECRET",
+        "YT2_REFRESH_TOKEN",
+        "YT2_TIPOS"
+      ],
+      "limites": "cuota de YouTube: unas 6 subidas al día"
+    },
+    {
+      "marca": "muebleria",
+      "plataforma": "facebook",
+      "cuenta": "página del dueño",
+      "como": "API ViralFinder del dueño",
+      "automatico": true,
+      "revision_humana": false,
+      "frecuencia": "1 anuncio al día",
+      "horario": "1:35pm hora de Houston",
+      "formatos": [
+        "video_vertical"
+      ],
+      "necesita": [
+        "VIRALFINDER_API_KEY"
+      ],
+      "limites": "solo si PUBLICAR incluye anuncios"
+    },
+    {
+      "marca": "muebleria",
+      "plataforma": "youtube",
+      "cuenta": "@NOTENGORESPUESTAS",
+      "como": "API oficial de YouTube (el anuncio también sube al 2º canal porque YT2_TIPOS incluye anuncio)",
+      "automatico": true,
+      "revision_humana": false,
+      "frecuencia": "1 al día",
+      "horario": "1:35pm hora de Houston",
+      "formatos": [
+        "video_vertical"
+      ],
+      "necesita": [
+        "YT2_REFRESH_TOKEN"
+      ],
+      "limites": "cuota de YouTube"
+    }
   ]
 }

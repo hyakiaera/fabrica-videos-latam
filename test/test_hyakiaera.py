@@ -215,6 +215,7 @@ class TestCerebro(unittest.TestCase):
         permitidas = {"hyakids", "desvergue", "notengorespuestas", "muebleria", "personal", "juego"}
         self.assertTrue(set(ficha["marcas"]) <= permitidas)
         self.assertTrue(all(d["marca"] in permitidas for d in ficha["destinos"]))
+        self.assertTrue(all(d["via"] in ("directo", "desvergue_api", "publicador_cerebro") for d in ficha["destinos"]))
         self.assertTrue(all(not any(ch.isdigit() for ch in c["accion"]) for c in ficha["capacidades"]))
         acciones = {c["accion"] for c in ficha["capacidades"]}
         self.assertIn("diagnostico.reparar", acciones)
