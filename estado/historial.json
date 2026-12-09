@@ -4519,5 +4519,34 @@
   "edicion": "",
   "calidad": [],
   "arranque": "Todos vieron dos millones fáciles."
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 194,
+  "fecha": "2026-12-09T04:47",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡Renueva tu casa en Houston hoy mismo! Llegó mercancía nueva en salas y comedores, y tenemos recámaras usadas como nuevas con precios que no vas a creer, ¡ven a verlos y aparta el tuyo!",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¿Renuevas tu casa hoy mismo o esperas a que suban los precios?",
+  "archivo": "salida/anuncios muebleria/2026-12-09/anuncio-muebleria-resale-furniture-renueva-tu-casa-en-housto #194.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-12-09/anuncio-muebleria-resale-furniture-renueva-tu-casa-en-housto #194.mp4",
+  "hashtags": [
+   "#muebleria",
+   "#houston",
+   "#muebles",
+   "#salas",
+   "#comedores",
+   "#recamaras",
+   "#resalefurniture"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Monkeys Spinning Monkeys» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "¡Renueva tu casa en Houston hoy mismo! Salas, comedores y recámaras increíbles te esperan. Visítanos en Mueblería (Resale Furniture ).",
+  "musica": "Monkeys Spinning Monkeys-28lufs.mp3",
+  "edicion": "verde_neon",
+  "calidad": [],
+  "arranque": "¿Renuevas tu casa hoy mismo o esperas a que suban los precios?"
  }
 ]
