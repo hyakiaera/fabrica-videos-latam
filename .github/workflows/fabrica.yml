@@ -14,6 +14,8 @@ on:
     - cron: "17 17 * * 0,6"    # 11am sábado y domingo
     - cron: "17 21 * * 0,6"    # 3pm sábado y domingo
     - cron: "17 1 * * 0,1"     # 7pm sábado y domingo (en UTC ya es domingo y lunes)
+  repository_dispatch:
+    types: [hyakiaera]   # el cerebro HYAKIAERA despierta a la fábrica para que haga lo que pidió
   workflow_dispatch:
     inputs:
       cantidad:
@@ -207,6 +209,10 @@ jobs:
           YOUTUBE_CANAL2: ${{ vars.YOUTUBE_CANAL2 || secrets.YOUTUBE_CANAL2 }}
         run: |
           cp config.example.toml config.toml
+          # El cerebro despertó a la fábrica: solo hace lo que él pidió (como si lo pidieras tú).
+          if [ "$EVENTO" = "repository_dispatch" ]; then
+            python -m fabrica --solo-cerebro; exit $?
+          fi
           MARCA=()
           case "$IN_LOGO" in
             http*) MARCA+=(--logo-link "$IN_LOGO") ;;

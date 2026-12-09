@@ -151,6 +151,41 @@ class TestCerebro(unittest.TestCase):
             self.assertEqual(c.estado_conexion()["color"], "rojo")
             cerebro.terminar()
 
+    def test_ordenes_como_si_fuera_el_dueno(self):
+        with mock.patch.dict(os.environ, {"VAR_PUBLICAR": "mejor,manual,anuncios", "IN_LOGO": "@DESVERGUEOFFICIAL",
+                                          "IN_DURACION": "1", "IN_VOZ": "hombre"}):
+            a = cerebro.argumentos_como_dueno("vertical", {"tema": "Messi gana", "estilo": "caricatura"})
+            self.assertIn("descargar,drive,publicar", a)            # "manual": lo pedido se publica
+            self.assertEqual(a[a.index("--tema") + 1], "Messi gana")
+            self.assertIn("--texto-marca", a)
+            sin = cerebro.argumentos_como_dueno("vertical", {"tema": "x", "publicar": False})
+            self.assertIn("descargar,drive", sin)
+            self.assertNotIn("descargar,drive,publicar", sin)
+            self.assertIn("--anuncio", cerebro.argumentos_como_dueno("anuncio", {}))
+            self.assertIn("descargar,drive,publicar", cerebro.argumentos_como_dueno("anuncio", {}))
+        with mock.patch.dict(os.environ, {"VAR_PUBLICAR": "mejor"}):   # sin "manual": solo a Drive
+            self.assertIn("descargar,drive", cerebro.argumentos_como_dueno("vertical", {"tema": "x"}))
+            self.assertNotIn("descargar,drive,publicar", cerebro.argumentos_como_dueno("vertical", {"tema": "x"}))
+        with mock.patch.dict(os.environ, {"VAR_PUBLICAR": "si", "IN_VOZ": "mi voz"}):
+            a = cerebro.argumentos_como_dueno("vertical", {"tema": "x", "voz": "rm -rf"})
+            self.assertEqual(a[a.index("--voz") + 1], "hombre")      # solo voces conocidas
+
+    def test_orden_de_video_dice_que_salio(self):
+        historial = Path(self.tmp.name) / "historial.json"
+        historial.write_text("[]")
+        def correr(*a, **k):
+            historial.write_text('[{"titulo": "Messi gana", "drive": "2026-12-09/x.mp4", "publicado": true, "nota": 80}]')
+            self.assertEqual(k["env"]["HYAKIAERA_SIN_ORDENES"], "1")
+            return mock.Mock(returncode=0)
+        with mock.patch.object(cerebro, "RAIZ", Path(self.tmp.name)), \
+             mock.patch("subprocess.run", side_effect=correr):
+            (Path(self.tmp.name) / "estado").mkdir()
+            historial.rename(Path(self.tmp.name) / "estado" / "historial.json")
+            historial = Path(self.tmp.name) / "estado" / "historial.json"
+            r = cerebro.hacer_como_dueno("vertical", {"datos": {"tema": "Messi gana"}})
+        self.assertTrue(r["publicado"])
+        self.assertIn("Messi gana", r["resumen"])
+
     def test_respaldo_si_la_principal_no_responde(self):
         url = self._servidor()
         with mock.patch.dict(os.environ, {"HYAKIAERA_URL": "http://127.0.0.1:1", "HYAKIAERA_URL_RESPALDO": url}):

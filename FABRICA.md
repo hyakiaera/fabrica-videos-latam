@@ -561,3 +561,11 @@ Con cerebro también guarda una copia de cada video en `Mi unidad/HYAKIAERA CERE
 En la PC las mismas casillas están en el panel (`panel-fabrica.bat` → Ajustes) y se guardan solo en tu archivo `.env`.
 
 **GitHub no puede llegar a `localhost`:** ese es el cerebro de tu PC. En GitHub se conectará cuando el cerebro tenga su dirección en internet.
+
+### El cerebro puede pedirle videos (como si fueras tú)
+
+- **Qué puede pedir:** `video.crear` (tema, link, estilo, duración, detalles, voz hombre/mujer), `video.horizontal` y `anuncio.crear`. La fábrica los hace igual que cuando tú usas *Run workflow*: los guarda en Drive y los publica según tu variable `PUBLICAR` (`manual` para los verticales, `horizontal`, `anuncios`). Si la orden trae `publicar: false`, solo van a Drive.
+- **Cómo se despierta:**
+  - El proceso **«Despertar por el cerebro»** revisa el buzón cada 10 minutos. Si hay órdenes, arranca la fábrica.
+  - El cerebro también puede despertarla al instante con un `repository_dispatch` de tipo `hyakiaera`.
+- **Lo que nunca hace por orden del cerebro:** dinero real, borrar cosas, cambiar claves o cambiar su propio código.

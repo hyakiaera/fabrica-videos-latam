@@ -395,6 +395,8 @@ def main(argv=None) -> int:
     p.add_argument("--publicar-mejor", action="store_true",
                    help="al terminar, publicar el automático con mejor nota de las últimas 24 horas")
     p.add_argument("--solo-tendencias", action="store_true", help="solo mostrar temas elegidos")
+    p.add_argument("--solo-cerebro", action="store_true",
+                   help="solo atender las órdenes del cerebro HYAKIAERA (cuando él despierta a la fábrica)")
     p.add_argument("--repetir-cada", type=float, metavar="HORAS", help="modo PC: repetir cada N horas")
     p.add_argument("--estilos", action="store_true", help="listar estilos y salir")
     p.add_argument("--config", type=Path, help="archivo de perillas (por defecto fabrica.toml)")
@@ -405,11 +407,14 @@ def main(argv=None) -> int:
             youtube_canal2.revisar()
         except Exception:
             pass
-        try:  # cerebro HYAKIAERA: solo avisa y muestra el estado de las conexiones
+        try:  # cerebro HYAKIAERA: avisa, muestra las conexiones y hace lo que el cerebro pida
             from fabrica import cerebro
             cerebro.iniciar()
         except Exception:
             pass
+    if args.solo_cerebro:  # el cerebro despertó a la fábrica: sus órdenes ya se atendieron al iniciar
+        logger.info("Corrida para el cerebro HYAKIAERA: órdenes atendidas")
+        return 0
 
     if args.estilos:
         for clave, e in estilos.ESTILOS.items():

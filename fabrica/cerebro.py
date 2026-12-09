@@ -164,7 +164,8 @@ def iniciar():
             try:
                 _cerebro.conectar()
                 _cerebro.pulso()
-                _cerebro.revisar_ordenes(esperar=True)
+                if not os.environ.get("HYAKIAERA_SIN_ORDENES"):  # un video pedido por el cerebro no vuelve a leer órdenes
+                    _cerebro.revisar_ordenes(esperar=True)
             except OSError as e:
                 logger.info(f"HYAKIAERA: el cerebro no responde ({e}); la fábrica sigue sola")
             logger.info("HYAKIAERA: " + _cerebro.estado_conexion()["texto"]
@@ -319,7 +320,89 @@ def metricas(videos: list[dict], marca: str, dias: int = 30) -> None:  # marca: 
 
 
 # --- Órdenes del cerebro -------------------------------------------------------------------
+# --- Hacer videos por orden del cerebro, como si los pidiera el dueño -----------------------
+_UNO_A_LA_VEZ = threading.Lock()
+VOCES = {"hombre", "mujer"}
+
+
+def _salidas_como_dueno(tipo: str, datos: dict) -> str:
+    """Las mismas reglas de tu variable PUBLICAR que cuando tú pides un video con «Run workflow»."""
+    pub = os.environ.get("VAR_PUBLICAR", os.environ.get("PUBLICAR", "")).lower().replace(" ", "")
+    lista = set(pub.split(","))
+    if tipo == "anuncio":
+        publica = pub == "si" or "anuncios" in lista
+    elif tipo == "horizontal":
+        publica = pub == "si" or "horizontal" in lista or "manual" in lista
+    else:
+        publica = pub == "si" or "manual" in lista
+    if datos.get("publicar") is False or str(datos.get("publicar", "")).lower() in ("no", "false"):
+        publica = False
+    return "descargar,drive" + (",publicar" if publica else "")
+
+
+def argumentos_como_dueno(tipo: str, datos: dict) -> list[str]:
+    e = os.environ.get
+    args = ["--salidas", _salidas_como_dueno(tipo, datos), "--cantidad", "1",
+            "--duracion", str(datos.get("duracion") or e("IN_DURACION") or "1"),
+            "--avatar", str(datos.get("avatar") or e("IN_AVATAR") or "no")]
+    voz = str(datos.get("voz") or e("IN_VOZ") or "hombre").lower()
+    args += ["--voz", voz if voz in VOCES else "hombre", "--clonar-voz", "no"]
+    logo = e("IN_LOGO", "")
+    if logo.startswith("http"):
+        args += ["--logo-link", logo]
+    elif logo:
+        args += ["--texto-marca", logo]
+    if e("IN_POSICION_LOGO"):
+        args += ["--posicion-logo", e("IN_POSICION_LOGO")]
+    if tipo == "anuncio":
+        return args + ["--anuncio"]
+    args += ["--estilo", str(datos.get("estilo") or "auto")]
+    if tipo == "horizontal":
+        return args + ["--horizontal"]
+    tema = str(datos.get("tema") or datos.get("link") or datos.get("texto") or "").strip()
+    if tema:
+        args += ["--tema", tema[:500]]
+    if datos.get("detalles"):
+        args += ["--detalles", str(datos["detalles"])[:1000]]
+    return args
+
+
+def hacer_como_dueno(tipo: str, orden: dict) -> dict:
+    """Corre la fábrica para esa orden (un video a la vez) y dice qué salió."""
+    import sys
+    datos = dict(orden.get("datos") or {})
+    if orden.get("instrucciones") and not datos.get("tema") and tipo == "vertical":
+        datos["tema"] = orden["instrucciones"]
+    historial = RAIZ / "estado" / "historial.json"
+    antes = len(json.loads(historial.read_text(encoding="utf-8"))) if historial.exists() else 0
+    with _UNO_A_LA_VEZ:
+        actividad("trabajando", f"Orden del cerebro: {tipo} {datos.get('tema', '')}"[:200])
+        r = subprocess.run([sys.executable, "-m", "fabrica", *argumentos_como_dueno(tipo, datos)], cwd=RAIZ,
+                           env={**os.environ, "HYAKIAERA_SIN_ORDENES": "1"}, timeout=3 * 3600)
+    nuevos = json.loads(historial.read_text(encoding="utf-8"))[antes:] if historial.exists() else []
+    if r.returncode != 0 or not nuevos:
+        raise RuntimeError(f"la fábrica no terminó el video (código {r.returncode}); revisa el registro de la corrida")
+    v = nuevos[-1]
+    return {"resumen": f"Video listo: «{v.get('titulo', '')}»"
+                       + (" — publicado" if v.get("publicado") else " — guardado en Drive (sin publicar)"),
+            "titulo": v.get("titulo", ""), "archivo_drive": v.get("drive", ""),
+            "publicado": bool(v.get("publicado")), "nota_calidad": v.get("nota"),
+            "problemas": v.get("calidad", [])}
+
+
 def _atender_ordenes(c) -> None:
+    @c.al_recibir("video.crear")
+    def video(orden):
+        return hacer_como_dueno("vertical", orden)
+
+    @c.al_recibir("video.horizontal")
+    def video_largo(orden):
+        return hacer_como_dueno("horizontal", orden)
+
+    @c.al_recibir("anuncio.crear")
+    def anuncio(orden):
+        return hacer_como_dueno("anuncio", orden)
+
     @c.al_recibir("analisis.canal")
     def analisis(orden):
         canal = str((orden.get("datos") or {}).get("canal", "")).strip()

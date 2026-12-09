@@ -105,17 +105,22 @@
     },
     {
       "accion": "video.crear",
-      "descripcion": "Video vertical (Shorts/Reels) de 1 a 3 minutos sobre un tema, pedido o link",
+      "descripcion": "Video vertical (Shorts/Reels) de 1 a 3 minutos sobre un tema, pedido o link; lo hace como si lo pidiera el dueño (Drive y publicación según su variable PUBLICAR)",
       "necesita": [
         "internet"
       ],
       "entradas": {
-        "tema": "texto o link"
+        "tema": "texto o link",
+        "estilo": "auto o un estilo",
+        "duracion": "1 a 3 (minutos)",
+        "detalles": "lo que sí debe decir",
+        "voz": "hombre o mujer",
+        "publicar": "false para no publicar"
       },
       "salidas": {
         "video": "mp4 en Drive"
       },
-      "compartida": false
+      "compartida": true
     },
     {
       "accion": "video.horizontal",
@@ -126,7 +131,7 @@
       "salidas": {
         "video": "mp4 en Drive"
       },
-      "compartida": false
+      "compartida": true
     },
     {
       "accion": "anuncio.crear",
@@ -137,7 +142,7 @@
       "salidas": {
         "video": "mp4 en Drive"
       },
-      "compartida": false
+      "compartida": true
     },
     {
       "accion": "avatar.crear",

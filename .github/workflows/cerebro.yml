@@ -1,0 +1,38 @@
+name: Despertar por el cerebro
+
+# Cada 10 minutos mira si el cerebro HYAKIAERA dejó órdenes en el buzón (rama hyakiaera-buzon).
+# Si hay, despierta a la fábrica para que las haga. Tarda unos segundos y no hace nada más.
+# El cerebro también puede despertarla al instante con un "repository_dispatch" de tipo "hyakiaera".
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write   # para crear el evento que despierta a la fábrica
+  actions: read     # para ver si la fábrica ya está trabajando
+
+concurrency:
+  group: despertar-cerebro
+  cancel-in-progress: false
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: ¿Hay órdenes del cerebro?
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          ORDENES=$(gh api "repos/$REPO/contents/buzon/ordenes?ref=hyakiaera-buzon" --jq 'length' 2>/dev/null || echo 0)
+          echo "Órdenes en el buzón: $ORDENES"
+          [ "${ORDENES:-0}" -gt 0 ] || exit 0
+          # Si la fábrica ya está trabajando o en cola, ella misma atenderá las órdenes al empezar.
+          OCUPADA=$(gh api "repos/$REPO/actions/workflows/fabrica.yml/runs?per_page=5" \
+            --jq '[.workflow_runs[] | select(.status=="queued" or .status=="in_progress")] | length')
+          if [ "${OCUPADA:-0}" -gt 0 ]; then echo "La fábrica ya está trabajando: no hace falta despertarla"; exit 0; fi
+          gh api "repos/$REPO/dispatches" -f event_type=hyakiaera
+          echo "Fábrica despertada para atender al cerebro"
