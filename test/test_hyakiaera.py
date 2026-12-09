@@ -219,8 +219,9 @@ class TestCerebro(unittest.TestCase):
         self.assertTrue(all(not any(ch.isdigit() for ch in c["accion"]) for c in ficha["capacidades"]))
         acciones = {c["accion"] for c in ficha["capacidades"]}
         self.assertIn("diagnostico.reparar", acciones)
-        texto = cerebro.FICHA.read_text().lower()
-        for prohibido in ("api_key", "token", "secret", "inv_"):
+        # Solo NOMBRES de credenciales (como pide el contrato), nunca valores
+        texto = cerebro.FICHA.read_text()
+        for prohibido in ("inv_", "ya29.", "1//0", "Bearer "):
             self.assertNotIn(prohibido, texto)
 
 
