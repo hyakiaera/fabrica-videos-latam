@@ -27,6 +27,14 @@ Uso:
     def diagnosticar(orden):
         return {"resumen": "El token de YouTube venció; lo renové y publiqué de nuevo"}
 
+    # Admin → «Conexión al cerebro»: el dueño pega direcciones, invitación o clave y se guardan para siempre
+    cerebro.guardar_ajustes(url="http://127.0.0.1:8790", url_respaldo="https://cerebro.desvergueofficial.com",
+                            invitacion="...", clave="")   # clave: solo si el dueño creó una clave manual
+    cerebro.ajustes()                 # para mostrar lo guardado y el punto de conexión
+
+    # Lo que el dueño pidió recordar (sus gustos y reglas): respétalo siempre
+    reglas = cerebro.notas_del_dueno()      # también llega en cada orden: orden["notas_del_dueno"]
+
     # El punto de conexión para la pantalla de la herramienta (verde = conectada)
     e = cerebro.estado_conexion()   # {"color": "verde", "texto": "Conectada al cerebro HYAKIAERA", ...}
 
@@ -36,17 +44,22 @@ Uso:
 
 Variables de entorno:
     HYAKIAERA_URL           dirección del cerebro, por ejemplo http://127.0.0.1:8790
+    HYAKIAERA_URL_RESPALDO  otras direcciones (separadas por coma) por si la principal no responde
+                            (lo guardado en la pantalla de Ajustes manda sobre estas variables)
     HYAKIAERA_INVITACION    código de invitación (solo la primera vez)
     HYAKIAERA_CLAVE         clave de la herramienta (opcional: el conector la recibe solo)
     HYAKIAERA_INSTANCIA     nombre de esta computadora, solo si la herramienta está en varias
+                            (así el cerebro reparte el trabajo: la orden va a la PC libre)
     HYAKIAERA_CLAVE_API     clave de la API de TU herramienta, para que el cerebro la pueda usar
     HYAKIAERA_FICHA         ruta de la ficha (por defecto hyakiaera/ficha.json)
     HYAKIAERA_ESTADO        carpeta donde guarda clave y pendientes (por defecto hyakiaera/estado)
                             ¡Pon esa carpeta en .gitignore!
 """
+import base64
 import json
 import logging
 import os
+import platform
 import secrets
 import threading
 import time
@@ -58,7 +71,7 @@ from pathlib import Path
 log = logging.getLogger("hyakiaera")
 _CROCKFORD = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
 _ESPERAS = (60, 300, 900, 3600)  # reintentos: 1 min, 5 min, 15 min, 1 h
-VERSION = "0.3"
+VERSION = "0.7"
 
 
 def nuevo_id() -> str:
@@ -71,12 +84,16 @@ class Conector:
     def __init__(self, url=None, invitacion=None, clave=None, instancia=None, clave_api=None,
                  ficha=None, estado=None, cada_s=60):
         e = os.environ.get
-        self.url = (url or e("HYAKIAERA_URL", "")).rstrip("/")
-        self.invitacion = invitacion or e("HYAKIAERA_INVITACION", "")
         self.instancia = instancia if instancia is not None else e("HYAKIAERA_INSTANCIA", "")
         self.clave_api = clave_api or e("HYAKIAERA_CLAVE_API", "")
         self.ruta_ficha = Path(ficha or e("HYAKIAERA_FICHA", "hyakiaera/ficha.json"))
         self.estado = Path(estado or e("HYAKIAERA_ESTADO", "hyakiaera/estado"))
+        # Direcciones del cerebro: lo guardado en la pantalla de Ajustes manda; si no, el .env.
+        # Se guardan en hyakiaera/estado/ajustes.json, que ninguna actualización debe borrar.
+        self._url_inicial = (url or e("HYAKIAERA_URL", "")).rstrip("/")
+        self._respaldo_inicial = e("HYAKIAERA_URL_RESPALDO", "")
+        self._invitacion_inicial = invitacion or e("HYAKIAERA_INVITACION", "")
+        self._cargar_ajustes()
         self.cada_s = cada_s
         self._clave = clave or e("HYAKIAERA_CLAVE", "") or self._leer("clave.txt")
         self._lock = threading.Lock()
@@ -85,11 +102,64 @@ class Conector:
         self._detener = threading.Event()
         self._manejadores = {}
         self._actividad = {"actividad": "descansando", "haciendo": "", "necesita": []}
+        # Buzón en GitHub (herramientas que corren en GitHub Actions): si el cerebro no responde por
+        # internet, las órdenes, respuestas, eventos y el pulso viajan por la rama hyakiaera-buzon
+        # del propio repositorio. Lo activa el secreto HYAKIAERA_BUZON=1 que pone el cerebro.
+        self.repo_github = e("GITHUB_REPOSITORY", "")
+        self._token_github = e("GITHUB_TOKEN", "")
+        self.buzon = e("HYAKIAERA_BUZON", "") == "1" and bool(self.repo_github and self._token_github)
+        self._del_buzon: set[str] = set()
+        self._pulso_buzon = 0.0
+        self._ultimo_error = ""
+
+    # --- Ajustes: direcciones del cerebro (pantalla de Ajustes de la herramienta) ---------
+    def _cargar_ajustes(self) -> None:
+        try:
+            guardado = json.loads(self._leer("ajustes.json") or "{}")
+        except ValueError:
+            guardado = {}
+        principal = (guardado.get("url") or self._url_inicial).rstrip("/")
+        respaldo = guardado.get("url_respaldo", self._respaldo_inicial)
+        self.invitacion = guardado.get("invitacion") or self._invitacion_inicial
+        try:
+            aprendidas = json.loads(self._leer("direcciones.json") or "[]")
+        except ValueError:
+            aprendidas = []
+        urls = [principal] + [u.strip() for u in str(respaldo).split(",")] + aprendidas
+        self.urls = list(dict.fromkeys(u.rstrip("/") for u in urls if u and u.strip()))
+        self.url = self.urls[0] if self.urls else ""
+
+    def ajustes(self) -> dict:
+        """Lo que muestra la sección «Conexión al cerebro» de los Ajustes (sin la clave)."""
+        respaldo = [u for u in self.urls[1:]]
+        return {"url": self.urls[0] if self.urls else "", "url_respaldo": ", ".join(respaldo),
+                "invitacion": self.invitacion, "tiene_clave": bool(self._clave),   # la clave nunca se muestra
+                "usando": self.url, **self.estado_conexion()}
+
+    def guardar_ajustes(self, url: str = "", url_respaldo: str = "", invitacion: str = "", clave: str = "") -> dict:
+        """Guarda lo que el dueño pegó en Admin → «Conexión al cerebro» y prueba la conexión enseguida.
+        clave: la clave manual que el dueño creó en el panel del cerebro (🔑); no necesita aprobación."""
+        if clave.strip():
+            self._clave, self._registrada = clave.strip(), False
+            self._escribir("clave.txt", self._clave)
+            self._escribir("solicitud.json", "")
+        anterior = json.loads(self._leer("ajustes.json") or "{}")
+        self._escribir("ajustes.json", json.dumps({
+            "url": url.strip().rstrip("/") or anterior.get("url", ""),
+            "url_respaldo": url_respaldo.strip() if url_respaldo is not None else anterior.get("url_respaldo", ""),
+            "invitacion": invitacion.strip() or anterior.get("invitacion", ""),
+        }, ensure_ascii=False))
+        self._cargar_ajustes()
+        try:
+            self.conectar()
+        except OSError:
+            pass
+        return self.ajustes()
 
     # --- Utilidades --------------------------------------------------------------------
     @property
     def activo(self) -> bool:
-        return bool(self.url)
+        return bool(self.url) or self.buzon
 
     @property
     def conectado(self) -> bool:
@@ -107,9 +177,27 @@ class Conector:
         return json.loads(self.ruta_ficha.read_text(encoding="utf-8"))
 
     def _pedir(self, metodo: str, ruta: str, cuerpo=None, cabeceras=None):
+        """Prueba la dirección que funcionó la última vez y, si no responde, las de respaldo."""
+        orden = [self.url] + [u for u in self.urls if u != self.url]
+        ultimo_error = None
+        for base in orden:
+            try:
+                resultado = self._pedir_a(base, metodo, ruta, cuerpo, cabeceras)
+            except OSError as err:  # sin respuesta (apagado, sin internet): se prueba la siguiente
+                ultimo_error = err
+                continue
+            if base != self.url:
+                log.info("HYAKIAERA: ahora uso la dirección %s", base)
+                self.url = base
+            return resultado
+        raise ultimo_error or OSError("Sin dirección del cerebro")
+
+    def _pedir_a(self, base: str, metodo: str, ruta: str, cuerpo=None, cabeceras=None):
         datos = json.dumps(cuerpo).encode("utf-8") if cuerpo is not None else None
-        req = urllib.request.Request(self.url + ruta, data=datos, method=metodo)
+        req = urllib.request.Request(base + ruta, data=datos, method=metodo)
         req.add_header("Content-Type", "application/json")
+        # Cloudflare bloquea el nombre que Python manda por defecto (Python-urllib): con este pasa.
+        req.add_header("User-Agent", f"HYAKIAERA-Conector/{VERSION} (+https://github.com/hyakiaera)")
         if self._clave:
             req.add_header("Authorization", "Bearer " + self._clave)
         if self.instancia:
@@ -118,17 +206,39 @@ class Conector:
             req.add_header(k, v)
         try:
             with urllib.request.urlopen(req, timeout=15) as r:
-                return r.status, json.loads(r.read() or b"{}")
+                texto = r.read() or b"{}"
+            try:
+                return r.status, json.loads(texto)
+            except ValueError:  # una página web en vez del cerebro (aviso de Cloudflare, otro programa)
+                self._ultimo_error = f"{base} no es el cerebro (contestó una página web)"
+                raise OSError(self._ultimo_error) from None
         except urllib.error.HTTPError as err:
             try:
                 return err.code, json.loads(err.read() or b"{}")
             except ValueError:
-                return err.code, {}
+                # No contestó el cerebro sino algo en medio (Cloudflare, el túnel caído, otro
+                # programa en ese puerto): se cuenta como «no responde» y se prueba la siguiente dirección.
+                self._ultimo_error = f"{base} respondió {err.code} (no es el cerebro: ¿Cloudflare o túnel caído?)"
+                raise OSError(self._ultimo_error) from None
+        except OSError as err:
+            self._ultimo_error = f"{base}: {err}"
+            raise
 
     # --- Conexión ----------------------------------------------------------------------
     def conectar(self) -> bool:
         """Un paso de la conexión. Devuelve True cuando ya está registrada."""
         if not self.activo:
+            return False
+        if self.buzon:
+            try:
+                return self._conectar()
+            except OSError:
+                log.info("HYAKIAERA: el cerebro no responde por internet; uso el buzón de GitHub")
+                return False
+        return self._conectar()
+
+    def _conectar(self) -> bool:
+        if not self.url:
             return False
         if not self._clave and not self._pedir_clave():
             return False
@@ -173,6 +283,8 @@ class Conector:
             log.info("HYAKIAERA: solicitud enviada; el dueño debe aprobarla en el panel del cerebro")
         else:
             log.warning("HYAKIAERA: la solicitud respondió %s: %s", status, resp)
+            self._ultimo_error = (f"el cerebro respondió {status}: "
+                                  + str(resp.get("detail") if isinstance(resp, dict) else resp)[:200])
         return False
 
     # --- Pulso, actividad y necesidades ------------------------------------------------
@@ -185,17 +297,45 @@ class Conector:
         self._actividad["necesita"] = list(cosas)
 
     def pulso(self, estado: str = "ok", detalle: str = "") -> bool:
+        if self.buzon:
+            try:
+                if self.conectado and self._pulso_http(estado, detalle):
+                    return True
+            except OSError:
+                pass
+            return self._pulso_al_buzon(estado, detalle)
         if not self.conectado:
             return False
+        return self._pulso_http(estado, detalle)
+
+    def _pulso_http(self, estado: str, detalle: str) -> bool:
         ficha_id = self.ficha()["id"]
-        status, _ = self._pedir("POST", f"/v1/herramientas/{ficha_id}/pulso",
+        status, resp = self._pedir("POST", f"/v1/herramientas/{ficha_id}/pulso",
                                    {"estado": estado, "detalle": detalle, "instancia": self.instancia,
-                                    "conector": VERSION, **self._actividad})
+                                    # en qué computadora está (para que el cerebro reparta el trabajo)
+                                    "equipo": platform.node(), "conector": VERSION, **self._actividad})
         if status == 404:
             self._registrada = False
         if status == 200:
             self._visto = time.time()
+            if resp.get("registrate"):  # el dueño pulsó «🔄 Reconectar»: se manda la ficha otra vez
+                self._registrada = False
+            nuevas = [u.rstrip("/") for u in (resp.get("direcciones") or []) if isinstance(u, str) and u.startswith("http")]
+            if nuevas and set(nuevas) - set(self.urls):
+                # El cerebro avisa sus otras direcciones (túnel, otras computadoras): se guardan solas
+                usando = self.url
+                self._escribir("direcciones.json", json.dumps(nuevas[:10]))
+                self._cargar_ajustes()
+                self.url = usando if usando in self.urls else self.url
         return status == 200
+
+    def notas_del_dueno(self) -> list[str]:
+        """Lo que el dueño pidió recordar para esta herramienta (reglas, gustos, detalles).
+        También llegan en cada orden como orden["notas_del_dueno"]."""
+        if not self.conectado:
+            return []
+        status, resp = self._pedir("GET", "/v1/notas/mias")
+        return [n["texto"] for n in resp] if status == 200 and isinstance(resp, list) else []
 
     def estado_conexion(self) -> dict:
         """Para mostrar en la pantalla de la herramienta un punto de color con su texto."""
@@ -207,6 +347,8 @@ class Conector:
             return {"estado": "sin_respuesta", "color": "rojo", "texto": "El cerebro no responde (la herramienta sigue trabajando)"}
         if self._leer("solicitud.json"):
             return {"estado": "esperando", "color": "amarillo", "texto": "Esperando que el dueño apruebe la conexión en el panel"}
+        if self._ultimo_error:
+            return {"estado": "sin_respuesta", "color": "rojo", "texto": f"No llego al cerebro: {self._ultimo_error}"}
         return {"estado": "conectando", "color": "gris", "texto": "Conectando con el cerebro HYAKIAERA…"}
 
     # --- Órdenes ------------------------------------------------------------------------
@@ -217,15 +359,26 @@ class Conector:
             return funcion
         return registrar
 
-    def revisar_ordenes(self) -> int:
-        """Pide al cerebro las órdenes pendientes y las atiende en segundo plano."""
-        if not self.conectado:
-            return 0
-        status, ordenes = self._pedir("GET", "/v1/ordenes/mias")
-        if status != 200:
-            return 0
-        for orden in ordenes:
-            threading.Thread(target=self._atender, args=(orden,), name=f"orden-{orden['id']}", daemon=True).start()
+    def revisar_ordenes(self, esperar: bool = False) -> int:
+        """Pide al cerebro las órdenes pendientes y las atiende en segundo plano.
+        esperar=True: espera a terminarlas (para corridas que se apagan solas, como GitHub Actions)."""
+        ordenes = []
+        if self.conectado:
+            try:
+                status, resp = self._pedir("GET", "/v1/ordenes/mias")
+                ordenes = resp if status == 200 else []
+            except OSError:
+                if not self.buzon:
+                    raise
+        if self.buzon:
+            ordenes += self._ordenes_del_buzon()
+        hilos = [threading.Thread(target=self._atender, args=(orden,), name=f"orden-{orden['id']}", daemon=True)
+                 for orden in ordenes]
+        for hilo in hilos:
+            hilo.start()
+        if esperar:
+            for hilo in hilos:
+                hilo.join()
         return len(ordenes)
 
     def _atender(self, orden: dict) -> None:
@@ -242,9 +395,16 @@ class Conector:
             self._responder(orden["id"], "fallida", motivo=f"{type(e).__name__}: {e}"[:2000])
 
     def _responder(self, oid: str, estado: str, resultado: dict | None = None, motivo: str = "") -> None:
+        cuerpo = {"id": oid, "estado": estado, "resultado": resultado or {}, "motivo": motivo}
+        if oid in self._del_buzon:
+            self._responder_al_buzon(oid, cuerpo)
+            return
         try:
             self._pedir("POST", f"/v1/ordenes/{oid}/respuesta", {"estado": estado, "resultado": resultado or {}, "motivo": motivo})
         except (urllib.error.URLError, OSError) as e:
+            if self.buzon:
+                self._responder_al_buzon(oid, cuerpo)
+                return
             log.warning("HYAKIAERA: no pude responder la orden %s (%s)", oid, e)
 
     def pedir(self, accion: str, datos: dict | None = None, instrucciones: str = "") -> str | None:
@@ -289,7 +449,7 @@ class Conector:
     def vaciar_bandeja(self) -> int:
         """Envía lo pendiente. Lo que el cerebro rechaza por error de datos se aparta en
         rechazados.jsonl para revisarlo; lo que no pudo llegar se queda para después."""
-        if not self.conectado:
+        if not self.conectado and not self.buzon:
             return 0
         with self._lock:
             archivo = self._bandeja()
@@ -299,9 +459,14 @@ class Conector:
             quedan, enviados = [], 0
             for ev in pendientes:
                 try:
+                    if not self.conectado:
+                        raise OSError("sin conexión directa")
                     status, resp = self._pedir("POST", "/v1/eventos", ev)
                 except (urllib.error.URLError, OSError):
-                    quedan.append(ev)
+                    if self.buzon and self._al_buzon(f"buzon/eventos/{ev['id']}.json", ev, f"evento {ev['tipo']}"):
+                        enviados += 1
+                    else:
+                        quedan.append(ev)
                     continue
                 if status == 200:
                     enviados += 1
@@ -313,6 +478,70 @@ class Conector:
                     quedan.append(ev)
             archivo.write_text("".join(json.dumps(e, ensure_ascii=False) + "\n" for e in quedan), encoding="utf-8")
             return enviados
+
+    # --- Buzón en GitHub ------------------------------------------------------------------
+    def _github(self, metodo: str, ruta: str, cuerpo=None):
+        req = urllib.request.Request(f"https://api.github.com/repos/{self.repo_github}/contents/{ruta}"
+                                     + ("?ref=hyakiaera-buzon" if metodo == "GET" else ""),
+                                     data=json.dumps(cuerpo).encode() if cuerpo is not None else None, method=metodo)
+        req.add_header("Authorization", "Bearer " + self._token_github)
+        req.add_header("Accept", "application/vnd.github+json")
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return r.status, json.loads(r.read() or b"{}")
+        except urllib.error.HTTPError as err:
+            return err.code, {}
+
+    def _al_buzon(self, ruta: str, datos: dict, mensaje: str) -> bool:
+        status, actual = self._github("GET", ruta)
+        cuerpo = {"message": f"{self.ficha()['id']}: {mensaje}", "branch": "hyakiaera-buzon",
+                  "content": base64.b64encode(json.dumps(datos, ensure_ascii=False).encode()).decode()}
+        if status == 200 and isinstance(actual, dict) and actual.get("sha"):
+            cuerpo["sha"] = actual["sha"]
+        try:
+            status, _ = self._github("PUT", ruta, cuerpo)
+        except OSError:
+            return False
+        if status not in (200, 201):
+            log.warning("HYAKIAERA: el buzón de GitHub respondió %s (¿el workflow tiene permissions: contents: write?)", status)
+        return status in (200, 201)
+
+    def _ordenes_del_buzon(self) -> list[dict]:
+        try:
+            status, archivos = self._github("GET", "buzon/ordenes")
+        except OSError:
+            return []
+        if status != 200 or not isinstance(archivos, list):
+            return []
+        ordenes = []
+        for a in archivos:
+            oid = a["name"].removesuffix(".json")
+            if oid in self._del_buzon:
+                continue
+            status, d = self._github("GET", a["path"])
+            if status == 200:
+                orden = json.loads(base64.b64decode(d["content"]))
+                self._del_buzon.add(orden["id"])
+                ordenes.append(orden)
+        return ordenes
+
+    def _responder_al_buzon(self, oid: str, cuerpo: dict) -> None:
+        self._al_buzon(f"buzon/respuestas/{oid}-{cuerpo['estado']}.json", cuerpo, f"orden {oid} {cuerpo['estado']}")
+        if cuerpo["estado"] in ("terminada", "fallida"):  # para que la próxima corrida no la repita
+            status, d = self._github("GET", f"buzon/ordenes/{oid}.json")
+            if status == 200:
+                self._github("DELETE", f"buzon/ordenes/{oid}.json",
+                             {"message": f"orden {oid} hecha", "sha": d["sha"], "branch": "hyakiaera-buzon"})
+
+    def _pulso_al_buzon(self, estado: str, detalle: str) -> bool:
+        if time.time() - self._pulso_buzon < 600:  # cada 10 minutos basta (cada uno es un commit)
+            return True
+        ok = self._al_buzon("buzon/pulso.json", {"estado": estado, "detalle": detalle, "conector": VERSION,
+                                                 "fecha": datetime.now(timezone.utc).isoformat(), **self._actividad},
+                            "pulso")
+        if ok:
+            self._pulso_buzon = time.time()
+        return ok
 
     # --- Segundo plano -----------------------------------------------------------------
     def iniciar(self) -> None:
@@ -329,7 +558,7 @@ class Conector:
         fallos = 0
         while not self._detener.is_set():
             try:
-                if self.conectado or self.conectar():
+                if self.conectado or self.conectar() or self.buzon:
                     if self.pulso():
                         self.vaciar_bandeja()
                         self.revisar_ordenes()

@@ -54,7 +54,12 @@ def en_github() -> bool:
 
 
 def configurado() -> bool:
-    return bool(secreto("HYAKIAERA_URL") or secreto("HYAKIAERA_URL_RESPALDO"))
+    return bool(secreto("HYAKIAERA_URL") or secreto("HYAKIAERA_URL_RESPALDO") or buzon())
+
+
+def buzon() -> bool:
+    """Buzón en GitHub (rama hyakiaera-buzon): lo activa el cerebro con el secreto HYAKIAERA_BUZON=1."""
+    return os.environ.get("HYAKIAERA_BUZON", "").strip() == "1"
 
 
 def _responde(url: str) -> bool:
@@ -147,13 +152,26 @@ def iniciar():
             log.setLevel(logging.INFO)
             log.propagate = False
         from hyakiaera.hyakiaera_conector import Conector
-        url = elegir_url()
-        _cerebro = Conector(url=url, ficha=str(FICHA), estado=str(ESTADO_DIR),
+        # Las direcciones (principal y respaldo) las lee y prueba el conector solo.
+        _cerebro = Conector(ficha=str(FICHA), estado=str(ESTADO_DIR),
                             instancia=os.environ.get("HYAKIAERA_INSTANCIA", "") or ("github" if en_github() else ""))
         _atender_ordenes(_cerebro)
-        _cerebro.iniciar()
         logger.add(_avisar_error, level="ERROR", format="{message}")
-        logger.info("HYAKIAERA: conectando con el cerebro" + (" (dirección de respaldo)" if url != secreto("HYAKIAERA_URL") else ""))
+        if en_github():
+            # Cada corrida es una máquina nueva: sin hilo de fondo (sección 5d). Si el cerebro está
+            # apagado, las órdenes, eventos y el pulso van por el buzón de GitHub.
+            _cerebro.actividad("trabajando", "Corrida de la fábrica")
+            try:
+                _cerebro.conectar()
+                _cerebro.pulso()
+                _cerebro.revisar_ordenes(esperar=True)
+            except OSError as e:
+                logger.info(f"HYAKIAERA: el cerebro no responde ({e}); la fábrica sigue sola")
+            logger.info("HYAKIAERA: " + _cerebro.estado_conexion()["texto"]
+                        + (" · buzón de GitHub activo" if _cerebro.buzon else ""))
+        else:
+            _cerebro.iniciar()
+            logger.info("HYAKIAERA: conectando con el cerebro")
         return _cerebro
     except Exception as e:
         logger.warning(f"HYAKIAERA: no se pudo iniciar la conexión ({e}); la fábrica sigue sola")
@@ -166,16 +184,25 @@ def terminar() -> None:
     try:
         if _cerebro is not None:
             _cerebro.actividad("descansando")
-            if _cerebro.conectado:
-                _cerebro.pulso()
-                _cerebro.vaciar_bandeja()
+            if _cerebro.conectado or _cerebro.buzon:
+                try:
+                    _cerebro._pulso_buzon = 0.0  # el pulso final siempre se deja
+                    _cerebro.pulso()
+                except OSError:
+                    pass
+                try:
+                    _cerebro.vaciar_bandeja()
+                except OSError:
+                    pass
             _cerebro.detener()
             guardar_cifrado()
             e = _cerebro.estado_conexion()
-            if not _cerebro.conectado and not _cerebro._visto and e["color"] == "gris":
+            if not _cerebro.conectado and not _cerebro._visto and e["color"] == "gris" and not _cerebro.buzon:
                 local = any(x in _cerebro.url for x in ("localhost", "127.0.0.1"))
                 e = {"color": "rojo", "texto": "El cerebro no responde" + (
                     ": su dirección es localhost (tu PC) y GitHub no puede llegar ahí" if local and en_github() else "")}
+            if _cerebro.buzon and not _cerebro.conectado and _cerebro._pulso_buzon:
+                e = {"color": "verde", "texto": "Conectada al cerebro por el buzón de GitHub (el cerebro lo revisa cada 2 minutos)"}
             _punto("cerebro", e["color"], e["texto"])
     except Exception as e:
         logger.warning(f"HYAKIAERA: no se pudo cerrar bien la conexión ({e})")

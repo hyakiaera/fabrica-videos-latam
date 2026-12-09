@@ -130,6 +130,27 @@ class TestCerebro(unittest.TestCase):
         self.assertIn(("publicacion.hecha", "facebook", "muebleria"), tipos)
         self.assertEqual(cerebro._conexiones["pub_youtube_desvergue"]["color"], "rojo")
 
+    def test_github_con_clave_se_conecta_al_empezar_sin_hilo(self):
+        url = self._servidor()
+        from hyakiaera.hyakiaera_conector import Conector
+        with mock.patch.dict(os.environ, {"HYAKIAERA_URL": url, "HYAKIAERA_CLAVE": "clave-de-prueba",
+                                          "GITHUB_ACTIONS": "true", "HYAKIAERA_BUZON": "", "HYAKIAERA_CIFRADO": ""}), \
+             mock.patch.object(Conector, "iniciar") as hilo:
+            c = cerebro.iniciar()
+            hilo.assert_not_called()
+            self.assertEqual(c.estado_conexion()["color"], "verde")
+            cerebro.video_hecho({"titulo": "Messi"}, {}, Path("v.mp4"), None)
+            cerebro.terminar()
+        self.assertIn(("video.creado", "desvergue"), [(e["tipo"], e.get("marca")) for e in CerebroFalso.eventos])
+
+    def test_github_cerebro_apagado_no_detiene(self):
+        with mock.patch.dict(os.environ, {"HYAKIAERA_URL": "http://127.0.0.1:1", "HYAKIAERA_CLAVE": "x",
+                                          "GITHUB_ACTIONS": "true", "HYAKIAERA_BUZON": ""}):
+            c = cerebro.iniciar()
+            self.assertIsNotNone(c)
+            self.assertEqual(c.estado_conexion()["color"], "rojo")
+            cerebro.terminar()
+
     def test_respaldo_si_la_principal_no_responde(self):
         url = self._servidor()
         with mock.patch.dict(os.environ, {"HYAKIAERA_URL": "http://127.0.0.1:1", "HYAKIAERA_URL_RESPALDO": url}):

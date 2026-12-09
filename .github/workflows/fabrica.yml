@@ -177,7 +177,9 @@ jobs:
           HYAKIAERA_INVITACION: ${{ secrets.HYAKIAERA_INVITACION }}
           HYAKIAERA_CLAVE: ${{ secrets.HYAKIAERA_CLAVE }}
           HYAKIAERA_CIFRADO: ${{ secrets.HYAKIAERA_CIFRADO }}
-          HYAKIAERA_INSTANCIA: github
+          HYAKIAERA_INSTANCIA: ${{ secrets.HYAKIAERA_INSTANCIA || 'github' }}
+          HYAKIAERA_BUZON: ${{ secrets.HYAKIAERA_BUZON }}
+          GITHUB_TOKEN: ${{ github.token }}          # para el buzón del cerebro (rama hyakiaera-buzon)
           EVENTO: ${{ github.event_name }}
           CRON: ${{ github.event.schedule }}
           IN_CANTIDAD: ${{ inputs.cantidad || '1' }}
