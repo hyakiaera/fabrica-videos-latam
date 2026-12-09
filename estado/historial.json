@@ -4491,5 +4491,33 @@
   "edicion": "",
   "calidad": [],
   "arranque": "Henry Ford contra la selva del Amazonas."
+ },
+ {
+  "mezcla": "finanzas",
+  "numero": 193,
+  "fecha": "2026-12-09T04:00",
+  "tema": "El creador de memecoin que ganó $2 millones y arruinó a todos",
+  "categoria": "tecnologia",
+  "estilo": "explicativo",
+  "titulo": "Creador de memecoin gana $2M y deja a todos en la ruina",
+  "archivo": "salida/2026-12-09/tecnologia/el-creador-de-memecoin-que-gano-2-millones-y-arruino-a-todos #193.mp4",
+  "automatico": true,
+  "nota": 89.3,
+  "drive": "2026-12-09/tecnologia/el-creador-de-memecoin-que-gano-2-millones-y-arruino-a-todos #193.mp4",
+  "hashtags": [
+   "#criptomonedas",
+   "#solana",
+   "#memecoin",
+   "#finanzas",
+   "#tecnologia",
+   "#crypto"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Dark Fog» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Un creador de memecoins en la red de Solana se llevó dos millones de dólares a costa de sus inversores. Descubre cómo operan estas trampas en el mundo cripto y cómo protegerte.",
+  "musica": "misterio.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "Todos vieron dos millones fáciles."
  }
 ]
