@@ -4547,6 +4547,35 @@
   "musica": "Monkeys Spinning Monkeys-28lufs.mp3",
   "edicion": "verde_neon",
   "calidad": [],
-  "arranque": "¿Renuevas tu casa hoy mismo o esperas a que suban los precios?"
+  "arranque": "¿Renuevas tu casa hoy mismo o esperas a que suban los precios?",
+  "publicado_mejor": null
+ },
+ {
+  "mezcla": "deportes",
+  "numero": 195,
+  "fecha": "2026-12-09T06:59",
+  "tema": "Insólito momento de Cristiano: su compañero le 'roba' un gol cantado",
+  "categoria": "deportes",
+  "estilo": "comic",
+  "titulo": "¡Su propio compañero le quita el gol 989 a Cristiano Ronaldo!",
+  "archivo": "salida/2026-12-09/deportes/insolito-momento-de-cristiano-su-companero-le-roba-un-gol-ca #195.mp4",
+  "automatico": true,
+  "nota": 78.0,
+  "drive": "2026-12-09/deportes/insolito-momento-de-cristiano-su-companero-le-roba-un-gol-ca #195.mp4",
+  "hashtags": [
+   "#CristianoRonaldo",
+   "#CR7",
+   "#AlNassr",
+   "#FutbolViral",
+   "#Deportes",
+   "#Ronaldo"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Fluffing a Duck» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "El insólito momento en el partido de Al Nassr donde un compañero le arrebató el gol 989 a Cristiano Ronaldo en la línea y le pidió perdón de inmediato.",
+  "musica": "Fluffing a Duck.mp3",
+  "edicion": "caja_roja",
+  "calidad": [],
+  "arranque": "Terminó pidiendo disculpas por meter gol."
  }
 ]
