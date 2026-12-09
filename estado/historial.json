@@ -4434,5 +4434,34 @@
   "calidad": [],
   "arranque": "14109 S Post Oak Rd es la dirección que no debes olvidar hoy.",
   "publicado_mejor": null
+ },
+ {
+  "mezcla": "musica",
+  "numero": 191,
+  "fecha": "2026-12-09T00:23",
+  "tema": "El debate eterno de Rosalía: ¿Debería ganar premios como artista latina?",
+  "categoria": "entretenimiento",
+  "estilo": "anime",
+  "titulo": "¿Rosalía es artista latina? El debate tras su Latin Grammy",
+  "archivo": "salida/2026-12-09/entretenimiento/el-debate-eterno-de-rosalia-deberia-ganar-premios-como-artis #191.mp4",
+  "automatico": true,
+  "nota": 88.0,
+  "drive": "2026-12-09/entretenimiento/el-debate-eterno-de-rosalia-deberia-ganar-premios-como-artis #191.mp4",
+  "hashtags": [
+   "#Rosalia",
+   "#LatinGrammy",
+   "#MusicaLatina",
+   "#Entretenimiento",
+   "#DebateMusical",
+   "#Grammys"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Inspired» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "El reciente triunfo de Rosalía en los Latin Grammy volvió a desatar la polémica sobre si una cantante nacida en España debe calificar como artista latina. Te explicamos los argumentos detrás de este debate.",
+  "musica": "Inspired.mp3",
+  "edicion": "celeste",
+  "calidad": [],
+  "arranque": "Subió a recibir su Latin Grammy...",
+  "publicado_mejor": true
  }
 ]

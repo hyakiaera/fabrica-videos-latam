@@ -1,10 +1,11 @@
 {
- "fecha": "2026-12-08T03:02",
+ "fecha": "2026-12-09T00:10",
  "factores": {
-  "entretenimiento": 1.39,
+  "entretenimiento": 1.4,
   "gta": 0.7,
   "finanzas": 0.7,
-  "anuncio": 0.7
+  "anuncio": 0.7,
+  "deportes": 1.13
  },
  "mejores": [
   {
@@ -48,5 +49,5 @@
    "mezcla": "entretenimiento"
   }
  ],
- "videos_unidos": 24
+ "videos_unidos": 26
 }
