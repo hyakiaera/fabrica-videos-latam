@@ -4463,5 +4463,33 @@
   "calidad": [],
   "arranque": "Subió a recibir su Latin Grammy...",
   "publicado_mejor": true
+ },
+ {
+  "mezcla": "",
+  "numero": 192,
+  "fecha": "2026-12-09T03:44",
+  "tema": "Fordlândia: La ciudad gringa que Henry Ford construyó en el Amazonas y terminó en ruinas",
+  "categoria": "documental",
+  "estilo": "noticiero",
+  "titulo": "Fordlândia: La utopía de Henry Ford en el Amazonas que terminó en ruinas",
+  "archivo": "salida/videos horizontales/2026-12-09/fordlandia-la-ciudad-gringa-que-henry-ford-construyo-en-el-a #192.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "videos horizontales/2026-12-09/fordlandia-la-ciudad-gringa-que-henry-ford-construyo-en-el-a #192.mp4",
+  "hashtags": [
+   "#Fordlandia",
+   "#HenryFord",
+   "#Amazonas",
+   "#Historia",
+   "#Documental",
+   "#MisteriosDeLaHistoria"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Sneaky Snitch» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "En 1928, Henry Ford intentó trasplantar el sueño americano y una fábrica de caucho en lo profundo de la selva amazónica. Esta es la fascinante historia de Fordlândia y su inevitable colapso.",
+  "musica": "Sneaky Snitch-30lufs.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "Henry Ford contra la selva del Amazonas."
  }
 ]
