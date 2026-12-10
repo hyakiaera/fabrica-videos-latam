@@ -4953,5 +4953,34 @@
   "calidad": [],
   "arranque": "¿Tú pagarías una fortuna por muebles nuevos?",
   "publicado_mejor": null
+ },
+ {
+  "mezcla": "entretenimiento",
+  "numero": 205,
+  "fecha": "2026-12-10T10:36",
+  "tema": "El éxito imparable de la serie de Netflix que desafió la censura",
+  "categoria": "entretenimiento",
+  "estilo": "caricatura",
+  "titulo": "¡Cinco millones de vistas! La serie de Netflix que desafió la censura",
+  "archivo": "salida/2026-12-10/entretenimiento/el-exito-imparable-de-la-serie-de-netflix-que-desafio-la-cen #205.mp4",
+  "automatico": true,
+  "nota": 72.0,
+  "drive": "2026-12-10/entretenimiento/el-exito-imparable-de-la-serie-de-netflix-que-desafio-la-cen #205.mp4",
+  "hashtags": [
+   "#elcuerpo",
+   "#netflix",
+   "#series",
+   "#entretenimiento",
+   "#thebody",
+   "#poland",
+   "#streaming"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Dark Fog» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "La miniserie polaca que desafió la censura rompe récords en Netflix y confirma su segunda temporada.",
+  "musica": "misterio.mp3",
+  "edicion": "amarillo",
+  "calidad": [],
+  "arranque": "Todos vieron la cancelación."
  }
 ]
