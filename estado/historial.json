@@ -5212,5 +5212,33 @@
   "edicion": "",
   "calidad": [],
   "arranque": "Dos secretos del galeón San Pedro."
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 214,
+  "fecha": "2026-12-10T22:09",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡Renueva tu casa en Houston! Llegó mercancía nueva en colchones, y tenemos salas, recámaras y comedores usados como nuevos con precios que no vas a creer, ¡ven a verlos y aparta el tuyo hoy!",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¡Renueva tu casa en Houston hoy mismo!",
+  "archivo": "salida/anuncios muebleria/2026-12-10/anuncio-muebleria-resale-furniture-renueva-tu-casa-en-housto #214.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-12-10/anuncio-muebleria-resale-furniture-renueva-tu-casa-en-housto #214.mp4",
+  "hashtags": [
+   "#muebleriahouston",
+   "#resalefurniture",
+   "#mueblesusados",
+   "#colchonesnuevos",
+   "#houstontx",
+   "#ofertashouston"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Sneaky Snitch» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Renueva tu hogar en Houston con muebles usados como nuevos y colchones nuevos. ¡Ven a Mueblería (Resale Furniture ) hoy mismo!",
+  "musica": "Sneaky Snitch-28lufs.mp3",
+  "edicion": "verde_neon",
+  "calidad": [],
+  "arranque": "Tres cosas para tu hogar."
  }
 ]
