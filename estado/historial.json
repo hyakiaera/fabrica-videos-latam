@@ -4598,13 +4598,14 @@
    "#lifehacks",
    "#viralvideo"
   ],
-  "publicado": false,
+  "publicado": true,
   "credito_musica": "Música: «Easy Lemon» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
   "descripcion": "¿Te vas de vacaciones y no sabes si se cortará la luz? Este ingenioso truco de la moneda en el congelador te dirá de inmediato si tu comida sigue en buen estado al volver.",
   "musica": "Easy Lemon.mp3",
   "edicion": "anton_amarillo",
   "calidad": [],
-  "arranque": "Todos revisan sus maletas cerradas."
+  "arranque": "Todos revisan sus maletas cerradas.",
+  "publicado_mejor": true
  },
  {
   "mezcla": "",
@@ -4663,5 +4664,33 @@
   "calidad": [],
   "arranque": "Nadie te dice que perdiendo tres partidos el Mágico conquistó a Europa.",
   "publicado_mejor": null
+ },
+ {
+  "mezcla": "deportes",
+  "numero": 199,
+  "fecha": "2026-12-10T04:27",
+  "tema": "Moisés Caicedo nombrado el mejor de la Premier League",
+  "categoria": "deportes",
+  "estilo": "comic",
+  "titulo": "¡Moisés Caicedo elegido el mejor jugador de la Premier League!",
+  "archivo": "salida/2026-12-10/deportes/moises-caicedo-nombrado-el-mejor-de-la-premier-league #199.mp4",
+  "automatico": true,
+  "nota": 78.7,
+  "drive": "2026-12-10/deportes/moises-caicedo-nombrado-el-mejor-de-la-premier-league #199.mp4",
+  "hashtags": [
+   "#MoisesCaicedo",
+   "#ChelseaFC",
+   "#PremierLeague",
+   "#FutbolEcuatoriano",
+   "#Ecuador",
+   "#ESPN"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Dark Fog» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Moisés Caicedo brilló con el Chelsea y fue nombrado el jugador de la fecha en la Premier League inglesa según reportó ESPN Deportes. Una cátedra de fútbol del ecuatoriano.",
+  "musica": "misterio.mp3",
+  "edicion": "caja_roja",
+  "calidad": [],
+  "arranque": "El mediocampo de Inglaterra cambia esta fecha."
  }
 ]
