@@ -5009,7 +5009,8 @@
   "musica": "Thinking Music.mp3",
   "edicion": "",
   "calidad": [],
-  "arranque": "El futuro laboral cambia este año."
+  "arranque": "El futuro laboral cambia este año.",
+  "publicado_mejor": null
  },
  {
   "mezcla": "",
@@ -5037,6 +5038,63 @@
   "musica": "Inspired.mp3",
   "edicion": "",
   "calidad": [],
-  "arranque": "Hace diez años el aprendizaje terminaba en la escuela."
+  "arranque": "Hace diez años el aprendizaje terminaba en la escuela.",
+  "publicado_mejor": null
+ },
+ {
+  "mezcla": "",
+  "numero": 208,
+  "fecha": "2026-12-10T14:04",
+  "tema": "El experimento prohibido de la isla de los mapaches espías de la Guerra Fría",
+  "categoria": "documental",
+  "estilo": "noticiero",
+  "titulo": "Los secretos de los Dioses en Dungeons and Dragons",
+  "archivo": "salida/videos horizontales/2026-12-10/el-experimento-prohibido-de-la-isla-de-los-mapaches-espias-d #208.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "videos horizontales/2026-12-10/el-experimento-prohibido-de-la-isla-de-los-mapaches-espias-d #208.mp4",
+  "hashtags": [
+   "#dnd",
+   "#reinosolvidados",
+   "#rol",
+   "#dungeonsanddragons",
+   "#fantasia",
+   "#trpg"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Heroic Age» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre cómo funcionan las deidades de los Reinos Olvidados en el universo de Dungeons and Dragons y su impacto en el juego de rol.",
+  "musica": "Heroic Age-30lufs.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "Sacerdotes contra brujos en los Reinos Olvidados."
+ },
+ {
+  "mezcla": "",
+  "numero": 209,
+  "fecha": "2026-12-10T15:07",
+  "tema": "El misterio de la Isla Clipperton: El olvidado atolón mexicano donde un farero gobernó como un rey tiránico",
+  "categoria": "documental",
+  "estilo": "realista",
+  "titulo": "¿Sobrevivirías en una isla desierta donde un farero se convirtió en rey tiránico?",
+  "archivo": "salida/videos horizontales/2026-12-10/el-misterio-de-la-isla-clipperton-el-olvidado-atolon-mexican #209.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "videos horizontales/2026-12-10/el-misterio-de-la-isla-clipperton-el-olvidado-atolon-mexican #209.mp4",
+  "hashtags": [
+   "#Clipperton",
+   "#HistoriaDeMéxico",
+   "#Documental",
+   "#Atolón",
+   "#Misterio",
+   "#Historia"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Heroic Age» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre la increíble y oscura historia de la Isla Clipperton, el atolón mexicano donde el aislamiento y un farero desataron una pesadilla.",
+  "musica": "Heroic Age-30lufs.mp3",
+  "edicion": "caja_roja",
+  "calidad": [],
+  "arranque": "¿Sobrevivirías en una isla aislada si el guardián pierde la razón?"
  }
 ]
