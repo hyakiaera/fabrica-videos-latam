@@ -4719,6 +4719,35 @@
   "musica": "Fluffing a Duck.mp3",
   "edicion": "",
   "calidad": [],
-  "arranque": "Todos vieron el frío matutino."
+  "arranque": "Todos vieron el frío matutino.",
+  "publicado_mejor": null
+ },
+ {
+  "mezcla": "",
+  "numero": 201,
+  "fecha": "2026-12-10T06:50",
+  "tema": "La Isla de las Cobras: El rincón prohibido de Latinoamérica al que nadie puede entrar",
+  "categoria": "documental",
+  "estilo": "cinematografico",
+  "titulo": "La Isla de las Cobras: El rincón prohibido de Latinoamérica",
+  "archivo": "salida/videos horizontales/2026-12-10/la-isla-de-las-cobras-el-rincon-prohibido-de-latinoamerica-a #201.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "videos horizontales/2026-12-10/la-isla-de-las-cobras-el-rincon-prohibido-de-latinoamerica-a #201.mp4",
+  "hashtags": [
+   "#IsladelasCobras",
+   "#NationalGeographic",
+   "#MisteriosDelMundo",
+   "#Latinoamerica",
+   "#Documental",
+   "#SnakeIsland"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Dreamer» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre el misterio de la Isla de las Cobras, el territorio prohibido de Latinoamérica al que nadie tiene permitido entrar. Conoce qué reporta National Geographic sobre este peligroso rincón aislado del continente. Suscríbete para descubrir más enigmas del mundo.",
+  "musica": "Dreamer-30lufs.mp3",
+  "edicion": "clasico",
+  "calidad": [],
+  "arranque": "Dos mil años de historia contra el mito."
  }
 ]
