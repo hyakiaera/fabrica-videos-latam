@@ -4605,5 +4605,61 @@
   "edicion": "anton_amarillo",
   "calidad": [],
   "arranque": "Todos revisan sus maletas cerradas."
+ },
+ {
+  "mezcla": "",
+  "numero": 197,
+  "fecha": "2026-12-10T00:40",
+  "tema": "Momentos épicos del fútbol mundial",
+  "categoria": "deportes",
+  "estilo": "noticiero",
+  "titulo": "Los 4 fichajes que busca Cruz Azul para el Apertura 2026",
+  "archivo": "salida/2026-12-10/deportes/momentos-epicos-del-futbol-mundial #197.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "2026-12-10/deportes/momentos-epicos-del-futbol-mundial #197.mp4",
+  "hashtags": [
+   "#CruzAzul",
+   "#LigaMX",
+   "#FichajesLigaMX",
+   "#FutbolMexicano",
+   "#LaMaquina",
+   "#Apertura2026"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Hiding Your Reality» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Cruz Azul prepara sus refuerzos de cara al Torneo Apertura 2026. Conoce los nombres prioritarios que la directiva cementera busca incorporar a su zaga defensiva.",
+  "musica": "curioso.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "Cuatro fichajes que busca Cruz Azul."
+ },
+ {
+  "mezcla": "",
+  "numero": 198,
+  "fecha": "2026-12-10T01:01",
+  "tema": "El Mágico González: Leyenda salvadoreña del fútbol",
+  "categoria": "deportes",
+  "estilo": "cinematografico",
+  "titulo": "El Mágico González: La leyenda salvadoreña que conquistó Cádiz",
+  "archivo": "salida/2026-12-10/deportes/el-magico-gonzalez-leyenda-salvadorena-del-futbol #198.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "2026-12-10/deportes/el-magico-gonzalez-leyenda-salvadorena-del-futbol #198.mp4",
+  "hashtags": [
+   "#MagicoGonzalez",
+   "#CadizCF",
+   "#ElSalvador",
+   "#FutbolRetro",
+   "#LeyendasDelFutbol",
+   "#LaLiga"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Volatile Reaction» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre la historia de Jorge Alberto 'Mágico' González, el genio salvadoreño que enamoró a Cádiz y al fútbol mundial. Su vida y jugadas legendarias llegan a la pantalla grande.",
+  "musica": "Volatile Reaction.mp3",
+  "edicion": "verde_neon",
+  "calidad": [],
+  "arranque": "Nadie te dice que perdiendo tres partidos el Mágico conquistó a Europa."
  }
 ]
