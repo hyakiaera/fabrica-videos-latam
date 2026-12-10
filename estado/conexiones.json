@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-10 08:36 UTC",
+ "fecha": "2026-12-10 08:54 UTC",
  "conexiones": {
   "viralfinder": {
    "color": "verde",
@@ -42,8 +42,8 @@
    "texto": "X (Upload-Post) (desvergue): se acabaron las 10 publicaciones gratis del mes"
   },
   "pub_youtube_notengorespuestas": {
-   "color": "verde",
-   "texto": "YouTube 2º canal (notengorespuestas): publicó bien"
+   "color": "rojo",
+   "texto": "YouTube 2º canal (notengorespuestas): máximo del día"
   },
   "pub_facebook_muebleria": {
    "color": "verde",

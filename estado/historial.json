@@ -4805,7 +4805,8 @@
   "musica": "Dreamer-28lufs.mp3",
   "edicion": "caja_negra",
   "calidad": [],
-  "arranque": "Todos vieron los muebles viejos."
+  "arranque": "Todos vieron los muebles viejos.",
+  "publicado_mejor": null
  },
  {
   "mezcla": "anuncio",
@@ -4835,7 +4836,8 @@
   "musica": "Investigations-28lufs.mp3",
   "edicion": "verde_neon",
   "calidad": [],
-  "arranque": "El 100 por ciento de los clientes encuentra salas, recámaras, comedores y colchones."
+  "arranque": "El 100 por ciento de los clientes encuentra salas, recámaras, comedores y colchones.",
+  "publicado_mejor": null
  },
  {
   "mezcla": "",
@@ -4920,5 +4922,33 @@
   "edicion": "caja_negra",
   "calidad": [],
   "arranque": "El cinco coma un millón de reproducciones en cinco días no es cualquier cosa."
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 204,
+  "fecha": "2026-12-10T08:54",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡Llegó mercancía nueva en recámaras y comedores, y tenemos salas y colchones usados como nuevos! Precios que no vas a creer, ven a verlos y aparta el tuyo hoy.",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¡Recámaras y comedores nuevos! Ven a Mueblería en Houston",
+  "archivo": "salida/anuncios muebleria/2026-12-10/anuncio-muebleria-resale-furniture-llego-mercancia-nueva-en- #204.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-12-10/anuncio-muebleria-resale-furniture-llego-mercancia-nueva-en- #204.mp4",
+  "hashtags": [
+   "#muebles",
+   "#colchones",
+   "#recamaras",
+   "#comedores",
+   "#houston",
+   "#resalefurniture"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Long Note Two» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "¡Llegó mercancía nueva en recámaras y comedores y salas y colchones usados como nuevos! Visítanos en Houston hoy.",
+  "musica": "Long Note Two-28lufs.mp3",
+  "edicion": "anton_amarillo",
+  "calidad": [],
+  "arranque": "¿Tú pagarías una fortuna por muebles nuevos?"
  }
 ]
