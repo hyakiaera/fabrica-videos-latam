@@ -4632,7 +4632,8 @@
   "musica": "curioso.mp3",
   "edicion": "",
   "calidad": [],
-  "arranque": "Cuatro fichajes que busca Cruz Azul."
+  "arranque": "Cuatro fichajes que busca Cruz Azul.",
+  "publicado_mejor": null
  },
  {
   "mezcla": "",
@@ -4660,6 +4661,7 @@
   "musica": "Volatile Reaction.mp3",
   "edicion": "verde_neon",
   "calidad": [],
-  "arranque": "Nadie te dice que perdiendo tres partidos el Mágico conquistó a Europa."
+  "arranque": "Nadie te dice que perdiendo tres partidos el Mágico conquistó a Europa.",
+  "publicado_mejor": null
  }
 ]
