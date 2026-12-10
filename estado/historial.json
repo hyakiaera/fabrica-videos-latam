@@ -5096,5 +5096,32 @@
   "edicion": "caja_roja",
   "calidad": [],
   "arranque": "¿Sobrevivirías en una isla aislada si el guardián pierde la razón?"
+ },
+ {
+  "mezcla": "",
+  "numero": 210,
+  "fecha": "2026-12-10T19:43",
+  "tema": "La historia del Real Madrid",
+  "categoria": "deportes",
+  "estilo": "caricatura",
+  "titulo": "¡El rey Kylian destruye al Arsenal en la Champions!",
+  "archivo": "salida/2026-12-10/deportes/la-historia-del-real-madrid #210.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "2026-12-10/deportes/la-historia-del-real-madrid #210.mp4",
+  "hashtags": [
+   "#RealMadrid",
+   "#ChampionsLeague",
+   "#KylianMbappe",
+   "#Arsenal",
+   "#Futbol"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Volatile Reaction» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "El Real Madrid vence al Arsenal con una gran actuación de Kylian Mbappé en la Champions League.",
+  "musica": "Volatile Reaction.mp3",
+  "edicion": "verde_neon",
+  "calidad": [],
+  "arranque": "Todos vieron el gol."
  }
 ]
