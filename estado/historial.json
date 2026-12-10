@@ -4692,5 +4692,33 @@
   "edicion": "caja_roja",
   "calidad": [],
   "arranque": "El mediocampo de Inglaterra cambia esta fecha."
+ },
+ {
+  "mezcla": "",
+  "numero": 200,
+  "fecha": "2026-12-10T05:17",
+  "tema": "Pronóstico del clima en Austin para el 10/12",
+  "categoria": "general",
+  "estilo": "noticiero",
+  "titulo": "¿A cuánto llegará la máxima en Austin este 10 de diciembre?",
+  "archivo": "salida/2026-12-10/general/pronostico-del-clima-en-austin-para-el-10-12 #200.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "2026-12-10/general/pronostico-del-clima-en-austin-para-el-10-12 #200.mp4",
+  "hashtags": [
+   "#AustinTexas",
+   "#ClimaAustin",
+   "#PronosticoDelTiempo",
+   "#TexasWeather",
+   "#Austin",
+   "#NoticiasAustin"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Fluffing a Duck» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Revisa el pronóstico del tiempo para Austin este 10 de diciembre. Conoce la temperatura máxima, mínima y las condiciones del cielo para hoy en Texas.",
+  "musica": "Fluffing a Duck.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "Todos vieron el frío matutino."
  }
 ]
