@@ -4982,5 +4982,61 @@
   "edicion": "amarillo",
   "calidad": [],
   "arranque": "Todos vieron la cancelación."
+ },
+ {
+  "mezcla": "",
+  "numero": 206,
+  "fecha": "2026-12-10T12:56",
+  "tema": "Aprender para toda la vida",
+  "categoria": "ciencia",
+  "estilo": "pizarra",
+  "titulo": "Si buscas empleo, esta nueva forma de educarte te interesa.",
+  "archivo": "salida/2026-12-10/ciencia/aprender-para-toda-la-vida #206.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "2026-12-10/ciencia/aprender-para-toda-la-vida #206.mp4",
+  "hashtags": [
+   "#Educacion",
+   "#LifelongLearning",
+   "#FuturoDelTrabajo",
+   "#InteligenciaArtificial",
+   "#Aprendizaje",
+   "#CareerEducation"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Thinking Music» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre cómo la educación evoluciona desde la infancia hasta la carrera profesional con el aprendizaje continuo.",
+  "musica": "Thinking Music.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "El futuro laboral cambia este año."
+ },
+ {
+  "mezcla": "",
+  "numero": 207,
+  "fecha": "2026-12-10T13:11",
+  "tema": "Aprender para siempre",
+  "categoria": "ciencia",
+  "estilo": "pizarra",
+  "titulo": "Aprender para siempre: la clave del éxito en la educación continua",
+  "archivo": "salida/2026-12-10/ciencia/aprender-para-siempre #207.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "2026-12-10/ciencia/aprender-para-siempre #207.mp4",
+  "hashtags": [
+   "#LifelongLearning",
+   "#EducacionContinua",
+   "#Aprendizaje",
+   "#Latinoamerica",
+   "#Educacion",
+   "#Futuro"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Inspired» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre por qué el aprendizaje continuo o lifelong learning es fundamental para el desarrollo personal y profesional en Latinoamérica.",
+  "musica": "Inspired.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "Hace diez años el aprendizaje terminaba en la escuela."
  }
 ]
