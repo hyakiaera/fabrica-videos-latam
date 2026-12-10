@@ -87,6 +87,7 @@ import json
 import logging
 import os
 import platform
+import re
 import secrets
 import threading
 import time
@@ -98,9 +99,10 @@ from pathlib import Path
 log = logging.getLogger("hyakiaera")
 _CROCKFORD = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
 _ESPERAS = (60, 300, 900, 3600)  # reintentos: 1 min, 5 min, 15 min, 1 h
-VERSION = "0.9"
+VERSION = "0.11"
+_SECRETO = re.compile(r"clave|password|contrase|token|secret|api_?key|cookie|pin\b", re.I)
 # Quién puede pedir diagnóstico y reparación del conector (nunca otra herramienta)
-_ORIGENES_CEREBRO = ("dueno", "jefe", "cerebro", "puente", "piloto", "proyecto")
+_ORIGENES_CEREBRO = ("dueno", "jefe", "cerebro", "puente", "piloto", "proyecto", "receta")
 
 
 def nuevo_id() -> str:
@@ -113,7 +115,10 @@ class Conector:
     def __init__(self, url=None, invitacion=None, clave=None, instancia=None, clave_api=None,
                  ficha=None, estado=None, cada_s=60):
         e = os.environ.get
-        self.instancia = instancia if instancia is not None else e("HYAKIAERA_INSTANCIA", "")
+        # En qué computadora está esta copia (0.11): si no se dice, el nombre de la PC. Así, si la misma
+        # herramienta está en dos PCs, el cerebro las distingue y pasa el trabajo a la otra si una se apaga.
+        self.instancia = instancia if instancia is not None else (
+            e("HYAKIAERA_INSTANCIA", "") or re.sub(r"[^a-z0-9-]+", "-", platform.node().lower()).strip("-")[:40])
         self.clave_api = clave_api or e("HYAKIAERA_CLAVE_API", "")
         self.ruta_ficha = Path(ficha or e("HYAKIAERA_FICHA", "hyakiaera/ficha.json"))
         self.estado = Path(estado or e("HYAKIAERA_ESTADO", "hyakiaera/estado"))
@@ -130,6 +135,8 @@ class Conector:
         self._visto = 0.0  # última vez que el cerebro respondió bien
         self._detener = threading.Event()
         self._manejadores = {}
+        self._botones: dict[str, str] = {}   # acción → para qué sirve (botones del dueño)
+        self._ajustes: dict[str, dict] = {}  # ajustes que el cerebro puede cambiar
         self._actividad = {"actividad": "descansando", "haciendo": "", "necesita": []}
         # Buzón en GitHub (herramientas que corren en GitHub Actions): si el cerebro no responde por
         # internet, las órdenes, respuestas, eventos y el pulso viajan por la rama hyakiaera-buzon
@@ -151,7 +158,8 @@ class Conector:
         self._manejadores.update({"herramienta.apagar": self._orden_apagar, "herramienta.reiniciar": self._orden_reiniciar,
                                   "herramienta.despertar": lambda o: {"resumen": "Estoy despierta y conectada"},
                                   "conector.actualizar": lambda o: self.actualizar_conector(forzar=True),
-                                  "conector.diagnostico": self._orden_diagnostico, "conector.reparar": self._orden_reparar})
+                                  "conector.diagnostico": self._orden_diagnostico, "conector.reparar": self._orden_reparar,
+                                  "ajustes.ver": self._orden_ajustes_ver, "ajustes.cambiar": self._orden_ajustes_cambiar})
 
     # --- Ajustes: direcciones del cerebro (pantalla de Ajustes de la herramienta) ---------
     def _cargar_ajustes(self) -> None:
@@ -356,7 +364,9 @@ class Conector:
                                     # en qué computadora está (para que el cerebro reparta el trabajo)
                                     "equipo": platform.node(), "conector": VERSION, **self._actividad,
                                     # dónde está y todo lo que de verdad sabe hacer (0.9)
-                                    "ruta_conector": str(Path(__file__).resolve()), "sabe": self.sabe()})
+                                    "ruta_conector": str(Path(__file__).resolve()), "sabe": self.sabe(),
+                                    # botones del dueño y ajustes que el cerebro puede cambiar (0.11)
+                                    "botones": self._botones, "ajustes": self.ajustes_herramienta()})
         if status == 404:
             self._registrada = False
         if status == 200:
@@ -404,6 +414,99 @@ class Conector:
             return funcion
         return registrar
 
+    # --- Tus botones = funciones del cerebro, y tus pasos (0.11) ------------------------
+    def boton(self, accion: str, descripcion: str = ""):
+        """Decorador para CADA botón que el dueño aprieta a mano. La misma función:
+        - la puede pedir el cerebro como orden (igual que @al_recibir), y
+        - cuando el dueño la usa a mano, le avisa al cerebro el paso (qué hizo y con qué datos),
+          para que el cerebro aprenda sus recetas y las repita.
+        La función recibe un dict con sus datos (como orden["datos"]) y devuelve {"resumen": ...}.
+
+            @cerebro.boton("clip.crear", "Clip de un link de YouTube")
+            def clip_ahora(datos):
+                ...
+                return {"resumen": "Clip listo", "archivo": ruta}
+
+            clip_ahora({"url": link})     # cuando el dueño aprieta «clip ahora» en la pantalla
+        """
+        def registrar(funcion):
+            self._botones[accion] = descripcion or (funcion.__doc__ or "").strip().split("\n")[0][:200]
+            self._manejadores[accion] = lambda orden: funcion(dict(orden.get("datos") or {},
+                                                                   _orden=orden["id"], _instrucciones=orden.get("instrucciones", "")))
+
+            def a_mano(datos=None, **mas):
+                datos = {**(datos or {}), **mas}
+                inicio = time.time()
+                try:
+                    r = funcion(datos)
+                except Exception as err:
+                    self.paso(accion, datos, {"error": f"{type(err).__name__}: {err}"[:300]}, time.time() - inicio)
+                    raise
+                self.paso(accion, datos, r, time.time() - inicio)
+                return r
+            a_mano.__name__ = getattr(funcion, "__name__", accion)
+            a_mano.funcion = funcion
+            return a_mano
+        return registrar
+
+    def paso(self, accion: str, datos: dict | None = None, resultado=None, segundos: float | None = None) -> None:
+        """Avisa al cerebro un paso que el dueño hizo a mano (sin claves). Nunca falla."""
+        limpio = {k: v for k, v in (datos or {}).items()
+                  if not k.startswith("_") and not _SECRETO.search(k) and isinstance(v, (str, int, float, bool, list, dict))}
+        r = resultado if isinstance(resultado, dict) else {"resumen": str(resultado)[:300]} if resultado is not None else {}
+        self.evento("dueno.paso", {"accion": accion, "datos": json.loads(json.dumps(limpio, default=str)),
+                                   "resumen": str(r.get("resumen") or r.get("error") or "")[:300],
+                                   "archivo": str(r.get("archivo") or "")[:400], "error": bool(r.get("error")),
+                                   "segundos": round(segundos, 1) if segundos is not None else None})
+
+    def progreso(self, orden_id: str, datos: dict) -> None:
+        """Guarda cómo va una orden larga (por ejemplo {"paso": 3, "carpeta": ...}). Si esta PC se apaga, la
+        misma herramienta en otra PC recibe la orden con datos["progreso"] y puede seguir o empezar de nuevo."""
+        if self.conectado:
+            try:
+                self._pedir("POST", f"/v1/ordenes/{orden_id}/progreso", {"progreso": datos})
+            except OSError:
+                pass
+
+    # --- Ajustes que el cerebro puede cambiar (0.11) -------------------------------------
+    def ajuste(self, nombre: str, leer, cambiar, descripcion: str = "", opciones: list | None = None):
+        """Un ajuste importante que el cerebro puede ver y cambiar como el dueño (duración del clip, widgets de la
+        escena, canal, calidad…). Nunca claves ni contraseñas. leer() → valor; cambiar(valor) → aplica."""
+        if _SECRETO.search(nombre):
+            raise ValueError("Las claves no son ajustes: nunca se cambian desde el cerebro")
+        self._ajustes[nombre] = {"leer": leer, "cambiar": cambiar, "descripcion": descripcion, "opciones": opciones}
+
+    def ajustes_herramienta(self) -> list[dict]:
+        """Los ajustes de la herramienta que el cerebro puede ver y cambiar (no los de la conexión)."""
+        salida = []
+        for n, a in self._ajustes.items():
+            try:
+                valor = a["leer"]()
+            except Exception as err:  # noqa: BLE001
+                valor = f"(no se pudo leer: {err})"
+            salida.append({"nombre": n, "descripcion": a["descripcion"], "opciones": a["opciones"],
+                           "valor": valor if isinstance(valor, (str, int, float, bool)) or valor is None else str(valor)[:200]})
+        return salida
+
+    def _orden_ajustes_ver(self, orden: dict) -> dict:
+        return {"resumen": f"{len(self._ajustes)} ajustes", "ajustes": self.ajustes_herramienta()}
+
+    def _orden_ajustes_cambiar(self, orden: dict) -> dict:
+        cambios = (orden.get("datos") or {}).get("cambios") or {}
+        hecho, antes = [], {}
+        for n, v in cambios.items():
+            a = self._ajustes.get(n)
+            if not a:
+                hecho.append(f"«{n}» no es un ajuste de esta herramienta")
+                continue
+            if a["opciones"] and v not in a["opciones"]:
+                hecho.append(f"«{v}» no es una opción de «{n}»")
+                continue
+            antes[n] = a["leer"]()
+            a["cambiar"](v)
+            hecho.append(f"{n}: {antes[n]} → {v}")
+        return {"resumen": "; ".join(hecho) or "Nada que cambiar", "antes": antes, "ajustes": self.ajustes_herramienta()}
+
     def revisar_ordenes(self, esperar: bool = False) -> int:
         """Pide al cerebro las órdenes pendientes y las atiende en segundo plano.
         esperar=True: espera a terminarlas (para corridas que se apagan solas, como GitHub Actions)."""
@@ -428,17 +531,17 @@ class Conector:
 
     def _atender(self, orden: dict) -> None:
         manejador = self._manejadores.get(orden["accion"])
-        if manejador is None and not orden["accion"].startswith(("herramienta.", "conector.")):
+        if manejador is None and not orden["accion"].startswith(("herramienta.", "conector.", "ajustes.")):
             manejador = self._manejadores.get("*")
         if manejador is None:
             self._responder(orden["id"], "fallida", motivo=f"no_soportada: esta herramienta todavía no sabe hacer «{orden['accion']}» "
                                                         "(no hay una función real para eso; no se simula)")
             return
-        if orden["accion"].startswith("conector.") and orden.get("origen") not in _ORIGENES_CEREBRO:
+        if orden["accion"].startswith(("conector.", "ajustes.")) and orden.get("origen") not in _ORIGENES_CEREBRO:
             self._responder(orden["id"], "fallida", motivo="Solo el cerebro (o el dueño) puede pedir esto")
             return
         self._responder(orden["id"], "aceptada")
-        propia = not orden["accion"].startswith(("herramienta.", "conector."))
+        propia = not orden["accion"].startswith(("herramienta.", "conector.", "ajustes."))
         self._trabajando += propia
         try:
             resultado = manejador(orden) or {}
@@ -500,7 +603,7 @@ class Conector:
 
     def sabe(self) -> list[str]:
         """Las funciones que de verdad atiende (las de la herramienta, no las del conector)."""
-        return sorted(a for a in self._manejadores if a != "*" and not a.startswith(("herramienta.", "conector.")))
+        return sorted(a for a in self._manejadores if a != "*" and not a.startswith(("herramienta.", "conector.", "ajustes.")))
 
     def _orden_diagnostico(self, orden: dict) -> dict:
         d = self.diagnostico()
@@ -688,6 +791,42 @@ class Conector:
             log.warning("HYAKIAERA: no se pudo pedir %s: %s", accion, resp)
             return None
         return resp["orden"]
+
+    # --- Solo para un asistente (ficha con "rol": "asistente") (0.10) ------------------------
+    def _asistente(self, metodo: str, ruta: str, cuerpo=None):
+        if not self.conectado:
+            return None
+        status, resp = self._pedir(metodo, ruta, cuerpo)
+        if status != 200:
+            log.warning("HYAKIAERA: %s %s → %s %s", metodo, ruta, status, resp)
+            return {"error": resp, "status": status}
+        return resp
+
+    def mapa(self) -> dict | None:
+        """Todo lo que el cerebro sabe: herramientas, funciones, órdenes, rutas, problemas, permisos y reglas."""
+        return self._asistente("GET", "/v1/asistente/mapa")
+
+    def ver_orden(self, orden_id: str) -> dict | None:
+        return self._asistente("GET", f"/v1/asistente/orden/{orden_id}")
+
+    def informar(self, tipo: str, titulo: str, detalle: str = "", herramienta: str = "", pasos=None,
+                 evidencia=None, prioridad: str = "media", rutina: dict | None = None) -> dict | None:
+        """Manda una sugerencia o informe al cerebro (el dueño la aprueba o rechaza en el panel)."""
+        return self._asistente("POST", "/v1/asistente/informe", {
+            "tipo": tipo, "titulo": titulo, "detalle": detalle, "herramienta": herramienta, "pasos": pasos or [],
+            "evidencia": evidencia or [], "prioridad": prioridad, "rutina": rutina})
+
+    def probar(self, herramienta: str, accion: str, instrucciones: str = "", datos: dict | None = None) -> str | None:
+        """Orden de PRUEBA (práctica: no se publica, sin dinero real, sin borrar). Devuelve el id de la orden."""
+        r = self._asistente("POST", "/v1/asistente/tarea", {"herramienta": herramienta, "accion": accion,
+                                                             "instrucciones": instrucciones, "datos": datos or {}, "prueba": True})
+        return (r or {}).get("orden")
+
+    def rutina(self, herramienta: str, accion: str, instrucciones: str = "", datos: dict | None = None) -> str | None:
+        """Tarea de rutina: solo si el dueño la autorizó. Devuelve el id de la orden o None (el motivo va al registro)."""
+        r = self._asistente("POST", "/v1/asistente/tarea", {"herramienta": herramienta, "accion": accion,
+                                                             "instrucciones": instrucciones, "datos": datos or {}, "prueba": False})
+        return (r or {}).get("orden")
 
     def esperar(self, orden_id: str | None, minutos: float = 10) -> dict | None:
         """Espera el resultado de un pedido. Devuelve la orden terminada/fallida o None."""
