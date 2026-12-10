@@ -5151,7 +5151,8 @@
   "musica": "Hyperfun.mp3",
   "edicion": "caja_negra",
   "calidad": [],
-  "arranque": "Seis nuevos compositores ingresaron al Salón de la Fama."
+  "arranque": "Seis nuevos compositores ingresaron al Salón de la Fama.",
+  "publicado_mejor": null
  },
  {
   "mezcla": "general",
@@ -5181,5 +5182,35 @@
   "edicion": "",
   "calidad": [],
   "arranque": "Antes dominaban Messi y Cristiano."
+ },
+ {
+  "mezcla": "",
+  "numero": 213,
+  "fecha": "2026-12-10T21:31",
+  "tema": "El galeón fantasma del desierto de Atacama: El misterio del San Pedro de Alcántara",
+  "categoria": "documental",
+  "estilo": "noticiero",
+  "titulo": "El galeón fantasma del desierto de Atacama: ¿Mito o realidad?",
+  "archivo": "salida/videos horizontales/2026-12-10/el-galeon-fantasma-del-desierto-de-atacama-el-misterio-del-s #213.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "videos horizontales/2026-12-10/el-galeon-fantasma-del-desierto-de-atacama-el-misterio-del-s #213.mp4",
+  "hashtags": [
+   "#Atacama",
+   "#SanPedroDeAlcantara",
+   "#Misterio",
+   "#Historia",
+   "#Desierto",
+   "#Galeon",
+   "#Chile",
+   "#GhostShip"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Hiding Your Reality» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre la historia del San Pedro de Alcántara, el galeón español que naufragó y cuya leyenda lo sitúa en medio del desierto de Atacama.",
+  "musica": "curioso-30lufs.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "Dos secretos del galeón San Pedro."
  }
 ]
