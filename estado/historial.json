@@ -4749,5 +4749,33 @@
   "edicion": "clasico",
   "calidad": [],
   "arranque": "Dos mil años de historia contra el mito."
+ },
+ {
+  "mezcla": "",
+  "numero": 201,
+  "fecha": "2026-12-10T07:07",
+  "tema": "El inicio de Dragon Ball: Goku de niño",
+  "categoria": "entretenimiento",
+  "estilo": "anime",
+  "titulo": "El inicio de Goku que cambió la historia del anime",
+  "archivo": "salida/2026-12-10/entretenimiento/el-inicio-de-dragon-ball-goku-de-nino #201.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "2026-12-10/entretenimiento/el-inicio-de-dragon-ball-goku-de-nino #201.mp4",
+  "hashtags": [
+   "#DragonBall",
+   "#GokuNiño",
+   "#DragonBallOrigins",
+   "#AnimeRetro",
+   "#Toyotaro",
+   "#Goku"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Heroic Age» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Revive los orígenes de Dragon Ball y la infancia de Goku, desde su llegada a la Tierra hasta sus combates más legendarios. Descubre por qué el inicio de la obra de Akira Toriyama sigue siendo insuperable. ¡Sigue el canal para más contenido anime!",
+  "musica": "Heroic Age.mp3",
+  "edicion": "celeste",
+  "calidad": [],
+  "arranque": "Goku perdió su combate más votado."
  }
 ]
