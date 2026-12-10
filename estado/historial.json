@@ -5122,6 +5122,64 @@
   "musica": "Volatile Reaction.mp3",
   "edicion": "verde_neon",
   "calidad": [],
-  "arranque": "Todos vieron el gol."
+  "arranque": "Todos vieron el gol.",
+  "publicado_mejor": null
+ },
+ {
+  "mezcla": "",
+  "numero": 211,
+  "fecha": "2026-12-10T20:05",
+  "tema": "El fenómeno de la música latina",
+  "categoria": "entretenimiento",
+  "estilo": "caricatura",
+  "titulo": "¿Sabías que la música latina ya no tiene fronteras en todo el planeta?",
+  "archivo": "salida/2026-12-10/entretenimiento/el-fenomeno-de-la-musica-latina #211.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "2026-12-10/entretenimiento/el-fenomeno-de-la-musica-latina #211.mp4",
+  "hashtags": [
+   "#MusicaLatina",
+   "#LatinMusic",
+   "#Billboard",
+   "#Miami",
+   "#KarolG",
+   "#Entretenimiento"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Hyperfun» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre cómo la música latina conquistó el mundo entero y llegó al Salón de la Fama de Compositores Latinos. ¡Síguenos!",
+  "musica": "Hyperfun.mp3",
+  "edicion": "caja_negra",
+  "calidad": [],
+  "arranque": "Seis nuevos compositores ingresaron al Salón de la Fama."
+ },
+ {
+  "mezcla": "general",
+  "numero": 212,
+  "fecha": "2026-12-10T20:17",
+  "tema": "Kylian Mbappé supera récord histórico de Messi y Cristiano Ronaldo",
+  "categoria": "deportes",
+  "estilo": "noticiero",
+  "titulo": "¡Kylian Mbappé rompe récord histórico de Messi y Cristiano Ronaldo!",
+  "archivo": "salida/2026-12-10/deportes/kylian-mbappe-supera-record-historico-de-messi-y-cristiano-r #212.mp4",
+  "automatico": true,
+  "nota": 72.0,
+  "drive": "2026-12-10/deportes/kylian-mbappe-supera-record-historico-de-messi-y-cristiano-r #212.mp4",
+  "hashtags": [
+   "#Mbappe",
+   "#Messi",
+   "#CristianoRonaldo",
+   "#Futbol",
+   "#RecordHistorico",
+   "#ESPN",
+   "#Soccer"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Monkeys Spinning Monkeys» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Kylian Mbappé superó un registro histórico que pertenecía a Lionel Messi y Cristiano Ronaldo, según reportó ESPN Deportes. La nueva generación del fútbol mundial impone su dominio con marcas asombrosas.",
+  "musica": "Monkeys Spinning Monkeys.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "Antes dominaban Messi y Cristiano."
  }
 ]
