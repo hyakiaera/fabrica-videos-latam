@@ -42,6 +42,33 @@ Uso:
     pedido = cerebro.pedir("voz.generar", {"texto": "Hola"}, instrucciones="Voz de niña, alegre")
     resultado = cerebro.esperar(pedido, minutos=10)   # None si aún no termina
 
+    # --- Nuevo en 0.8 -------------------------------------------------------------------
+    # Despertar / apagar / reiniciar: el cerebro manda «herramienta.apagar» o «herramienta.reiniciar».
+    # Solo se hace si la herramienta no está trabajando. Di cómo se apaga tu herramienta:
+    @cerebro.al_apagar
+    def apagar():
+        servidor.detener()          # lo que cierre tu herramienta con cuidado
+
+    # Archivos: bajar lo que te mandan en una orden (orden["datos"]["archivos"]) a una carpeta
+    rutas = cerebro.bajar_archivos(orden, "entradas/")
+
+    # Publicar sin doble publicación: pregunta antes y avisa después (con la orden y el archivo)
+    if not cerebro.ya_publicado(orden=orden["id"], archivo="video.mp4")["publicado"]:
+        url = subir_a_youtube("video.mp4")
+        cerebro.publicado("youtube", url, marca="desvergue", titulo="...", cuenta="@DESVERGUEOFFICIAL",
+                          orden=orden["id"], archivo="video.mp4", porque="Lo pidió el dueño / tocaba por horario")
+
+    # Buzón de alertas del cerebro (muéstralo en la pantalla de la herramienta)
+    for a in cerebro.alertas():     # [{"tipo": "actualizacion|error|info", "texto": ..., "fecha": ...}]
+        ...
+    cerebro.marcar_leidas()
+
+    # Las APIs que conoce el cerebro (las de tus otras herramientas y las del dueño, sin claves)
+    menu = cerebro.apis()
+
+    # Se actualiza solo: baja el conector nuevo SOLO de su propio cerebro, guarda copia del viejo en
+    # hyakiaera/estado/ y el nuevo se usa al reiniciar. Para no hacerlo: HYAKIAERA_AUTOACTUALIZAR=0
+
 Variables de entorno:
     HYAKIAERA_URL           dirección del cerebro, por ejemplo http://127.0.0.1:8790
     HYAKIAERA_URL_RESPALDO  otras direcciones (separadas por coma) por si la principal no responde
@@ -71,7 +98,9 @@ from pathlib import Path
 log = logging.getLogger("hyakiaera")
 _CROCKFORD = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
 _ESPERAS = (60, 300, 900, 3600)  # reintentos: 1 min, 5 min, 15 min, 1 h
-VERSION = "0.7"
+VERSION = "0.9"
+# Quién puede pedir diagnóstico y reparación del conector (nunca otra herramienta)
+_ORIGENES_CEREBRO = ("dueno", "jefe", "cerebro", "puente", "piloto", "proyecto")
 
 
 def nuevo_id() -> str:
@@ -111,6 +140,18 @@ class Conector:
         self._del_buzon: set[str] = set()
         self._pulso_buzon = 0.0
         self._ultimo_error = ""
+        self._al_apagar = None
+        self._al_reiniciar = None
+        self._trabajando = 0
+        self._alertas: list[dict] = []
+        self._revisado_alertas = 0.0
+        self._revisado_conector = 0.0
+        self.autoactualizar = e("HYAKIAERA_AUTOACTUALIZAR", "1") != "0"
+        # Órdenes que toda herramienta atiende (si la herramienta registra la suya, manda la suya)
+        self._manejadores.update({"herramienta.apagar": self._orden_apagar, "herramienta.reiniciar": self._orden_reiniciar,
+                                  "herramienta.despertar": lambda o: {"resumen": "Estoy despierta y conectada"},
+                                  "conector.actualizar": lambda o: self.actualizar_conector(forzar=True),
+                                  "conector.diagnostico": self._orden_diagnostico, "conector.reparar": self._orden_reparar})
 
     # --- Ajustes: direcciones del cerebro (pantalla de Ajustes de la herramienta) ---------
     def _cargar_ajustes(self) -> None:
@@ -313,7 +354,9 @@ class Conector:
         status, resp = self._pedir("POST", f"/v1/herramientas/{ficha_id}/pulso",
                                    {"estado": estado, "detalle": detalle, "instancia": self.instancia,
                                     # en qué computadora está (para que el cerebro reparta el trabajo)
-                                    "equipo": platform.node(), "conector": VERSION, **self._actividad})
+                                    "equipo": platform.node(), "conector": VERSION, **self._actividad,
+                                    # dónde está y todo lo que de verdad sabe hacer (0.9)
+                                    "ruta_conector": str(Path(__file__).resolve()), "sabe": self.sabe()})
         if status == 404:
             self._registrada = False
         if status == 200:
@@ -342,7 +385,9 @@ class Conector:
         if not self.activo:
             return {"estado": "sin_cerebro", "color": "gris", "texto": "Sin cerebro HYAKIAERA (trabaja sola)"}
         if self.conectado and time.time() - self._visto < 3 * self.cada_s:
-            return {"estado": "conectada", "color": "verde", "texto": "Conectada al cerebro HYAKIAERA"}
+            nuevas = sum(1 for a in self._alertas if not a.get("leida"))
+            return {"estado": "conectada", "color": "verde", "texto": "Conectada al cerebro HYAKIAERA"
+                    + (f" · 📬 {nuevas} alertas" if nuevas else ""), "alertas": nuevas}
         if self.conectado:
             return {"estado": "sin_respuesta", "color": "rojo", "texto": "El cerebro no responde (la herramienta sigue trabajando)"}
         if self._leer("solicitud.json"):
@@ -382,17 +427,244 @@ class Conector:
         return len(ordenes)
 
     def _atender(self, orden: dict) -> None:
-        manejador = self._manejadores.get(orden["accion"]) or self._manejadores.get("*")
+        manejador = self._manejadores.get(orden["accion"])
+        if manejador is None and not orden["accion"].startswith(("herramienta.", "conector.")):
+            manejador = self._manejadores.get("*")
         if manejador is None:
-            self._responder(orden["id"], "fallida", motivo=f"Esta herramienta todavía no sabe hacer «{orden['accion']}» por orden del cerebro")
+            self._responder(orden["id"], "fallida", motivo=f"no_soportada: esta herramienta todavía no sabe hacer «{orden['accion']}» "
+                                                        "(no hay una función real para eso; no se simula)")
+            return
+        if orden["accion"].startswith("conector.") and orden.get("origen") not in _ORIGENES_CEREBRO:
+            self._responder(orden["id"], "fallida", motivo="Solo el cerebro (o el dueño) puede pedir esto")
             return
         self._responder(orden["id"], "aceptada")
+        propia = not orden["accion"].startswith(("herramienta.", "conector."))
+        self._trabajando += propia
         try:
             resultado = manejador(orden) or {}
             self._responder(orden["id"], "terminada", resultado=resultado)
         except Exception as e:  # la orden falla, la herramienta no
             log.exception("HYAKIAERA: la orden %s falló", orden["id"])
             self._responder(orden["id"], "fallida", motivo=f"{type(e).__name__}: {e}"[:2000])
+        finally:
+            self._trabajando -= propia
+
+    # --- Despertar, apagar y reiniciar (0.8) --------------------------------------------
+    def al_apagar(self, funcion):
+        """Decorador: cómo se apaga la herramienta con cuidado (el cerebro lo pide con herramienta.apagar)."""
+        self._al_apagar = funcion
+        return funcion
+
+    def al_reiniciar(self, funcion):
+        self._al_reiniciar = funcion
+        return funcion
+
+    def _ocupada(self) -> bool:
+        return self._trabajando > 0 or self._actividad.get("actividad") == "trabajando"
+
+    def _orden_apagar(self, orden: dict) -> dict:
+        return self._cerrar(self._al_apagar, "apagar")
+
+    def _orden_reiniciar(self, orden: dict) -> dict:
+        return self._cerrar(self._al_reiniciar, "reiniciar")
+
+    def _cerrar(self, funcion, que: str) -> dict:
+        if self._ocupada():
+            raise RuntimeError(f"Está trabajando: no me {que} ahora (lo intento cuando termine si el cerebro lo pide otra vez)")
+        if funcion is None:
+            raise RuntimeError(f"Esta herramienta no sabe {que}se sola: en su código falta @cerebro.al_{que}")
+        threading.Timer(3, funcion).start()  # primero contesta al cerebro, luego se apaga
+        return {"resumen": f"Listo: me voy a {que} en 3 segundos"}
+
+    # --- Diagnóstico y reparación: solo para el cerebro (0.9) -----------------------------
+    def diagnostico(self) -> dict:
+        """Todo lo que el cerebro necesita para saber qué le pasa (sin claves)."""
+        def lineas(nombre, n=5):
+            a = self.estado / nombre
+            return a.read_text(encoding="utf-8").splitlines()[-n:] if a.exists() else []
+        try:
+            ficha = self.ficha()
+            ficha_ok = bool(ficha.get("id") and ficha.get("capacidades"))
+        except (OSError, ValueError) as err:
+            ficha, ficha_ok = {}, False
+            self._ultimo_error = f"ficha: {err}"
+        return {"conector": VERSION, "python": platform.python_version(), "sistema": platform.platform(),
+                "equipo": platform.node(), "ruta_conector": str(Path(__file__).resolve()),
+                "ficha_ok": ficha_ok, "ficha_id": ficha.get("id", ""), "version_herramienta": ficha.get("version", ""),
+                "direcciones": self.urls, "usando": self.url, "conectada": self.conectado,
+                "estado": self.estado_conexion(), "ultimo_error": self._ultimo_error,
+                "sabe": self.sabe(), "trabajando": self._trabajando, "actividad": self._actividad,
+                "bandeja_pendientes": len(lineas("bandeja.jsonl", 10000)),
+                "rechazados": [json.loads(l).get("motivo") for l in lineas("rechazados.jsonl") if l.strip()],
+                "buzon_github": self.buzon, "autoactualizar": self.autoactualizar}
+
+    def sabe(self) -> list[str]:
+        """Las funciones que de verdad atiende (las de la herramienta, no las del conector)."""
+        return sorted(a for a in self._manejadores if a != "*" and not a.startswith(("herramienta.", "conector.")))
+
+    def _orden_diagnostico(self, orden: dict) -> dict:
+        d = self.diagnostico()
+        problemas = [x for x in (
+            "" if d["ficha_ok"] else "La ficha hyakiaera/ficha.json falta o está mal",
+            f"Último error: {d['ultimo_error']}" if d["ultimo_error"] else "",
+            f"{len(d['rechazados'])} avisos rechazados por el cerebro" if d["rechazados"] else "",
+            f"{d['bandeja_pendientes']} avisos sin enviar" if d["bandeja_pendientes"] else "") if x]
+        return {"resumen": "Todo bien en la conexión" if not problemas else "; ".join(problemas), "diagnostico": d}
+
+    def _orden_reparar(self, orden: dict) -> dict:
+        """Arreglos conocidos y seguros (nunca código libre): reconectar, direcciones, bandeja, actualizar, reiniciar."""
+        pedidos = (orden.get("datos") or {}).get("que") or ["reconectar", "bandeja"]
+        pedidos = [pedidos] if isinstance(pedidos, str) else list(pedidos)
+        hecho = []
+        for que in pedidos:
+            if que == "reconectar":
+                self._registrada = False
+                hecho.append("Mandaré la ficha otra vez")
+            elif que == "direcciones":
+                (self.estado / "direcciones.json").unlink(missing_ok=True)
+                self._cargar_ajustes()
+                hecho.append("Olvidé las direcciones aprendidas y volví a las de Ajustes")
+            elif que == "bandeja":
+                r = self.estado / "rechazados.jsonl"
+                if r.exists():
+                    with self._lock:
+                        with open(self._bandeja(), "a", encoding="utf-8") as f:
+                            for l in r.read_text(encoding="utf-8").splitlines():
+                                if l.strip():
+                                    f.write(json.dumps(json.loads(l)["evento"], ensure_ascii=False) + "\n")
+                        r.rename(self.estado / f"rechazados-{int(time.time())}.jsonl")
+                hecho.append(f"Reenvié {self.vaciar_bandeja()} avisos")
+            elif que == "actualizar":
+                hecho.append(self.actualizar_conector(forzar=True)["resumen"])
+            elif que == "reiniciar":
+                hecho.append(self._orden_reiniciar(orden)["resumen"])
+            else:
+                hecho.append(f"«{que}» no es un arreglo conocido (no se hace nada)")
+        return {"resumen": "; ".join(hecho), "diagnostico": self.diagnostico()}
+
+    # --- Archivos (0.8) ------------------------------------------------------------------
+    def bajar_archivos(self, orden: dict, carpeta: str | Path) -> list[str]:
+        """Baja los archivos que llegan en la orden: datos.archivos = [{"url": ...} | {"orden": id, "n": 0}
+        | "ruta local"]. Devuelve las rutas en esta PC."""
+        destino = Path(carpeta)
+        destino.mkdir(parents=True, exist_ok=True)
+        rutas = []
+        for i, a in enumerate((orden.get("datos") or {}).get("archivos") or []):
+            a = {"ruta": a} if isinstance(a, str) and not a.startswith("http") else ({"url": a} if isinstance(a, str) else a)
+            try:
+                if a.get("ruta") and Path(a["ruta"]).exists():
+                    rutas.append(str(Path(a["ruta"])))
+                    continue
+                if a.get("url"):
+                    req = urllib.request.Request(a["url"], headers={"User-Agent": f"HYAKIAERA-Conector/{VERSION}"})
+                    nombre = a.get("nombre") or Path(a["url"].split("?")[0]).name or f"archivo_{i}"
+                elif a.get("orden") is not None:
+                    req = urllib.request.Request(f"{self.url}/v1/herramientas/yo/archivo/{a['orden']}/{int(a.get('n', 0))}",
+                                                 headers={"Authorization": "Bearer " + self._clave,
+                                                          "User-Agent": f"HYAKIAERA-Conector/{VERSION}"})
+                    nombre = a.get("nombre") or f"{a['orden']}_{a.get('n', 0)}"
+                else:
+                    continue
+                ruta = destino / nombre
+                with urllib.request.urlopen(req, timeout=300) as r, open(ruta, "wb") as f:
+                    while True:
+                        parte = r.read(1 << 20)
+                        if not parte:
+                            break
+                        f.write(parte)
+                rutas.append(str(ruta))
+            except (OSError, ValueError) as err:
+                log.warning("HYAKIAERA: no pude bajar el archivo %s: %s", a, err)
+        return rutas
+
+    # --- Publicaciones sin repetir (0.8) -------------------------------------------------
+    @staticmethod
+    def huella(archivo: str | Path) -> str:
+        import hashlib
+        h = hashlib.sha256()
+        with open(archivo, "rb") as f:
+            for parte in iter(lambda: f.read(1 << 20), b""):
+                h.update(parte)
+        return h.hexdigest()
+
+    def ya_publicado(self, orden: str = "", archivo: str | Path | None = None, titulo: str = "") -> dict:
+        """¿Ya está publicado y dónde? {"publicado": bool, "donde": [{plataforma, url, quien, fecha}]}.
+        Si el cerebro no responde, contesta publicado=False (la herramienta decide como siempre)."""
+        from urllib.parse import urlencode
+        huella = self.huella(archivo) if archivo and Path(archivo).exists() else ""
+        try:
+            status, resp = self._pedir("GET", "/v1/herramientas/yo/publicado?" + urlencode(
+                {"orden": orden, "huella": huella, "titulo": titulo}))
+        except OSError:
+            return {"publicado": False, "donde": [], "sin_cerebro": True}
+        return resp if status == 200 else {"publicado": False, "donde": []}
+
+    def publicado(self, plataforma: str, url: str, marca: str, titulo: str = "", cuenta: str = "", orden: str = "",
+                  archivo: str | Path | None = None, porque: str = "", **mas) -> str:
+        """Avisa que publicaste: dónde, qué y por qué (así el cerebro no lo publica otra vez)."""
+        datos = {"plataforma": plataforma, "url": url, "titulo": titulo, "cuenta": cuenta, "orden": orden, "porque": porque, **mas}
+        if archivo and Path(archivo).exists():
+            datos["huella"] = self.huella(archivo)
+        return self.evento("publicacion.hecha", {k: v for k, v in datos.items() if v not in ("", None)}, marca=marca)
+
+    # --- Buzón de alertas y menú de APIs (0.8) ------------------------------------------
+    def alertas(self, solo_nuevas: bool = False) -> list[dict]:
+        """Lo que el cerebro le avisa a esta herramienta (actualizaciones, errores, lo que dijo el dueño)."""
+        if self.conectado and time.time() - self._revisado_alertas > 60:
+            try:
+                status, resp = self._pedir("GET", "/v1/herramientas/yo/alertas")
+                if status == 200:
+                    self._alertas = resp.get("alertas") or []
+                    self._revisado_alertas = time.time()
+            except OSError:
+                pass
+        return [a for a in self._alertas if not (solo_nuevas and a.get("leida"))]
+
+    def marcar_leidas(self, claves: list[str] | None = None) -> None:
+        try:
+            self._pedir("POST", "/v1/herramientas/yo/alertas/leidas", {"claves": claves})
+            self._revisado_alertas = 0.0
+        except OSError:
+            pass
+
+    def apis(self) -> dict:
+        try:
+            status, resp = self._pedir("GET", "/v1/herramientas/yo/apis")
+            return resp if status == 200 else {}
+        except OSError:
+            return {}
+
+    # --- Se actualiza solo (0.8) ---------------------------------------------------------
+    def actualizar_conector(self, forzar: bool = False) -> dict:
+        """Baja el conector nuevo de SU cerebro. Revisa que sea Python válido y más nuevo, guarda copia del
+        viejo en hyakiaera/estado/ y lo reemplaza; se usa al reiniciar la herramienta."""
+        if not (self.autoactualizar or forzar) or not self.conectado:
+            return {"resumen": "Actualización automática apagada" if self.conectado else "Sin conexión con el cerebro"}
+        self._revisado_conector = time.time()
+        status, resp = self._pedir("GET", "/v1/herramientas/yo/conector")
+        if status != 200:
+            return {"resumen": f"El cerebro no dio el conector ({status})"}
+        nuevo, codigo = str(resp.get("version") or "0"), str(resp.get("codigo") or "")
+        version = lambda v: tuple(int(x) for x in v.split(".") if x.isdigit())  # noqa: E731
+        if version(nuevo) <= version(VERSION):
+            return {"resumen": f"El conector ya está al día ({VERSION})"}
+        import hashlib
+        if resp.get("sha256") and hashlib.sha256(codigo.encode()).hexdigest() != resp["sha256"]:
+            raise RuntimeError("El conector llegó incompleto; no lo cambié")
+        compile(codigo, "hyakiaera_conector.py", "exec")  # si no es Python válido, no se toca nada
+        if f'VERSION = "{nuevo}"' not in codigo:
+            raise RuntimeError("El conector nuevo no dice su versión; no lo cambié")
+        actual = Path(__file__)
+        self.estado.mkdir(parents=True, exist_ok=True)
+        copia = self.estado / f"hyakiaera_conector-{VERSION}.py.bak"
+        copia.write_text(actual.read_text(encoding="utf-8"), encoding="utf-8")
+        temporal = actual.with_suffix(".nuevo")
+        temporal.write_text(codigo, encoding="utf-8")
+        os.replace(temporal, actual)
+        log.info("HYAKIAERA: conector actualizado de %s a %s (copia del viejo en %s); se usa al reiniciar", VERSION, nuevo, copia)
+        self.evento("conector.actualizado", {"de": VERSION, "a": nuevo})
+        return {"resumen": f"Conector actualizado de {VERSION} a {nuevo}; se usa al reiniciar la herramienta",
+                "copia": str(copia)}
 
     def _responder(self, oid: str, estado: str, resultado: dict | None = None, motivo: str = "") -> None:
         cuerpo = {"id": oid, "estado": estado, "resultado": resultado or {}, "motivo": motivo}
@@ -562,6 +834,13 @@ class Conector:
                     if self.pulso():
                         self.vaciar_bandeja()
                         self.revisar_ordenes()
+                        if self.conectado:
+                            self.alertas()
+                            if time.time() - self._revisado_conector > 6 * 3600:
+                                try:
+                                    self.actualizar_conector()
+                                except Exception as err:  # nunca detiene a la herramienta
+                                    log.warning("HYAKIAERA: no pude actualizar el conector: %s", err)
                 fallos = 0
             except (urllib.error.URLError, OSError, ValueError) as e:
                 fallos += 1
