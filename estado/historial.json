@@ -4865,7 +4865,8 @@
   "musica": "Thinking Music.mp3",
   "edicion": "",
   "calidad": [],
-  "arranque": "El cuatro de agosto de dos mil veintisiete el Inter Miami chocará contra Tijuana."
+  "arranque": "El cuatro de agosto de dos mil veintisiete el Inter Miami chocará contra Tijuana.",
+  "publicado_mejor": null
  },
  {
   "mezcla": "",
@@ -4893,7 +4894,8 @@
   "musica": "Wallpaper.mp3",
   "edicion": "",
   "calidad": [],
-  "arranque": "Lionel Messi contra Cristiano Ronaldo."
+  "arranque": "Lionel Messi contra Cristiano Ronaldo.",
+  "publicado_mejor": null
  },
  {
   "mezcla": "entretenimiento",
