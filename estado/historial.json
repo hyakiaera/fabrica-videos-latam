@@ -4776,6 +4776,65 @@
   "musica": "Heroic Age.mp3",
   "edicion": "celeste",
   "calidad": [],
-  "arranque": "Goku perdió su combate más votado."
+  "arranque": "Goku perdió su combate más votado.",
+  "publicado_mejor": null
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 202,
+  "fecha": "2026-12-10T07:44",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡Llegó mercancía nueva en comedores y colchones, y tenemos salas usadas como nuevas! Precios que no vas a creer, ven a verlos y aparta el tuyo.",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¡Llegó mercancía nueva! Ven por tus muebles a Houston",
+  "archivo": "salida/anuncios muebleria/2026-12-10/anuncio-muebleria-resale-furniture-llego-mercancia-nueva-en- #202.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-12-10/anuncio-muebleria-resale-furniture-llego-mercancia-nueva-en- #202.mp4",
+  "hashtags": [
+   "#muebleria",
+   "#houston",
+   "#mueblesnuevos",
+   "#colchones",
+   "#salas",
+   "#resalefurniture"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Dreamer» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "¡Llegó mercancía nueva en comedores y colchones! Salas usadas como mejores que nuevas en Houston. Ven y aparta el tuyo hoy.",
+  "musica": "Dreamer-28lufs.mp3",
+  "edicion": "caja_negra",
+  "calidad": [],
+  "arranque": "Todos vieron los muebles viejos."
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 203,
+  "fecha": "2026-12-10T08:00",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡Llegó mercancía nueva en salas y recámaras, y tenemos comedores y colchones usados como nuevos! Precios que no vas a creer, ven a verlos y aparta el tuyo hoy.",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¡Llegó mercancía nueva! Salas, recámaras y colchones en Houston",
+  "archivo": "salida/anuncios muebleria/2026-12-10/anuncio-muebleria-resale-furniture-llego-mercancia-nueva-en- #203.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-12-10/anuncio-muebleria-resale-furniture-llego-mercancia-nueva-en- #203.mp4",
+  "hashtags": [
+   "#MuebleriaHouston",
+   "#ResaleFurniture",
+   "#SalasYRecamaras",
+   "#ColchonesNuevos",
+   "#HoustonTejas",
+   "#MueblesUsadosComoNuevos",
+   "#OfertasHouston",
+   "#EstrenaMuebles"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Investigations» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "¡Ven a Mueblería (Resale Furniture ) en Houston! Mercancía nueva y usada como nueva. Salas, recámaras, comedores y colchones. ¡Aparta hoy!",
+  "musica": "Investigations-28lufs.mp3",
+  "edicion": "verde_neon",
+  "calidad": [],
+  "arranque": "El 100 por ciento de los clientes encuentra salas, recámaras, comedores y colchones."
  }
 ]
