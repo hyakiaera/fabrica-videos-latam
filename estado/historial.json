@@ -5175,13 +5175,14 @@
    "#ESPN",
    "#Soccer"
   ],
-  "publicado": false,
+  "publicado": true,
   "credito_musica": "Música: «Monkeys Spinning Monkeys» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
   "descripcion": "Kylian Mbappé superó un registro histórico que pertenecía a Lionel Messi y Cristiano Ronaldo, según reportó ESPN Deportes. La nueva generación del fútbol mundial impone su dominio con marcas asombrosas.",
   "musica": "Monkeys Spinning Monkeys.mp3",
   "edicion": "",
   "calidad": [],
-  "arranque": "Antes dominaban Messi y Cristiano."
+  "arranque": "Antes dominaban Messi y Cristiano.",
+  "publicado_mejor": true
  },
  {
   "mezcla": "",

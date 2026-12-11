@@ -1,54 +1,55 @@
 {
- "fecha": "2026-12-10T04:15",
+ "fecha": "2026-12-11T11:39",
  "factores": {
-  "entretenimiento": 1.39,
+  "entretenimiento": 1.4,
   "gta": 0.7,
   "finanzas": 0.7,
   "anuncio": 0.7,
-  "deportes": 1.3,
-  "musica": 1.4
+  "deportes": 1.36,
+  "musica": 1.4,
+  "curiosidades": 1.4
  },
  "mejores": [
   {
    "titulo": "¿Fue roja para Lionel Messi? Polémica en la MLS",
-   "vistas": 157,
+   "vistas": 167,
    "mezcla": "deportes"
   },
   {
    "titulo": "¿Fue roja para Lionel Messi? Polémica en la MLS",
-   "vistas": 157,
+   "vistas": 167,
    "mezcla": "deportes"
   },
   {
    "titulo": "¿Fue roja para Lionel Messi? Polémica en la MLS",
-   "vistas": 157,
+   "vistas": 167,
    "mezcla": "deportes"
   },
   {
    "titulo": "¿Fue roja para Lionel Messi? Polémica en la MLS",
-   "vistas": 157,
+   "vistas": 167,
    "mezcla": "deportes"
   },
   {
    "titulo": "¿Fue roja para Lionel Messi? Polémica en la MLS",
-   "vistas": 157,
+   "vistas": 167,
    "mezcla": "deportes"
   },
   {
    "titulo": "¿Fue roja para Lionel Messi? Polémica en la MLS",
-   "vistas": 157,
+   "vistas": 167,
    "mezcla": "deportes"
   },
   {
    "titulo": "¿Fue roja para Lionel Messi? Polémica en la MLS",
-   "vistas": 157,
+   "vistas": 167,
    "mezcla": "deportes"
   },
   {
    "titulo": "¿Fue roja para Lionel Messi? Polémica en la MLS",
-   "vistas": 157,
+   "vistas": 167,
    "mezcla": "deportes"
   }
  ],
- "videos_unidos": 27
+ "videos_unidos": 29
 }
