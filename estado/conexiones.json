@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-11 11:47 UTC",
+ "fecha": "2026-12-11 12:09 UTC",
  "conexiones": {
   "viralfinder": {
    "color": "verde",
@@ -23,7 +23,7 @@
   },
   "cerebro": {
    "color": "verde",
-   "texto": "Conectada al cerebro HYAKIAERA"
+   "texto": "Conectada al cerebro por el buzón de GitHub (el cerebro lo revisa cada 2 minutos)"
   },
   "pub_youtube_desvergue": {
    "color": "rojo",
