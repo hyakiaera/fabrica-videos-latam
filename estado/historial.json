@@ -5241,5 +5241,62 @@
   "calidad": [],
   "arranque": "Tres cosas para tu hogar.",
   "publicado_mejor": null
+ },
+ {
+  "mezcla": "",
+  "numero": 215,
+  "fecha": "2026-12-11T03:57",
+  "tema": "El fenómeno mundial de la música latina",
+  "categoria": "entretenimiento",
+  "estilo": "realista",
+  "titulo": "¿Nadie te dice que la música latina está rompiendo todos los récords mundiales?",
+  "archivo": "salida/2026-12-11/entretenimiento/el-fenomeno-mundial-de-la-musica-latina #215.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "2026-12-11/entretenimiento/el-fenomeno-mundial-de-la-musica-latina #215.mp4",
+  "hashtags": [
+   "#MusicaLatina",
+   "#BadBunny",
+   "#Shakira",
+   "#Billboard",
+   "#LatinMusic",
+   "#Tendencias2026",
+   "#MusicaMexicana"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Heroic Age» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre las tendencias de la música latina que están dominando el mundo este año según Billboard.",
+  "musica": "Heroic Age.mp3",
+  "edicion": "grande_centro",
+  "calidad": [],
+  "arranque": "¿Nadie te dice que la música latina está conquistando el planeta entero sin dejar el español?"
+ },
+ {
+  "mezcla": "",
+  "numero": 216,
+  "fecha": "2026-12-11T04:10",
+  "tema": "La evolución de la música latina",
+  "categoria": "entretenimiento",
+  "estilo": "caricatura",
+  "titulo": "¡Veintisiete nominaciones! La música latina conquista el planeta",
+  "archivo": "salida/2026-12-11/entretenimiento/la-evolucion-de-la-musica-latina #216.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "2026-12-11/entretenimiento/la-evolucion-de-la-musica-latina #216.mp4",
+  "hashtags": [
+   "#MusicaLatina",
+   "#BadBunny",
+   "#KarolG",
+   "#Billboard",
+   "#Tendencias",
+   "#LatinMusic"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Easy Lemon» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre cómo la música latina se convirtió en una fuerza global imparable según la Academia de la Grabación.",
+  "musica": "Easy Lemon.mp3",
+  "edicion": "anton_amarillo",
+  "calidad": [],
+  "arranque": "Bad Bunny arrasó con veintisiete nominaciones."
  }
 ]
