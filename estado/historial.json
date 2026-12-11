@@ -5269,7 +5269,8 @@
   "musica": "Heroic Age.mp3",
   "edicion": "grande_centro",
   "calidad": [],
-  "arranque": "¿Nadie te dice que la música latina está conquistando el planeta entero sin dejar el español?"
+  "arranque": "¿Nadie te dice que la música latina está conquistando el planeta entero sin dejar el español?",
+  "publicado_mejor": null
  },
  {
   "mezcla": "",
@@ -5297,6 +5298,64 @@
   "musica": "Easy Lemon.mp3",
   "edicion": "anton_amarillo",
   "calidad": [],
-  "arranque": "Bad Bunny arrasó con veintisiete nominaciones."
+  "arranque": "Bad Bunny arrasó con veintisiete nominaciones.",
+  "publicado_mejor": null
+ },
+ {
+  "mezcla": "",
+  "numero": 217,
+  "fecha": "2026-12-11T05:33",
+  "tema": "El fraude del millonario falso que compró un banco en Islas Caimán",
+  "categoria": "documental",
+  "estilo": "realista",
+  "titulo": "El saqueo millonario de Venezuela: ¿la mayor estafa?",
+  "archivo": "salida/videos horizontales/2026-12-11/el-fraude-del-millonario-falso-que-compro-un-banco-en-islas- #217.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "videos horizontales/2026-12-11/el-fraude-del-millonario-falso-que-compro-un-banco-en-islas- #217.mp4",
+  "hashtags": [
+   "#Venezuela",
+   "#Corrupcion",
+   "#Noticias",
+   "#Historia",
+   "#AmericaLatina",
+   "#Investigacion"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Volatile Reaction» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre los datos y la historia detrás del desfalco denunciado en Venezuela durante la presidencia de Hugo Chávez, según las investigaciones.",
+  "musica": "Volatile Reaction-30lufs.mp3",
+  "edicion": "caja_roja",
+  "calidad": [],
+  "arranque": "Nadie te dice que el saqueo de un gobierno puede alcanzar medio billón de dólares."
+ },
+ {
+  "mezcla": "",
+  "numero": 218,
+  "fecha": "2026-12-11T07:09",
+  "tema": "Carlos Kaiser: La historia del falso futbolista que engañó al mundo por 20 años",
+  "categoria": "documental",
+  "estilo": "cinematografico",
+  "titulo": "Carlos Kaiser: La estafa del mejor futbolista que nunca jugó",
+  "archivo": "salida/videos horizontales/2026-12-11/carlos-kaiser-la-historia-del-falso-futbolista-que-engano-al #218.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "videos horizontales/2026-12-11/carlos-kaiser-la-historia-del-falso-futbolista-que-engano-al #218.mp4",
+  "hashtags": [
+   "#carloskaiser",
+   "#futbol",
+   "#historiasreales",
+   "#curiosidades",
+   "#deportes",
+   "#soccer",
+   "#storytime"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Thinking Music» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre la historia real de Carlos Kaiser, el delantero brasileño que engañó a 10 clubes durante 20 años sin jugar un partido completo.",
+  "musica": "Thinking Music-30lufs.mp3",
+  "edicion": "amarillo",
+  "calidad": [],
+  "arranque": "Si mandas dinero a tu familia desde Estados Unidos, esto te cambia todo."
  }
 ]
