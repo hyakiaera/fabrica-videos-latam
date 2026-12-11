@@ -5443,5 +5443,35 @@
   "edicion": "grande_centro",
   "calidad": [],
   "arranque": "Si buscas dinero rápido sin medir las consecuencias, esto te importa."
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 220,
+  "fecha": "2026-12-11T10:14",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡Llegó mercancía nueva en colchones y comedores, y tenemos salas y recámaras usadas como nuevas! Precios que no vas a creer, ven a verlos y aparta el tuyo hoy.",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¡Mercancía nueva! Renueva tu hogar hoy mismo en Houston",
+  "archivo": "salida/anuncios muebleria/2026-12-11/anuncio-muebleria-resale-furniture-llego-mercancia-nueva-en- #220.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-12-11/anuncio-muebleria-resale-furniture-llego-mercancia-nueva-en- #220.mp4",
+  "hashtags": [
+   "#muebleriahouston",
+   "#resalefurniture",
+   "#colchones",
+   "#comedores",
+   "#salas",
+   "#recamaras",
+   "#mueblesusados",
+   "#houstontx"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Fluffing a Duck» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "¡Llegó mercancía nueva y usada como nueva! Ven a Mueblería Resale Furniture en Houston hoy mismo y aparta la tuya.",
+  "musica": "Fluffing a Duck-28lufs.mp3",
+  "edicion": "caja_roja",
+  "calidad": [],
+  "arranque": "¿Los muebles viejos ya no dan más?"
  }
 ]
