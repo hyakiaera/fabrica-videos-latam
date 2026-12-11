@@ -5357,5 +5357,33 @@
   "edicion": "amarillo",
   "calidad": [],
   "arranque": "Si mandas dinero a tu familia desde Estados Unidos, esto te cambia todo."
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 217,
+  "fecha": "2026-12-11T07:38",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡El cambio que tu familia esperaba está aquí! Llegó mercancía nueva en salas y colchones, además de recámaras y comedores usados como nuevos; ven a ver precios que no vas a creer y aparta el tuyo hoy.",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¡Renueva tu hogar hoy! Muebles nuevos y usados en Houston 🏠✨",
+  "archivo": "salida/anuncios muebleria/2026-12-11/anuncio-muebleria-resale-furniture-el-cambio-que-tu-familia- #217.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-12-11/anuncio-muebleria-resale-furniture-el-cambio-que-tu-familia- #217.mp4",
+  "hashtags": [
+   "#MuebleriaHouston",
+   "#ResaleFurniture",
+   "#MueblesUsados",
+   "#HoustonDeals",
+   "#HomeDecorTX",
+   "#OfertasMuebles"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Hiding Your Reality» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "¡El cambio que tu familia esperaba llegó a Houston! 🛋️ Estrena salas, colchones y comedores nuevos o usados como nuevos en Mueblería (Resale Furniture). ¡Ven hoy mismo!",
+  "musica": "curioso-28lufs.mp3",
+  "edicion": "celeste",
+  "calidad": [],
+  "arranque": "Cero excusas."
  }
 ]
