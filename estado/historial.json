@@ -5385,5 +5385,33 @@
   "edicion": "celeste",
   "calidad": [],
   "arranque": "Cero excusas."
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 219,
+  "fecha": "2026-12-11T07:56",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡Renueva cada rincón de tu hogar en Houston! Llegó mercancía nueva en salas, recámaras, comedores y colchones, además de opciones usadas como nuevas con precios que no vas a creer, ¡ven a verlos y aparta el tuyo hoy!",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¡Renueva tu hogar hoy mismo en Houston con muebles increíbles!",
+  "archivo": "salida/anuncios muebleria/2026-12-11/anuncio-muebleria-resale-furniture-renueva-cada-rincon-de-tu #219.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-12-11/anuncio-muebleria-resale-furniture-renueva-cada-rincon-de-tu #219.mp4",
+  "hashtags": [
+   "#MuebleriaHouston",
+   "#ResaleFurniture",
+   "#MueblesUsados",
+   "#RenuevaTuHogar",
+   "#HoustonTx",
+   "#MueblesNuevos"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Volatile Reaction» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Renueva cada rincón de tu hogar en Houston con la mercancía nueva y usada de Mueblería (Resale Furniture ). ¡Ven hoy y aparta lo tuyo!",
+  "musica": "Volatile Reaction-28lufs.mp3",
+  "edicion": "poppins_caja",
+  "calidad": [],
+  "arranque": "Tres opciones para renovar tu casa."
  }
 ]

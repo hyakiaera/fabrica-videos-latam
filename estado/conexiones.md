@@ -1,6 +1,6 @@
 # Conexiones de la fábrica
 
-Última revisión: 2026-12-11 07:38 UTC
+Última revisión: 2026-12-11 07:56 UTC
 
 - 🟢 Tu API ViralFinder: clave puesta (se confirma al publicar)
 - 🟢 YouTube 2º canal (@NOTENGORESPUESTAS): permiso OK
