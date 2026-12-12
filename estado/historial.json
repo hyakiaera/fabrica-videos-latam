@@ -5677,5 +5677,63 @@
   "edicion": "poppins_caja",
   "calidad": [],
   "arranque": "Dos pruebas caseras para reconocer la miel."
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 227,
+  "fecha": "2026-12-12T20:13",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡Que tu casa sea el orgullo de la familia! Llegó mercancía nueva en comedores y salas, además de recámaras y colchones usados como nuevos con precios que no vas a creer: ¡ven a verlos y aparta el tuyo antes de que te los ganen!",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¡La casa de tus sueños! Muebles nuevos y usados increíbles",
+  "archivo": "salida/anuncios muebleria/2026-12-12/anuncio-muebleria-resale-furniture-que-tu-casa-sea-el-orgull #227.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-12-12/anuncio-muebleria-resale-furniture-que-tu-casa-sea-el-orgull #227.mp4",
+  "hashtags": [
+   "#muebleria",
+   "#houston",
+   "#muebles",
+   "#recamaras",
+   "#salas",
+   "#resalefurniture",
+   "#colchones",
+   "#hogar"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Local Forecast - Elevator» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "¡Renueva tu casa en Houston! En Mueblería (Resale Furniture) tenemos salas, comedores, recámaras y colchones usados como nuevos. ¡Ven hoy mismo!",
+  "musica": "Local Forecast - Elevator-28lufs.mp3",
+  "edicion": "caja_roja",
+  "calidad": [],
+  "arranque": "¿Treinta y seis mil dólares?"
+ },
+ {
+  "mezcla": "deportes",
+  "numero": 228,
+  "fecha": "2026-12-12T20:21",
+  "tema": "Escándalo en el Chelsea: Jugadores expulsados tras fiesta",
+  "categoria": "deportes",
+  "estilo": "caricatura",
+  "titulo": "¡Escándalo total en el Chelsea! Jugadores fuera de un hotel de lujo",
+  "archivo": "salida/2026-12-12/deportes/escandalo-en-el-chelsea-jugadores-expulsados-tras-fiesta #228.mp4",
+  "automatico": true,
+  "nota": 72.0,
+  "drive": "2026-12-12/deportes/escandalo-en-el-chelsea-jugadores-expulsados-tras-fiesta #228.mp4",
+  "hashtags": [
+   "#Chelsea",
+   "#ColePalmer",
+   "#PremierLeague",
+   "#Futbol",
+   "#Deportes",
+   "#Escandalo"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Carefree» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Escándalo en el Chelsea tras una fiesta con doce mujeres. Cole Palmer y Morgan Rogers fueron captados y expulsados del hotel.",
+  "musica": "Carefree.mp3",
+  "edicion": "clasico",
+  "calidad": [],
+  "arranque": "Si sigues la Premier League de cerca, esto te interesa."
  }
 ]
