@@ -1,0 +1,1 @@
+{"id": "01M9MRSER99KW8RT3GVBQVX797", "tipo": "publicacion.fallida", "origen": "fabrica-videos", "fecha": "2026-12-12T09:19:20.329335+00:00", "datos": {"plataforma": "youtube", "cuenta": "YouTube", "motivo": "respuesta rara de tu API (HTTP 413)"}, "marca": "desvergue", "instancia": "github"}
