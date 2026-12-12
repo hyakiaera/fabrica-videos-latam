@@ -5497,12 +5497,70 @@
    "#fragranceclones",
    "#consejosutiles"
   ],
-  "publicado": false,
+  "publicado": true,
   "credito_musica": "Música: «Local Forecast - Elevator» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
   "descripcion": "Descubre cómo identificar un perfume original de una copia con tres pruebas infalibles. Aprende a revisar las burbujas, el atomizador y el código de lote en segundos. ¡Protege tu dinero antes de comprar!",
   "musica": "Local Forecast - Elevator.mp3",
   "edicion": "caja_negra",
   "calidad": [],
-  "arranque": "¿Tú pagarías precio de lujo por alcohol con agua pintada?"
+  "arranque": "¿Tú pagarías precio de lujo por alcohol con agua pintada?",
+  "publicado_mejor": true
+ },
+ {
+  "mezcla": "",
+  "numero": 222,
+  "fecha": "2026-12-12T06:57",
+  "tema": "El dominio global de la música latina",
+  "categoria": "entretenimiento",
+  "estilo": "cinematografico",
+  "titulo": "El fenómeno global de la música latina que está cambiando el mundo",
+  "archivo": "salida/2026-12-12/entretenimiento/el-dominio-global-de-la-musica-latina #222.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "2026-12-12/entretenimiento/el-dominio-global-de-la-musica-latina #222.mp4",
+  "hashtags": [
+   "#MusicaLatina",
+   "#BadBunny",
+   "#Shakira",
+   "#LatinMusic",
+   "#SuperBowl",
+   "#OrgulloLatino",
+   "#RecordHistorico"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Heroic Age» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "El fenómeno de la música latina está conquistando el planeta. Desde el histórico show de Bad Bunny en el Super Bowl que disparó el aprendizaje del idioma, hasta la gira multimillonaria récord de Shakira. Descubre cómo la cultura hispana domina el mundo.",
+  "musica": "Heroic Age.mp3",
+  "edicion": "clasico",
+  "calidad": [],
+  "arranque": "Todos vieron el Super Bowl."
+ },
+ {
+  "mezcla": "general",
+  "numero": 223,
+  "fecha": "2026-12-12T07:08",
+  "tema": "GTA VI arrasa en The Game Awards 2026",
+  "categoria": "entretenimiento",
+  "estilo": "anime",
+  "titulo": "¡GTA VI arrasa en The Game Awards 2026 y hace historia!",
+  "archivo": "salida/2026-12-12/entretenimiento/gta-vi-arrasa-en-the-game-awards-2026 #223.mp4",
+  "automatico": true,
+  "nota": 58.0,
+  "drive": "2026-12-12/entretenimiento/gta-vi-arrasa-en-the-game-awards-2026 #223.mp4",
+  "hashtags": [
+   "#GTAVI",
+   "#TheGameAwards",
+   "#GamingNews",
+   "#Videojuegos",
+   "#GameAwards2026",
+   "#RockstarGames"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Monkeys Spinning Monkeys» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "GTA VI se convirtió en el absoluto rey de The Game Awards 2026 tras arrasar en la ceremonia. Descubre cómo fue la noche histórica para la esperada entrega de Rockstar. Entérate de los detalles y lo más destacado de la premiación.",
+  "musica": "Monkeys Spinning Monkeys.mp3",
+  "edicion": "verde_neon",
+  "calidad": [],
+  "arranque": "Antes solo era espera."
  }
 ]
