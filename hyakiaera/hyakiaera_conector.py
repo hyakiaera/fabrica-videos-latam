@@ -99,7 +99,7 @@ from pathlib import Path
 log = logging.getLogger("hyakiaera")
 _CROCKFORD = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
 _ESPERAS = (60, 300, 900, 3600)  # reintentos: 1 min, 5 min, 15 min, 1 h
-VERSION = "0.11"
+VERSION = "0.12"
 _SECRETO = re.compile(r"clave|password|contrase|token|secret|api_?key|cookie|pin\b", re.I)
 # Quién puede pedir diagnóstico y reparación del conector (nunca otra herramienta)
 _ORIGENES_CEREBRO = ("dueno", "jefe", "cerebro", "puente", "piloto", "proyecto", "receta")
@@ -159,7 +159,9 @@ class Conector:
                                   "herramienta.despertar": lambda o: {"resumen": "Estoy despierta y conectada"},
                                   "conector.actualizar": lambda o: self.actualizar_conector(forzar=True),
                                   "conector.diagnostico": self._orden_diagnostico, "conector.reparar": self._orden_reparar,
-                                  "ajustes.ver": self._orden_ajustes_ver, "ajustes.cambiar": self._orden_ajustes_cambiar})
+                                  "ajustes.ver": self._orden_ajustes_ver, "ajustes.cambiar": self._orden_ajustes_cambiar,
+                                  "herramienta.actualizar": self._orden_actualizar})
+        self._al_actualizar = None
 
     # --- Ajustes: direcciones del cerebro (pantalla de Ajustes de la herramienta) ---------
     def _cargar_ajustes(self) -> None:
@@ -366,7 +368,8 @@ class Conector:
                                     # dónde está y todo lo que de verdad sabe hacer (0.9)
                                     "ruta_conector": str(Path(__file__).resolve()), "sabe": self.sabe(),
                                     # botones del dueño y ajustes que el cerebro puede cambiar (0.11)
-                                    "botones": self._botones, "ajustes": self.ajustes_herramienta()})
+                                    "botones": self._botones, "ajustes": self.ajustes_herramienta(),
+                                    "actualizable": self._al_actualizar is not None})
         if status == 404:
             self._registrada = False
         if status == 200:
@@ -537,7 +540,8 @@ class Conector:
             self._responder(orden["id"], "fallida", motivo=f"no_soportada: esta herramienta todavía no sabe hacer «{orden['accion']}» "
                                                         "(no hay una función real para eso; no se simula)")
             return
-        if orden["accion"].startswith(("conector.", "ajustes.")) and orden.get("origen") not in _ORIGENES_CEREBRO:
+        if (orden["accion"].startswith(("conector.", "ajustes.")) or orden["accion"] == "herramienta.actualizar") \
+                and orden.get("origen") not in _ORIGENES_CEREBRO:
             self._responder(orden["id"], "fallida", motivo="Solo el cerebro (o el dueño) puede pedir esto")
             return
         self._responder(orden["id"], "aceptada")
@@ -551,6 +555,19 @@ class Conector:
             self._responder(orden["id"], "fallida", motivo=f"{type(e).__name__}: {e}"[:2000])
         finally:
             self._trabajando -= propia
+
+    # --- Actualizarse cuando el cerebro se lo pide (0.12) ------------------------------
+    def al_actualizar(self, funcion):
+        """Decorador: cómo se actualiza la herramienta (lo mismo que hace su botón «Actualizar»). Así, si el botón falla
+        o el dueño no está, el cerebro se lo pide con herramienta.actualizar. Devuelve un dict con «resumen»."""
+        self._al_actualizar = funcion
+        return funcion
+
+    def _orden_actualizar(self, orden: dict) -> dict:
+        if self._al_actualizar is None:
+            raise RuntimeError("no_soportada: esta herramienta todavía no le dio al conector su función de actualizar "
+                               "(@cerebro.al_actualizar, ver CONECTAR.md 6e)")
+        return self._al_actualizar() or {"resumen": "Actualizada"}
 
     # --- Despertar, apagar y reiniciar (0.8) --------------------------------------------
     def al_apagar(self, funcion):
