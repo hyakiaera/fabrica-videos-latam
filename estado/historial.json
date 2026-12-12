@@ -5646,6 +5646,36 @@
   "musica": "Long Note Two-28lufs.mp3",
   "edicion": "celeste",
   "calidad": [],
-  "arranque": "Lo barato sale caro, excepto cuando compras calidad sin pagar de más."
+  "arranque": "Lo barato sale caro, excepto cuando compras calidad sin pagar de más.",
+  "publicado_mejor": null
+ },
+ {
+  "mezcla": "curiosidades",
+  "numero": 226,
+  "fecha": "2026-12-12T12:06",
+  "tema": "Cómo saber si la miel es 100% pura con 2 pruebas caseras",
+  "categoria": "curiosidades",
+  "estilo": "artistico",
+  "titulo": "¿Miel china falsa en Latinoamérica? Descubre cómo evitar el fraude",
+  "archivo": "salida/2026-12-12/curiosidades/como-saber-si-la-miel-es-100-pura-con-2-pruebas-caseras #226.mp4",
+  "automatico": true,
+  "nota": 80.3,
+  "drive": "2026-12-12/curiosidades/como-saber-si-la-miel-es-100-pura-con-2-pruebas-caseras #226.mp4",
+  "hashtags": [
+   "#MielPura",
+   "#Apicultura",
+   "#FraudeAlimentario",
+   "#Salud",
+   "#Curiosidades",
+   "#LatinAmerica",
+   "#FoodFraud"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Sneaky Snitch» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre cómo identificar la miel pura con dos pruebas caseras fáciles y evita el fraude de la miel adulterada en Latinoamérica.",
+  "musica": "Sneaky Snitch.mp3",
+  "edicion": "poppins_caja",
+  "calidad": [],
+  "arranque": "Dos pruebas caseras para reconocer la miel."
  }
 ]
