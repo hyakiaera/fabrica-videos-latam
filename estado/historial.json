@@ -5533,7 +5533,8 @@
   "musica": "Heroic Age.mp3",
   "edicion": "clasico",
   "calidad": [],
-  "arranque": "Todos vieron el Super Bowl."
+  "arranque": "Todos vieron el Super Bowl.",
+  "publicado_mejor": null
  },
  {
   "mezcla": "general",
@@ -5562,5 +5563,61 @@
   "edicion": "verde_neon",
   "calidad": [],
   "arranque": "Antes solo era espera."
+ },
+ {
+  "mezcla": "",
+  "numero": 224,
+  "fecha": "2026-12-12T09:19",
+  "tema": "El robo del siglo en Valledupar: Cómo saquearon un banco central sin disparar un solo tiro",
+  "categoria": "documental",
+  "estilo": "realista",
+  "titulo": "El robo del siglo en Valledupar: Saquearon un banco central sin disparar",
+  "archivo": "salida/videos horizontales/2026-12-12/el-robo-del-siglo-en-valledupar-como-saquearon-un-banco-cent #224.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "videos horizontales/2026-12-12/el-robo-del-siglo-en-valledupar-como-saquearon-un-banco-cent #224.mp4",
+  "hashtags": [
+   "#RoboDelSiglo",
+   "#Valledupar",
+   "#HistoriaDeColombia",
+   "#CrimenReal",
+   "#BancoDeLaRepublica",
+   "#Documental"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Sneaky Snitch» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "En 1994, una banda entró a la bóveda del Banco de la República en Valledupar y se llevó más de 24 mil millones de pesos sin disparar un tiro. Conoce cómo planearon el golpe perfecto y el caos que desataron con los billetes vallenatos.",
+  "musica": "Sneaky Snitch-30lufs.mp3",
+  "edicion": "anton_amarillo",
+  "calidad": [],
+  "arranque": "La seguridad bancaria cambia el fin de semana."
+ },
+ {
+  "mezcla": "",
+  "numero": 225,
+  "fecha": "2026-12-12T10:27",
+  "tema": "Villa Epecuén: La Atlántida argentina que reapareció tras 25 años",
+  "categoria": "documental",
+  "estilo": "noticiero",
+  "titulo": "Villa Epecuén: La Atlántida argentina que resurgió del agua salada",
+  "archivo": "salida/videos horizontales/2026-12-12/villa-epecuen-la-atlantida-argentina-que-reaparecio-tras-25- #225.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "videos horizontales/2026-12-12/villa-epecuen-la-atlantida-argentina-que-reaparecio-tras-25- #225.mp4",
+  "hashtags": [
+   "#VillaEpecuen",
+   "#HistoriaArgentina",
+   "#LugaresAbandonados",
+   "#MisteriosDelMundo",
+   "#Documentales",
+   "#Argentina"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Dark Fog» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Conoce la impactante historia de Villa Epecuén, el próspero balneario termal argentino que quedó sepultado bajo diez metros de agua salada en 1985. Veinticinco años después, las aguas retrocedieron para revelar un sobrecogedor paisaje petrificado.",
+  "musica": "misterio-30lufs.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "Esta laguna argentina era tan salada como el mismísimo Mar Muerto."
  }
 ]
