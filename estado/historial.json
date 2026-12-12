@@ -5619,5 +5619,33 @@
   "edicion": "",
   "calidad": [],
   "arranque": "Esta laguna argentina era tan salada como el mismísimo Mar Muerto."
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 224,
+  "fecha": "2026-12-12T10:57",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡Haz rendir tu presupuesto y dale vida a tu hogar en Houston! Llegó mercancía nueva en salas, recámaras y comedores, además de muebles usados como nuevos con precios que no vas a creer: ¡ven a verlos hoy y aparta el tuyo!",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¡Muebles nuevos y seminuevos al mejor precio en Houston!",
+  "archivo": "salida/anuncios muebleria/2026-12-12/anuncio-muebleria-resale-furniture-haz-rendir-tu-presupuesto #224.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-12-12/anuncio-muebleria-resale-furniture-haz-rendir-tu-presupuesto #224.mp4",
+  "hashtags": [
+   "#HoustonMuebles",
+   "#ResaleFurniture",
+   "#MueblesHouston",
+   "#HoustonTexas",
+   "#DecoracionHogar",
+   "#MueblesUsados"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Long Note Two» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Encuentra salas, recámaras y comedores nuevos y usados como nuevos en Houston. Visita Mueblería Resale Furniture en 14109 S Post Oak Rd y aprovecha las mejores ofertas para tu hogar.",
+  "musica": "Long Note Two-28lufs.mp3",
+  "edicion": "celeste",
+  "calidad": [],
+  "arranque": "Lo barato sale caro, excepto cuando compras calidad sin pagar de más."
  }
 ]
