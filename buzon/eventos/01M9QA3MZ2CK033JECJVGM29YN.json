@@ -1,1 +1,0 @@
-{"id": "01M9QA3MZ2CK033JECJVGM29YN", "tipo": "error.ocurrido", "origen": "fabrica-videos", "fecha": "2026-12-13T09:00:29.027022+00:00", "datos": {"mensaje": "Avatar: no se pudo (Kaggle tardó demasiado); el video sale sin avatar", "que_hacia": "corrida de la fábrica"}, "instancia": "github"}
