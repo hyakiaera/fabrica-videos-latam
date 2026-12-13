@@ -5670,13 +5670,14 @@
    "#LatinAmerica",
    "#FoodFraud"
   ],
-  "publicado": false,
+  "publicado": true,
   "credito_musica": "Música: «Sneaky Snitch» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
   "descripcion": "Descubre cómo identificar la miel pura con dos pruebas caseras fáciles y evita el fraude de la miel adulterada en Latinoamérica.",
   "musica": "Sneaky Snitch.mp3",
   "edicion": "poppins_caja",
   "calidad": [],
-  "arranque": "Dos pruebas caseras para reconocer la miel."
+  "arranque": "Dos pruebas caseras para reconocer la miel.",
+  "publicado_mejor": true
  },
  {
   "mezcla": "anuncio",
@@ -5706,7 +5707,8 @@
   "musica": "Local Forecast - Elevator-28lufs.mp3",
   "edicion": "caja_roja",
   "calidad": [],
-  "arranque": "¿Treinta y seis mil dólares?"
+  "arranque": "¿Treinta y seis mil dólares?",
+  "publicado_mejor": null
  },
  {
   "mezcla": "deportes",
@@ -5735,5 +5737,33 @@
   "edicion": "clasico",
   "calidad": [],
   "arranque": "Si sigues la Premier League de cerca, esto te interesa."
+ },
+ {
+  "mezcla": "deportes",
+  "numero": 229,
+  "fecha": "2026-12-13T05:26",
+  "tema": "El camino libre de México rumbo a la Copa América 2028",
+  "categoria": "deportes",
+  "estilo": "noticiero",
+  "titulo": "Concacaf despeja el camino de México para la Copa América 2028",
+  "archivo": "salida/2026-12-13/deportes/el-camino-libre-de-mexico-rumbo-a-la-copa-america-2028 #229.mp4",
+  "automatico": true,
+  "nota": 48.0,
+  "drive": "2026-12-13/deportes/el-camino-libre-de-mexico-rumbo-a-la-copa-america-2028 #229.mp4",
+  "hashtags": [
+   "#SeleccionMexicana",
+   "#CopaAmerica2028",
+   "#Concacaf",
+   "#FutbolMexicano",
+   "#ElTri",
+   "#MexicoSoccer"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Thinking Music» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Concacaf toma una decisión que facilita la clasificación de la Selección Mexicana a la Copa América 2028. Entérate de lo que significa este panorama para el Tri. Suscríbete para más noticias de fútbol.",
+  "musica": "Thinking Music.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "El 100 % del camino a la Copa América 2028 quedó libre."
  }
 ]
