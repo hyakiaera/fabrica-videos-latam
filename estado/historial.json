@@ -5730,13 +5730,14 @@
    "#Deportes",
    "#Escandalo"
   ],
-  "publicado": false,
+  "publicado": true,
   "credito_musica": "Música: «Carefree» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
   "descripcion": "Escándalo en el Chelsea tras una fiesta con doce mujeres. Cole Palmer y Morgan Rogers fueron captados y expulsados del hotel.",
   "musica": "Carefree.mp3",
   "edicion": "clasico",
   "calidad": [],
-  "arranque": "Si sigues la Premier League de cerca, esto te interesa."
+  "arranque": "Si sigues la Premier League de cerca, esto te interesa.",
+  "publicado_mejor": true
  },
  {
   "mezcla": "deportes",
