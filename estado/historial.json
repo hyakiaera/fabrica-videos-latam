@@ -5765,5 +5765,34 @@
   "edicion": "",
   "calidad": [],
   "arranque": "El 100 % del camino a la Copa América 2028 quedó libre."
+ },
+ {
+  "mezcla": "",
+  "numero": 230,
+  "fecha": "2026-12-13T09:07",
+  "tema": "La Cueva de los Tayos: La misteriosa expedición de Neil Armstrong en la selva de Ecuador",
+  "categoria": "documental",
+  "estilo": "cinematografico",
+  "titulo": "¿Todos vieron lo obvio? Nadie vio el enigma de los Tayos",
+  "archivo": "salida/videos horizontales/2026-12-13/la-cueva-de-los-tayos-la-misteriosa-expedicion-de-neil-armst #230.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "videos horizontales/2026-12-13/la-cueva-de-los-tayos-la-misteriosa-expedicion-de-neil-armst #230.mp4",
+  "hashtags": [
+   "#CuevaDeLosTayos",
+   "#Ecuador",
+   "#NeilArmstrong",
+   "#Misterio",
+   "#Exploracion",
+   "#Documental",
+   "#Tayos"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Local Forecast - Elevator» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre los secretos mejor guardados de la Cueva de los Tayos en Ecuador y la enigmática expedición que atrajo la atención mundial.",
+  "musica": "Local Forecast - Elevator-30lufs.mp3",
+  "edicion": "poppins_caja",
+  "calidad": [],
+  "arranque": "Todos vieron al hombre pisar la Luna."
  }
 ]
