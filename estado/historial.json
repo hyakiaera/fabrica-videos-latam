@@ -5879,7 +5879,8 @@
   "musica": "Hyperfun-28lufs.mp3",
   "edicion": "caja_roja",
   "calidad": [],
-  "arranque": "Si vives en Houston y quieres renovar tu casa, esto te importa."
+  "arranque": "Si vives en Houston y quieres renovar tu casa, esto te importa.",
+  "publicado_mejor": null
  },
  {
   "mezcla": "entretenimiento",
@@ -5909,5 +5910,33 @@
   "edicion": "grande_centro",
   "calidad": [],
   "arranque": "Millones la ven sin parar."
+ },
+ {
+  "mezcla": "musica",
+  "numero": 234,
+  "fecha": "2026-12-14T15:58",
+  "tema": "¿Suno y la IA destruirán la música o son la salvación de la industria?",
+  "categoria": "tecnologia",
+  "estilo": "3d",
+  "titulo": "Música IA vs Industria Musical: ¿El fin o un nuevo inicio?",
+  "archivo": "salida/2026-12-14/tecnologia/suno-y-la-ia-destruiran-la-musica-o-son-la-salvacion-de-la-i #234.mp4",
+  "automatico": true,
+  "nota": 72.0,
+  "drive": "2026-12-14/tecnologia/suno-y-la-ia-destruiran-la-musica-o-son-la-salvacion-de-la-i #234.mp4",
+  "hashtags": [
+   "#Suno",
+   "#InteligenciaArtificial",
+   "#Musica",
+   "#IndustriaMusical",
+   "#AI",
+   "#Tecnologia"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Hiding Your Reality» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Suno y Udio pasan de enemistarse con la industria musical a buscar acuerdos con sellos y nuevas herramientas para creadores.",
+  "musica": "curioso.mp3",
+  "edicion": "anton_amarillo",
+  "calidad": [],
+  "arranque": "Dos formas en que Suno cambia la música."
  }
 ]
