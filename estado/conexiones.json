@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-13 21:22 UTC",
+ "fecha": "2026-12-14 04:45 UTC",
  "conexiones": {
   "viralfinder": {
    "color": "verde",
@@ -30,12 +30,12 @@
    "texto": "YouTube (desvergue): La cuenta no está conectada o no tiene credenciales disponibles."
   },
   "pub_facebook_desvergue": {
-   "color": "verde",
-   "texto": "Facebook (desvergue): publicó bien"
+   "color": "rojo",
+   "texto": "Facebook (desvergue): La red respondió HTTP 400."
   },
   "pub_instagram_desvergue": {
-   "color": "verde",
-   "texto": "Instagram (desvergue): publicó bien"
+   "color": "rojo",
+   "texto": "Instagram (desvergue): An unknown error has occurred."
   },
   "pub_x_threads_desvergue": {
    "color": "rojo",

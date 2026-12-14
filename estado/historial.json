@@ -5795,5 +5795,33 @@
   "edicion": "poppins_caja",
   "calidad": [],
   "arranque": "Todos vieron al hombre pisar la Luna."
+ },
+ {
+  "mezcla": "curiosidades",
+  "numero": 231,
+  "fecha": "2026-12-14T04:38",
+  "tema": "El truco secreto del billete de un dólar que pocos conocen",
+  "categoria": "curiosidades",
+  "estilo": "artistico",
+  "titulo": "El verdadero significado de los símbolos del dólar",
+  "archivo": "salida/2026-12-14/curiosidades/el-truco-secreto-del-billete-de-un-dolar-que-pocos-conocen #231.mp4",
+  "automatico": true,
+  "nota": 64.6,
+  "drive": "2026-12-14/curiosidades/el-truco-secreto-del-billete-de-un-dolar-que-pocos-conocen #231.mp4",
+  "hashtags": [
+   "#curiosidades",
+   "#dolar",
+   "#misterios",
+   "#historia",
+   "#datoscuriosos",
+   "#billetes"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Easy Lemon» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "¿Crees que el billete de un dólar esconde secretos illuminati? Descubre la verdad detrás de sus grabados y los mitos de los billetes del mundo.",
+  "musica": "Easy Lemon.mp3",
+  "edicion": "verde_neon",
+  "calidad": [],
+  "arranque": "Nadie te dice que los símbolos del dólar no son illuminati."
  }
 ]
