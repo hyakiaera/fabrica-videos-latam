@@ -1,15 +1,14 @@
 # Conexiones de la fábrica
 
-Última revisión: 2026-12-14 04:45 UTC
+Última revisión: 2026-12-14 09:12 UTC
 
 - 🟢 Tu API ViralFinder: clave puesta (se confirma al publicar)
 - 🟢 YouTube 2º canal (@NOTENGORESPUESTAS): permiso OK
 - 🟢 Upload-Post (X y Threads): clave puesta
 - 🟢 YouTube API (estadísticas): clave puesta
 - 🟢 Google Drive: conectado
-- 🔴 YouTube (desvergue): La cuenta no está conectada o no tiene credenciales disponibles.
-- 🔴 Facebook (desvergue): La red respondió HTTP 400.
-- 🔴 Instagram (desvergue): An unknown error has occurred.
+- 🔴 YouTube (desvergue): respuesta rara de tu API (HTTP 413)
+- 🔴 Facebook (desvergue): respuesta rara de tu API (HTTP 413)
 - 🔴 X (Upload-Post) (desvergue): se acabaron las 10 publicaciones gratis del mes
 - 🟢 YouTube 2º canal (notengorespuestas): publicó bien
 - 🟢 Conectada al cerebro HYAKIAERA
