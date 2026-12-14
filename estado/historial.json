@@ -5938,5 +5938,33 @@
   "edicion": "anton_amarillo",
   "calidad": [],
   "arranque": "Dos formas en que Suno cambia la música."
+ },
+ {
+  "mezcla": "deportes",
+  "numero": 235,
+  "fecha": "2026-12-14T21:23",
+  "tema": "El contrato millonario de Cristiano Jr. en Arabia Saudita",
+  "categoria": "entretenimiento",
+  "estilo": "anime",
+  "titulo": "¡Contrato millonario a los 16! Cristiano Jr. sorprende",
+  "archivo": "salida/2026-12-14/entretenimiento/el-contrato-millonario-de-cristiano-jr-en-arabia-saudita #235.mp4",
+  "automatico": true,
+  "nota": 60.0,
+  "drive": "2026-12-14/entretenimiento/el-contrato-millonario-de-cristiano-jr-en-arabia-saudita #235.mp4",
+  "hashtags": [
+   "#CristianoJr",
+   "#AlNassr",
+   "#CristianoRonaldo",
+   "#Futbol",
+   "#Deportes",
+   "#Soccer"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Thinking Music» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "El hijo de Cristiano Ronaldo estaría cerca de firmar un contrato millonario a los 16 años con Al Nassr. ¡Mira todos los detalles!",
+  "musica": "Thinking Music.mp3",
+  "edicion": "celeste",
+  "calidad": [],
+  "arranque": "Dos datos sobre el millonario contrato de Cristiano Jr."
  }
 ]
