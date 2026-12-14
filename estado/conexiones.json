@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-14 09:43 UTC",
+ "fecha": "2026-12-14 10:03 UTC",
  "conexiones": {
   "viralfinder": {
    "color": "verde",
@@ -27,11 +27,11 @@
   },
   "pub_youtube_desvergue": {
    "color": "rojo",
-   "texto": "YouTube (desvergue): respuesta rara de tu API (HTTP 413)"
+   "texto": "YouTube (desvergue): La cuenta no está conectada o no tiene credenciales disponibles."
   },
   "pub_facebook_desvergue": {
    "color": "rojo",
-   "texto": "Facebook (desvergue): respuesta rara de tu API (HTTP 413)"
+   "texto": "Facebook (desvergue): La red respondió HTTP 400."
   },
   "pub_instagram_desvergue": {
    "color": "rojo",

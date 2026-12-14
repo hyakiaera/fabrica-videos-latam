@@ -5880,5 +5880,34 @@
   "edicion": "caja_roja",
   "calidad": [],
   "arranque": "Si vives en Houston y quieres renovar tu casa, esto te importa."
+ },
+ {
+  "mezcla": "entretenimiento",
+  "numero": 233,
+  "fecha": "2026-12-14T10:02",
+  "tema": "La misteriosa miniserie de Netflix que arrasa en el mundo entero",
+  "categoria": "entretenimiento",
+  "estilo": "caricatura",
+  "titulo": "La miniserie de Netflix que arrasa en 65 países",
+  "archivo": "salida/2026-12-14/entretenimiento/la-misteriosa-miniserie-de-netflix-que-arrasa-en-el-mundo-en #233.mp4",
+  "automatico": true,
+  "nota": 54.0,
+  "drive": "2026-12-14/entretenimiento/la-misteriosa-miniserie-de-netflix-que-arrasa-en-el-mundo-en #233.mp4",
+  "hashtags": [
+   "#netflix",
+   "#miniserie",
+   "#series",
+   "#top10",
+   "#entretenimiento",
+   "#streaming",
+   "#poland"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Fluffing a Duck» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre la miniserie polaca de Netflix que tiene a todo el mundo hablando y lidera el ranking global.",
+  "musica": "Fluffing a Duck.mp3",
+  "edicion": "grande_centro",
+  "calidad": [],
+  "arranque": "Millones la ven sin parar."
  }
 ]
