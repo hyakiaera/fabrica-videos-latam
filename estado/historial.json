@@ -5966,5 +5966,35 @@
   "edicion": "celeste",
   "calidad": [],
   "arranque": "Dos datos sobre el millonario contrato de Cristiano Jr."
+ },
+ {
+  "mezcla": "curiosidades",
+  "numero": 236,
+  "fecha": "2026-12-15T11:13",
+  "tema": "El código oculto en las llantas que te dice si están caducadas",
+  "categoria": "curiosidades",
+  "estilo": "realista",
+  "titulo": "¿Sabías que tus llantas tienen fecha de caducidad y pueden ser un peligro?",
+  "archivo": "salida/2026-12-15/curiosidades/el-codigo-oculto-en-las-llantas-que-te-dice-si-estan-caducad #236.mp4",
+  "automatico": true,
+  "nota": 82.0,
+  "drive": "2026-12-15/curiosidades/el-codigo-oculto-en-las-llantas-que-te-dice-si-estan-caducad #236.mp4",
+  "hashtags": [
+   "#neumaticos",
+   "#seguridadvial",
+   "#autos",
+   "#tips",
+   "#conduccion",
+   "#carsofinstagram",
+   "#safety"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Dark Fog» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre cómo leer el código oculto en tus llantas para saber si ya están caducadas y evitar riesgos al conducir. ¡Suscríbete!",
+  "musica": "misterio.mp3",
+  "edicion": "poppins_caja",
+  "calidad": [],
+  "arranque": "El 80 por ciento de los conductores no revisa la fecha de fabricación de sus llantas.",
+  "publicado_mejor": true
  }
 ]
