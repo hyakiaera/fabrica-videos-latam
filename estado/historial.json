@@ -5996,5 +5996,33 @@
   "calidad": [],
   "arranque": "El 80 por ciento de los conductores no revisa la fecha de fabricación de sus llantas.",
   "publicado_mejor": true
+ },
+ {
+  "mezcla": "",
+  "numero": 237,
+  "fecha": "2026-12-15T13:42",
+  "tema": "El día que un estafador argentino vendió la cordillera de los Andes",
+  "categoria": "documental",
+  "estilo": "realista",
+  "titulo": "¡El cartel de Hollywood cumple 100 años y esto pasó!",
+  "archivo": "salida/videos horizontales/2026-12-15/el-dia-que-un-estafador-argentino-vendio-la-cordillera-de-lo #237.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "videos horizontales/2026-12-15/el-dia-que-un-estafador-argentino-vendio-la-cordillera-de-lo #237.mp4",
+  "hashtags": [
+   "#Hollywood",
+   "#LosAngeles",
+   "#Historia",
+   "#Cine",
+   "#HollywoodSign",
+   "#California"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Local Forecast - Elevator» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre la historia del famoso letrero de Hollywood, desde su creación en 1923 como campaña publicitaria hasta convertirse en el icono mundial de Los Ángeles.",
+  "musica": "Local Forecast - Elevator-30lufs.mp3",
+  "edicion": "verde_neon",
+  "calidad": [],
+  "arranque": "Todos admiran las letras gigantes."
  }
 ]
