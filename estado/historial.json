@@ -6080,6 +6080,36 @@
   "musica": "Carefree-28lufs.mp3",
   "edicion": "clasico",
   "calidad": [],
-  "arranque": "Nadie te dice que renovar tu casa en Houston puede ser mucho más fácil y barato de lo que imaginas."
+  "arranque": "Nadie te dice que renovar tu casa en Houston puede ser mucho más fácil y barato de lo que imaginas.",
+  "publicado_mejor": null
+ },
+ {
+  "mezcla": "entretenimiento",
+  "numero": 240,
+  "fecha": "2026-12-15T16:17",
+  "tema": "Dune: ¿La nueva telenovela mexicana?",
+  "categoria": "entretenimiento",
+  "estilo": "caricatura",
+  "titulo": "¡Dune se convierte en telenovela mexicana! 🌵🎬",
+  "archivo": "salida/2026-12-15/entretenimiento/dune-la-nueva-telenovela-mexicana #240.mp4",
+  "automatico": true,
+  "nota": 92.8,
+  "drive": "2026-12-15/entretenimiento/dune-la-nueva-telenovela-mexicana #240.mp4",
+  "hashtags": [
+   "#Dune",
+   "#Zendaya",
+   "#TelenovelaMexicana",
+   "#WarnerBros",
+   "#Dune3",
+   "#Arrakis",
+   "#MarketingViral"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Monkeys Spinning Monkeys» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Warner Bros. sorprende a todos transformando el teaser de Dune 3 en una parodia de telenovela mexicana. Zendaya ahora es la Gaviota de Arrakis en este giro de marketing viral.",
+  "musica": "Monkeys Spinning Monkeys.mp3",
+  "edicion": "caja_roja",
+  "calidad": [],
+  "arranque": "¿Apostarías a que Dune es en realidad una telenovela mexicana de Warner Bros?"
  }
 ]
