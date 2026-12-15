@@ -6024,5 +6024,34 @@
   "edicion": "verde_neon",
   "calidad": [],
   "arranque": "Todos admiran las letras gigantes."
+ },
+ {
+  "mezcla": "mundo",
+  "numero": 238,
+  "fecha": "2026-12-15T14:13",
+  "tema": "Escándalo en Oklahoma: Renuncia toda la policía",
+  "categoria": "mundo",
+  "estilo": "noticiero",
+  "titulo": "¿EL PUEBLO SIN LEY? Renuncia toda la policía por este video",
+  "archivo": "salida/2026-12-15/mundo/escandalo-en-oklahoma-renuncia-toda-la-policia #238.mp4",
+  "automatico": true,
+  "nota": 82.0,
+  "drive": "2026-12-15/mundo/escandalo-en-oklahoma-renuncia-toda-la-policia #238.mp4",
+  "hashtags": [
+   "#Oklahoma",
+   "#NoticiasMundo",
+   "#Justicia",
+   "#Viral",
+   "#Policial",
+   "#USA",
+   "#News"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Hitman» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Un video viral de una mujer de 70 años siendo atacada con un taser provocó la renuncia masiva de la policía en Oklahoma. Descubre qué pasó con los cargos y el futuro del pueblo.",
+  "musica": "Hitman.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "Una parada de tráfico rutinaria..."
  }
 ]
