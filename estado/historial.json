@@ -6053,5 +6053,33 @@
   "edicion": "",
   "calidad": [],
   "arranque": "Una parada de tráfico rutinaria..."
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 239,
+  "fecha": "2026-12-15T15:12",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡Haz que tu hogar luzca increíble en Houston! Tenemos colchones y recámaras nuevas, además de salas y comedores usados como nuevos: ven a descubrir precios que no vas a creer y aparta el tuyo hoy.",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¡Haz que tu hogar luzca increíble en Houston!",
+  "archivo": "salida/anuncios muebleria/2026-12-15/anuncio-muebleria-resale-furniture-haz-que-tu-hogar-luzca-in #239.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-12-15/anuncio-muebleria-resale-furniture-haz-que-tu-hogar-luzca-in #239.mp4",
+  "hashtags": [
+   "#MuebleriaHouston",
+   "#ResaleFurniture",
+   "#MueblesHouston",
+   "#ColchonesNuevos",
+   "#SalasUsadas",
+   "#HoustonTX"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Carefree» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Renueva tu hogar en Houston con muebles nuevos y usados como nuevos. ¡Visítanos hoy en Mueblería Resale Furniture!",
+  "musica": "Carefree-28lufs.mp3",
+  "edicion": "clasico",
+  "calidad": [],
+  "arranque": "Nadie te dice que renovar tu casa en Houston puede ser mucho más fácil y barato de lo que imaginas."
  }
 ]
