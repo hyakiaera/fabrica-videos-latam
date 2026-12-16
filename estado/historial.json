@@ -6111,5 +6111,33 @@
   "edicion": "caja_roja",
   "calidad": [],
   "arranque": "¿Apostarías a que Dune es en realidad una telenovela mexicana de Warner Bros?"
+ },
+ {
+  "mezcla": "general",
+  "numero": 241,
+  "fecha": "2026-12-16T00:43",
+  "tema": "Avengers: Doomsday y el dilema del fan service de Marvel",
+  "categoria": "entretenimiento",
+  "estilo": "comic",
+  "titulo": "Treinta y seis superhéroes. Eso le costó a Marvel intentar salvar su universo.",
+  "archivo": "salida/2026-12-16/entretenimiento/avengers-doomsday-y-el-dilema-del-fan-service-de-marvel #241.mp4",
+  "automatico": true,
+  "nota": 78.0,
+  "drive": "2026-12-16/entretenimiento/avengers-doomsday-y-el-dilema-del-fan-service-de-marvel #241.mp4",
+  "hashtags": [
+   "#AvengersDoomsday",
+   "#Marvel",
+   "#MCU",
+   "#Cine",
+   "#FanService",
+   "#Estreno"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Volatile Reaction» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre las primeras reacciones de la crítica ante Avengers Doomsday y el dilema del fan service de Marvel. Comenta tu opinión.",
+  "musica": "Volatile Reaction.mp3",
+  "edicion": "verde_neon",
+  "calidad": [],
+  "arranque": "Tres críticas sobre Avengers Doomsday."
  }
 ]
