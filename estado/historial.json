@@ -6167,5 +6167,33 @@
   "edicion": "caja_negra",
   "calidad": [],
   "arranque": "Cuatro Hércules volaron dos mil quinientas millas en noventa minutos para un rescate imposible."
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 242,
+  "fecha": "2026-12-16T09:32",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡Dale un aire nuevo a tu casa en Houston! Tenemos recámaras y salas nuevas, además de comedores y colchones usados como nuevos: ven a ver precios que no vas a creer y aparta el tuyo hoy.",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¡Muebles nuevos y seminuevos en Houston! Precios que no vas a creer",
+  "archivo": "salida/anuncios muebleria/2026-12-16/anuncio-muebleria-resale-furniture-dale-un-aire-nuevo-a-tu-c #242.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-12-16/anuncio-muebleria-resale-furniture-dale-un-aire-nuevo-a-tu-c #242.mp4",
+  "hashtags": [
+   "#HoustonFurniture",
+   "#MueblesHouston",
+   "#ResaleFurniture",
+   "#OfertasHouston",
+   "#DecoracionHogar",
+   "#HoustonTX"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Carefree» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "¡Renueva tu casa en Houston con Mueblería (Resale Furniture)! Encuentra salas y recámaras nuevas, y comedores con colchones usados como nuevos a precios increíbles. Visítanos o llámanos hoy mismo.",
+  "musica": "Carefree-28lufs.mp3",
+  "edicion": "celeste",
+  "calidad": [],
+  "arranque": "¿Gastarías una fortuna cuando puedes amueblar tu casa en Houston hoy?"
  }
 ]
