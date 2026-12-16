@@ -6139,5 +6139,33 @@
   "edicion": "verde_neon",
   "calidad": [],
   "arranque": "Tres críticas sobre Avengers Doomsday."
+ },
+ {
+  "mezcla": "",
+  "numero": 242,
+  "fecha": "2026-12-16T09:05",
+  "tema": "Operación Entebbe: El rescate de rehenes más audaz de la historia en Uganda",
+  "categoria": "documental",
+  "estilo": "cinematografico",
+  "titulo": "Operación Entebbe: El rescate de rehenes más audaz de la historia",
+  "archivo": "salida/videos horizontales/2026-12-16/operacion-entebbe-el-rescate-de-rehenes-mas-audaz-de-la-hist #242.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "videos horizontales/2026-12-16/operacion-entebbe-el-rescate-de-rehenes-mas-audaz-de-la-hist #242.mp4",
+  "hashtags": [
+   "#Entebbe",
+   "#Israel",
+   "#Historia",
+   "#OperationEntebbe",
+   "#Rescate",
+   "#Documental"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Investigations» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre cómo Israel logró la incursión más audaz de la historia en 1976 con la Operación Entebbe, recorriendo 2500 millas en 90 minutos.",
+  "musica": "Investigations-30lufs.mp3",
+  "edicion": "caja_negra",
+  "calidad": [],
+  "arranque": "Cuatro Hércules volaron dos mil quinientas millas en noventa minutos para un rescate imposible."
  }
 ]
