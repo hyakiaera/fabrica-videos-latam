@@ -6104,13 +6104,14 @@
    "#Arrakis",
    "#MarketingViral"
   ],
-  "publicado": false,
+  "publicado": true,
   "credito_musica": "Música: «Monkeys Spinning Monkeys» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
   "descripcion": "Warner Bros. sorprende a todos transformando el teaser de Dune 3 en una parodia de telenovela mexicana. Zendaya ahora es la Gaviota de Arrakis en este giro de marketing viral.",
   "musica": "Monkeys Spinning Monkeys.mp3",
   "edicion": "caja_roja",
   "calidad": [],
-  "arranque": "¿Apostarías a que Dune es en realidad una telenovela mexicana de Warner Bros?"
+  "arranque": "¿Apostarías a que Dune es en realidad una telenovela mexicana de Warner Bros?",
+  "publicado_mejor": true
  },
  {
   "mezcla": "general",
@@ -6194,6 +6195,35 @@
   "musica": "Carefree-28lufs.mp3",
   "edicion": "celeste",
   "calidad": [],
-  "arranque": "¿Gastarías una fortuna cuando puedes amueblar tu casa en Houston hoy?"
+  "arranque": "¿Gastarías una fortuna cuando puedes amueblar tu casa en Houston hoy?",
+  "publicado_mejor": null
+ },
+ {
+  "mezcla": "entretenimiento",
+  "numero": 243,
+  "fecha": "2026-12-16T10:07",
+  "tema": "Lo más visto en Netflix durante 2026: Las series y películas que rompieron récords",
+  "categoria": "entretenimiento",
+  "estilo": "anime",
+  "titulo": "¡Stranger Things contra Bridgerton! ¿Cuál fue la más vista en Netflix?",
+  "archivo": "salida/2026-12-16/entretenimiento/lo-mas-visto-en-netflix-durante-2026-las-series-y-peliculas- #243.mp4",
+  "automatico": true,
+  "nota": 73.5,
+  "drive": "2026-12-16/entretenimiento/lo-mas-visto-en-netflix-durante-2026-las-series-y-peliculas- #243.mp4",
+  "hashtags": [
+   "#Netflix",
+   "#Series2026",
+   "#StrangerThings",
+   "#Bridgerton",
+   "#Entretenimiento",
+   "#Streaming"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Dark Fog» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre las series y películas que rompieron récords en Netflix durante 2026. ¡Entérate del ranking completo!",
+  "musica": "misterio.mp3",
+  "edicion": "poppins_caja",
+  "calidad": [],
+  "arranque": "Todos vieron Stranger Things."
  }
 ]
