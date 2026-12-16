@@ -6225,5 +6225,33 @@
   "edicion": "poppins_caja",
   "calidad": [],
   "arranque": "Todos vieron Stranger Things."
+ },
+ {
+  "mezcla": "entretenimiento",
+  "numero": 244,
+  "fecha": "2026-12-16T15:43",
+  "tema": "El gran homenaje a Fefita La Grande y los Billboard Latinos",
+  "categoria": "entretenimiento",
+  "estilo": "caricatura",
+  "titulo": "¿Es Fefita La Grande la verdadera REINA? Homenaje en los Billboard",
+  "archivo": "salida/2026-12-16/entretenimiento/el-gran-homenaje-a-fefita-la-grande-y-los-billboard-latinos #244.mp4",
+  "automatico": true,
+  "nota": 82.0,
+  "drive": "2026-12-16/entretenimiento/el-gran-homenaje-a-fefita-la-grande-y-los-billboard-latinos #244.mp4",
+  "hashtags": [
+   "#FefitaLaGrande",
+   "#BillboardLatinos",
+   "#Merengue",
+   "#MusicaLatina",
+   "#OrgulloDominicano",
+   "#Billboard2026"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Hitman» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Fefita La Grande recibe un histórico homenaje en los Billboard Latinos mientras se revelan detalles del elenco para 2026. ¡La reina del merengue sigue más vigente que nunca!",
+  "musica": "Hitman.mp3",
+  "edicion": "clasico",
+  "calidad": [],
+  "arranque": "¿Crees que Fefita La Grande es la verdadera reina del merengue?"
  }
 ]
