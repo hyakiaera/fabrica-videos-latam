@@ -6253,5 +6253,33 @@
   "edicion": "clasico",
   "calidad": [],
   "arranque": "¿Crees que Fefita La Grande es la verdadera reina del merengue?"
+ },
+ {
+  "mezcla": "",
+  "numero": 245,
+  "fecha": "2026-12-17T00:16",
+  "tema": "El robo al Museo de Antropología de México: El atraco perfecto de dos estudiantes en Navidad",
+  "categoria": "documental",
+  "estilo": "noticiero",
+  "titulo": "El insólito robo del siglo en el Museo de Antropología de México",
+  "archivo": "salida/videos horizontales/2026-12-16/el-robo-al-museo-de-antropologia-de-mexico-el-atraco-perfect #245.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "videos horizontales/2026-12-16/el-robo-al-museo-de-antropologia-de-mexico-el-atraco-perfect #245.mp4",
+  "hashtags": [
+   "#HistoriaDeMexico",
+   "#MuseoDeAntropologia",
+   "#RoboDelSiglo",
+   "#CrimenReal",
+   "#DocumentalHistorico",
+   "#Mexico"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Carefree» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "La impactante historia del saqueo al Museo Nacional de Antropología de México durante la Navidad de 1985. Dos jóvenes sustrajeron tesoros prehispánicos invaluables burlando la seguridad nacional. Conoce cómo se ejecutó y resolvió el llamado robo del siglo.",
+  "musica": "Carefree-30lufs.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "Todo México festejaba Navidad..."
  }
 ]
