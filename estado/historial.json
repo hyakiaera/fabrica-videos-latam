@@ -6396,5 +6396,34 @@
   "edicion": "caja_roja",
   "calidad": [],
   "arranque": "El 100 por ciento de los fans de la moda sabe que lo retro manda."
+ },
+ {
+  "mezcla": "",
+  "numero": 249,
+  "fecha": "2026-12-17T13:16",
+  "tema": "El auge global de la música latina",
+  "categoria": "entretenimiento",
+  "estilo": "artistico",
+  "titulo": "¡La música latina domina Estados Unidos!",
+  "archivo": "salida/2026-12-17/entretenimiento/el-auge-global-de-la-musica-latina #249.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "2026-12-17/entretenimiento/el-auge-global-de-la-musica-latina #249.mp4",
+  "hashtags": [
+   "#MusicaLatina",
+   "#BadBunny",
+   "#Shakira",
+   "#Billboard",
+   "#RIAA",
+   "#Streaming",
+   "#MusicaEnEspanol"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Carefree» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "La música latina rompe récords en Estados Unidos y se consolida como el quinto género más escuchado con un crecimiento imparable.",
+  "musica": "Carefree.mp3",
+  "edicion": "grande_centro",
+  "calidad": [],
+  "arranque": "¿Estados Unidos prefiere bailar en español?"
  }
 ]
