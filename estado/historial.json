@@ -6510,7 +6510,8 @@
   "musica": "Volatile Reaction-28lufs.mp3",
   "edicion": "amarillo",
   "calidad": [],
-  "arranque": "Si quieres estrenar muebles en Houston sin gastar una fortuna, esto te interesa."
+  "arranque": "Si quieres estrenar muebles en Houston sin gastar una fortuna, esto te interesa.",
+  "publicado_mejor": null
  },
  {
   "mezcla": "anuncio",
@@ -6539,6 +6540,7 @@
   "musica": "Volatile Reaction-28lufs.mp3",
   "edicion": "anton_amarillo",
   "calidad": [],
-  "arranque": "Tres opciones para renovar tu hogar."
+  "arranque": "Tres opciones para renovar tu hogar.",
+  "publicado_mejor": null
  }
 ]
