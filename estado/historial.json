@@ -6338,6 +6338,35 @@
   "musica": "Inspired-28lufs.mp3",
   "edicion": "celeste",
   "calidad": [],
-  "arranque": "Lo bueno, bonito y barato sí existe en Houston."
+  "arranque": "Lo bueno, bonito y barato sí existe en Houston.",
+  "publicado_mejor": null
+ },
+ {
+  "mezcla": "general",
+  "numero": 247,
+  "fecha": "2026-12-17T02:35",
+  "tema": "Mapache mascota mata a una bebé: pareja acusada de homicidio",
+  "categoria": "mundo",
+  "estilo": "cinematografico",
+  "titulo": "Pareja acusada de homicidio tras ataque de mapache a una bebé en Florida",
+  "archivo": "salida/2026-12-17/mundo/mapache-mascota-mata-a-una-bebe-pareja-acusada-de-homicidio #247.mp4",
+  "automatico": true,
+  "nota": 78.0,
+  "drive": "2026-12-17/mundo/mapache-mascota-mata-a-una-bebe-pareja-acusada-de-homicidio #247.mp4",
+  "hashtags": [
+   "#Florida",
+   "#Noticias",
+   "#Mundo",
+   "#Justicia",
+   "#Actualidad",
+   "#News"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Dark Fog» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Una pareja en Florida fue acusada de homicidio involuntario tras la muerte de una bebé atacada por un mapache mascota en una guardería. Te contamos los detalles de este estremecedor caso legal.",
+  "musica": "misterio.mp3",
+  "edicion": "clasico",
+  "calidad": [],
+  "arranque": "Todos vieron una simple mascota."
  }
 ]
