@@ -6571,5 +6571,33 @@
   "edicion": "grande_centro",
   "calidad": [],
   "arranque": "¿Las heladas de menos diez grados te tomaron por sorpresa?"
+ },
+ {
+  "mezcla": "",
+  "numero": 253,
+  "fecha": "2026-12-17T21:25",
+  "tema": "El día que un meteorito atravesó el techo de una casa y golpeó a una mujer",
+  "categoria": "documental",
+  "estilo": "realista",
+  "titulo": "¡El día que un meteorito atravesó el techo y golpeó a una mujer!",
+  "archivo": "salida/videos horizontales/2026-12-17/el-dia-que-un-meteorito-atraveso-el-techo-de-una-casa-y-golp #253.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "videos horizontales/2026-12-17/el-dia-que-un-meteorito-atraveso-el-techo-de-una-casa-y-golp #253.mp4",
+  "hashtags": [
+   "#meteorito",
+   "#historia",
+   "#meteorite",
+   "#annhodges",
+   "#estadosunidos",
+   "#curiosidades"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Monkeys Spinning Monkeys» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre la increíble historia real de Ann Hodges, la única persona registrada en la historia que ha sido golpeada por un meteorito que cayó directamente en su casa.",
+  "musica": "Monkeys Spinning Monkeys-30lufs.mp3",
+  "edicion": "caja_negra",
+  "calidad": [],
+  "arranque": "El treinta de noviembre de mil novecientos cincuenta y cuatro el cielo cambió para siempre."
  }
 ]
