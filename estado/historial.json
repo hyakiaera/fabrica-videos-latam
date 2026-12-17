@@ -6424,6 +6424,64 @@
   "musica": "Carefree.mp3",
   "edicion": "grande_centro",
   "calidad": [],
-  "arranque": "¿Estados Unidos prefiere bailar en español?"
+  "arranque": "¿Estados Unidos prefiere bailar en español?",
+  "publicado_mejor": null
+ },
+ {
+  "mezcla": "",
+  "numero": 250,
+  "fecha": "2026-12-17T14:26",
+  "tema": "El experimento de la superfamilia: Cómo los monjes de Nueva Guinea cambiaron la historia médica",
+  "categoria": "documental",
+  "estilo": "realista",
+  "titulo": "El experimento de la superfamilia: el enigma médico en Nueva Guinea",
+  "archivo": "salida/videos horizontales/2026-12-17/el-experimento-de-la-superfamilia-como-los-monjes-de-nueva-g #250.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "videos horizontales/2026-12-17/el-experimento-de-la-superfamilia-como-los-monjes-de-nueva-g #250.mp4",
+  "hashtags": [
+   "#historia",
+   "#medicina",
+   "#documental",
+   "#ciencia",
+   "#neurologia",
+   "#descubrimientos"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Long Note Two» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "En las remotas tierras de Nueva Guinea, el seguimiento de grandes linajes familiares y la intervención médica cambiaron para siempre nuestra comprensión del cerebro humano. Descubre cómo este insólito caso transformó la neurología moderna y el estudio de las enfermedades degenerativas.",
+  "musica": "Long Note Two-30lufs.mp3",
+  "edicion": "celeste",
+  "calidad": [],
+  "arranque": "El misterio de Nueva Guinea desafía a la ciencia."
+ },
+ {
+  "mezcla": "",
+  "numero": 251,
+  "fecha": "2026-12-17T15:18",
+  "tema": "El día que un terremoto reveló las momias ocultas de Guanajuato",
+  "categoria": "documental",
+  "estilo": "noticiero",
+  "titulo": "El día que un terremoto reveló las momias ocultas de Guanajuato",
+  "archivo": "salida/videos horizontales/2026-12-17/el-dia-que-un-terremoto-revelo-las-momias-ocultas-de-guanaju #251.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "videos horizontales/2026-12-17/el-dia-que-un-terremoto-revelo-las-momias-ocultas-de-guanaju #251.mp4",
+  "hashtags": [
+   "#Guanajuato",
+   "#MomiasDeGuanajuato",
+   "#HistoriaDeMexico",
+   "#Documental",
+   "#Mexico",
+   "#Misterio",
+   "#Cultura"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Easy Lemon» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre cómo un fuerte temblor en Guanajuato sacó a la luz una serie de momias ocultas, transformando la historia de la región para siempre.",
+  "musica": "Easy Lemon-30lufs.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "¿Tú guardarías a tus seres queridos bajo tierra para siempre o buscarías otra forma de despedirte?"
  }
 ]
