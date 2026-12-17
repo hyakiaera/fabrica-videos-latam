@@ -6361,13 +6361,14 @@
    "#Actualidad",
    "#News"
   ],
-  "publicado": false,
+  "publicado": true,
   "credito_musica": "Música: «Dark Fog» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
   "descripcion": "Una pareja en Florida fue acusada de homicidio involuntario tras la muerte de una bebé atacada por un mapache mascota en una guardería. Te contamos los detalles de este estremecedor caso legal.",
   "musica": "misterio.mp3",
   "edicion": "clasico",
   "calidad": [],
-  "arranque": "Todos vieron una simple mascota."
+  "arranque": "Todos vieron una simple mascota.",
+  "publicado_mejor": true
  },
  {
   "mezcla": "entretenimiento",
@@ -6599,5 +6600,33 @@
   "edicion": "caja_negra",
   "calidad": [],
   "arranque": "El treinta de noviembre de mil novecientos cincuenta y cuatro el cielo cambió para siempre."
+ },
+ {
+  "mezcla": "musica",
+  "numero": 254,
+  "fecha": "2026-12-17T22:20",
+  "tema": "El secreto de Peso Pluma: autenticidad y el boom de los corridos tumbados",
+  "categoria": "entretenimiento",
+  "estilo": "comic",
+  "titulo": "El secreto de Peso Pluma y su éxito con los corridos",
+  "archivo": "salida/2026-12-17/entretenimiento/el-secreto-de-peso-pluma-autenticidad-y-el-boom-de-los-corri #254.mp4",
+  "automatico": true,
+  "nota": 72.0,
+  "drive": "2026-12-17/entretenimiento/el-secreto-de-peso-pluma-autenticidad-y-el-boom-de-los-corri #254.mp4",
+  "hashtags": [
+   "#PesoPluma",
+   "#CorridosTumbados",
+   "#MusicaMexicana",
+   "#Entretenimiento",
+   "#Exito",
+   "#ShortsViral"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Local Forecast - Elevator» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Peso Pluma revela la clave detrás de su éxito mundial: mantenerse fiel a sus raíces y estilo con los corridos tumbados. Descubre cómo la autenticidad cambió las reglas de la música.",
+  "musica": "Local Forecast - Elevator.mp3",
+  "edicion": "caja_roja",
+  "calidad": [],
+  "arranque": "Nadie te dice que Peso Pluma conquistó al mundo siendo fiel a sí mismo."
  }
 ]
