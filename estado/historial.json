@@ -6281,5 +6281,35 @@
   "edicion": "",
   "calidad": [],
   "arranque": "Todo México festejaba Navidad..."
+ },
+ {
+  "mezcla": "curiosidades",
+  "numero": 245,
+  "fecha": "2026-12-17T00:30",
+  "tema": "El código oculto en las frutas: cómo saber si tienen pesticidas",
+  "categoria": "curiosidades",
+  "estilo": "artistico",
+  "titulo": "El secreto de las etiquetas en las frutas: qué significan",
+  "archivo": "salida/2026-12-17/curiosidades/el-codigo-oculto-en-las-frutas-como-saber-si-tienen-pesticid #245.mp4",
+  "automatico": true,
+  "nota": 88.0,
+  "drive": "2026-12-17/curiosidades/el-codigo-oculto-en-las-frutas-como-saber-si-tienen-pesticid #245.mp4",
+  "hashtags": [
+   "#curiosidades",
+   "#frutas",
+   "#alimentacionsaludable",
+   "#datoscuriosos",
+   "#comprasuper",
+   "#fruitfacts",
+   "#PLUcode"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Easy Lemon» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre la verdad detrás de las pegatinas y códigos PLU en frutas y verduras. Aprende a identificar productos orgánicos y desmiente los mitos sobre transgénicos.",
+  "musica": "Easy Lemon.mp3",
+  "edicion": "amarillo",
+  "calidad": [],
+  "arranque": "Esa manzana cambia tu cena hoy.",
+  "publicado_mejor": true
  }
 ]
