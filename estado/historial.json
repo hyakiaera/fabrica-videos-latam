@@ -6542,5 +6542,34 @@
   "calidad": [],
   "arranque": "Tres opciones para renovar tu hogar.",
   "publicado_mejor": null
+ },
+ {
+  "mezcla": "general",
+  "numero": 252,
+  "fecha": "2026-12-17T18:44",
+  "tema": "El Frente Frío 13 golpea a México con pulso polar",
+  "categoria": "mundo",
+  "estilo": "cinematografico",
+  "titulo": "El frente frío 13 golpea con pulso polar y heladas de -10 grados en México",
+  "archivo": "salida/2026-12-17/mundo/el-frente-frio-13-golpea-a-mexico-con-pulso-polar #252.mp4",
+  "automatico": true,
+  "nota": 76.0,
+  "drive": "2026-12-17/mundo/el-frente-frio-13-golpea-a-mexico-con-pulso-polar #252.mp4",
+  "hashtags": [
+   "#FrenteFrio13",
+   "#ClimaMexico",
+   "#PulsoPolar",
+   "#Clima",
+   "#Mexico",
+   "#ColdFront",
+   "#Weather"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Sneaky Snitch» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "El frente frío 13 golpea a México con un pulso polar, heladas de -10 grados, vientos de hasta 100 km/h y tormenta negra.",
+  "musica": "Sneaky Snitch.mp3",
+  "edicion": "grande_centro",
+  "calidad": [],
+  "arranque": "¿Las heladas de menos diez grados te tomaron por sorpresa?"
  }
 ]
