@@ -6628,5 +6628,34 @@
   "edicion": "caja_roja",
   "calidad": [],
   "arranque": "Nadie te dice que Peso Pluma conquistó al mundo siendo fiel a sí mismo."
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 255,
+  "fecha": "2026-12-17T23:20",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡Dale estilo a tu hogar en Houston! Llegó mercancía nueva en recámaras, y tenemos salas, comedores y colchones usados como nuevos: ven a descubrir precios que no vas a creer y aparta el tuyo hoy.",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¡Renueva tu hogar en Houston con muebles nuevos y usados!",
+  "archivo": "salida/anuncios muebleria/2026-12-17/anuncio-muebleria-resale-furniture-dale-estilo-a-tu-hogar-en #255.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-12-17/anuncio-muebleria-resale-furniture-dale-estilo-a-tu-hogar-en #255.mp4",
+  "hashtags": [
+   "#muebleria",
+   "#houston",
+   "#recamaras",
+   "#salas",
+   "#comedores",
+   "#colchones",
+   "#resalefurniture"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Fluffing a Duck» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Renueva tu hogar en Houston con la nueva mercancía en recámaras y muebles usados como grandes ofertas. ¡Visítanos hoy!",
+  "musica": "Fluffing a Duck-28lufs.mp3",
+  "edicion": "clasico",
+  "calidad": [],
+  "arranque": "Todos vieron los precios altos."
  }
 ]
