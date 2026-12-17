@@ -6368,5 +6368,33 @@
   "edicion": "clasico",
   "calidad": [],
   "arranque": "Todos vieron una simple mascota."
+ },
+ {
+  "mezcla": "entretenimiento",
+  "numero": 248,
+  "fecha": "2026-12-17T11:22",
+  "tema": "Jenna Ortega revive el peinado setentero que es furor",
+  "categoria": "entretenimiento",
+  "estilo": "anime",
+  "titulo": "¡El peinado de los 70 que vuelve con todo gracias a Jenna Ortega!",
+  "archivo": "salida/2026-12-17/entretenimiento/jenna-ortega-revive-el-peinado-setentero-que-es-furor #248.mp4",
+  "automatico": true,
+  "nota": 75.0,
+  "drive": "2026-12-17/entretenimiento/jenna-ortega-revive-el-peinado-setentero-que-es-furor #248.mp4",
+  "hashtags": [
+   "#JennaOrtega",
+   "#Peinados",
+   "#Moda2026",
+   "#Tendencias",
+   "#EstiloRetro",
+   "#VogueMexico"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Wallpaper» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre cómo el icónico peinado con coleta de los setenta regresa a las tendencias de la mano de Jenna Ortega. ¡Comenta y síguenos!",
+  "musica": "Wallpaper.mp3",
+  "edicion": "caja_roja",
+  "calidad": [],
+  "arranque": "El 100 por ciento de los fans de la moda sabe que lo retro manda."
  }
 ]
