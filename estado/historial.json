@@ -6483,5 +6483,62 @@
   "edicion": "",
   "calidad": [],
   "arranque": "¿Tú guardarías a tus seres queridos bajo tierra para siempre o buscarías otra forma de despedirte?"
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 250,
+  "fecha": "2026-12-17T15:44",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡Equipa tu hogar en Houston con calidad y estilo! Llegó mercancía nueva en comedores, además de salas, recámaras y colchones usados como nuevos con precios que no vas a creer: ¡ven a verlos y aparta el tuyo hoy!",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¡Muebles increíbles en Houston! 🏠 Estrena sin gastar una fortuna",
+  "archivo": "salida/anuncios muebleria/2026-12-17/anuncio-muebleria-resale-furniture-equipa-tu-hogar-en-housto #250.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-12-17/anuncio-muebleria-resale-furniture-equipa-tu-hogar-en-housto #250.mp4",
+  "hashtags": [
+   "#HoustonTX",
+   "#MueblesHouston",
+   "#ResaleFurniture",
+   "#DecoracionHogar",
+   "#OfertasHouston",
+   "#HoustonFurniture"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Volatile Reaction» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "¡Equipa tu hogar en Houston con calidad y estilo! 🛋️ Visítanos en Mueblería (Resale Furniture) para ver nuestros nuevos comedores y muebles usados como nuevos a precios increíbles. ¡Te esperamos!",
+  "musica": "Volatile Reaction-28lufs.mp3",
+  "edicion": "amarillo",
+  "calidad": [],
+  "arranque": "Si quieres estrenar muebles en Houston sin gastar una fortuna, esto te interesa."
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 251,
+  "fecha": "2026-12-17T16:01",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡Sorprende a todos en Houston con tu nueva decoración! Descubre comedores y salas nuevas, junto a recámaras y colchones usados como nuevos: ven a ver precios que no vas a creer y aparta el tuyo hoy.",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "Sabías que puedes renovar tu casa en Houston sin gastar de más",
+  "archivo": "salida/anuncios muebleria/2026-12-17/anuncio-muebleria-resale-furniture-sorprende-a-todos-en-hous #251.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-12-17/anuncio-muebleria-resale-furniture-sorprende-a-todos-en-hous #251.mp4",
+  "hashtags": [
+   "#MuebleriaHouston",
+   "#ResaleFurniture",
+   "#MueblesNuevosYUsados",
+   "#HoustonTX",
+   "#DecoracionDeInteriores",
+   "#OfertasHouston",
+   "#ColchonesHouston"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Volatile Reaction» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Renueva tu hogar en Houston con Mueblería Resale Furniture. Encuentra comedores, salas, recámaras y colchones con increíbles precios. ¡Ven hoy!",
+  "musica": "Volatile Reaction-28lufs.mp3",
+  "edicion": "anton_amarillo",
+  "calidad": [],
+  "arranque": "Tres opciones para renovar tu hogar."
  }
 ]
