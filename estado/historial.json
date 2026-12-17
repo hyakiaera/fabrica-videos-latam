@@ -6311,5 +6311,33 @@
   "calidad": [],
   "arranque": "Esa manzana cambia tu cena hoy.",
   "publicado_mejor": true
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 246,
+  "fecha": "2026-12-17T01:25",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡Viste tu hogar con lo mejor en Houston! Llegó mercancía nueva en colchones y salas, además de recámaras y comedores usados como nuevos con precios que no vas a creer: ¡ven a verlos hoy y aparta el tuyo!",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¡Muebles nuevos y como nuevos en Houston al mejor precio!",
+  "archivo": "salida/anuncios muebleria/2026-12-17/anuncio-muebleria-resale-furniture-viste-tu-hogar-con-lo-mej #246.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-12-17/anuncio-muebleria-resale-furniture-viste-tu-hogar-con-lo-mej #246.mp4",
+  "hashtags": [
+   "#HoustonMuebles",
+   "#MueblesHouston",
+   "#HoustonTexas",
+   "#MuebleriaHouston",
+   "#HoustonDeals",
+   "#DecoracionHogar"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Inspired» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "¡Viste tu hogar con lo mejor en Houston! Mueblería (Resale Furniture) tiene colchones y salas nuevas, además de comedores y recámaras usadas como nuevas. Visítanos hoy mismo.",
+  "musica": "Inspired-28lufs.mp3",
+  "edicion": "celeste",
+  "calidad": [],
+  "arranque": "Lo bueno, bonito y barato sí existe en Houston."
  }
 ]
