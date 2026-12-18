@@ -6689,5 +6689,33 @@
   "calidad": [],
   "arranque": "Si guardas tu aceite de oliva en el refrigerador para saber si es 100 por ciento puro, esto te importa.",
   "publicado_mejor": true
+ },
+ {
+  "mezcla": "deportes",
+  "numero": 257,
+  "fecha": "2026-12-18T11:00",
+  "tema": "Cuauhtémoc Blanco explota contra Memo Ochoa por rechazar su pódcast",
+  "categoria": "deportes",
+  "estilo": "caricatura",
+  "titulo": "¡PLEITO DE LEYENDAS! Cuauhtémoc Blanco estalla contra Memo Ochoa",
+  "archivo": "salida/2026-12-18/deportes/cuauhtemoc-blanco-explota-contra-memo-ochoa-por-rechazar-su- #257.mp4",
+  "automatico": true,
+  "nota": 82.0,
+  "drive": "2026-12-18/deportes/cuauhtemoc-blanco-explota-contra-memo-ochoa-por-rechazar-su- #257.mp4",
+  "hashtags": [
+   "#CuauhtemocBlanco",
+   "#MemoOchoa",
+   "#ClubAmerica",
+   "#SeleccionMexicana",
+   "#FutbolMexicano",
+   "#PolemicaDeportiva"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Volatile Reaction» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "¡Fuego cruzado entre ídolos! Cuauhtémoc Blanco no perdonó que Memo Ochoa rechazara su pódcast y lo llamó 'agrandado'. ¿De qué lado estás en esta pelea?",
+  "musica": "Volatile Reaction.mp3",
+  "edicion": "verde_neon",
+  "calidad": [],
+  "arranque": "Cuauhtémoc Blanco contra Memo Ochoa."
  }
 ]
