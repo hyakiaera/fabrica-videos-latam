@@ -6805,5 +6805,34 @@
   "edicion": "amarillo",
   "calidad": [],
   "arranque": "Si inviertes en tecnología, este desplome histórico en Wall Street te cambia todo."
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 261,
+  "fecha": "2026-12-18T23:24",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡Estrena sin complicaciones en Houston! Llegó mercancía nueva en salas y comedores, además de recámaras y colchones usados como nuevos: precios que no vas a creer, ¡ven a verlos hoy y aparta el tuyo!",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "Si buscas estrenar muebles en Houston, esto te importa.",
+  "archivo": "salida/anuncios muebleria/2026-12-18/anuncio-muebleria-resale-furniture-estrena-sin-complicacione #261.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-12-18/anuncio-muebleria-resale-furniture-estrena-sin-complicacione #261.mp4",
+  "hashtags": [
+   "#MuebleriaHouston",
+   "#ResaleFurniture",
+   "#SalasYComedores",
+   "#ColchonesHouston",
+   "#MueblesUsadosComoNuevos",
+   "#HoustonTexas",
+   "#EstrenaSinComplicaciones"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Dark Fog» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "¡Estrena sin complicaciones en Houston! Encuentra salas, comedores, recámaras y colchones con precios increíbles en Mueblería (Resale Furniture ). Ven hoy mismo y aparta el tuyo.",
+  "musica": "misterio-28lufs.mp3",
+  "edicion": "celeste",
+  "calidad": [],
+  "arranque": "Si buscas estrenar muebles en Houston, esto te importa."
  }
 ]
