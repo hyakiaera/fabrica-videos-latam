@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-18 19:58 UTC",
+ "fecha": "2026-12-18 21:53 UTC",
  "conexiones": {
   "viralfinder": {
    "color": "verde",
@@ -23,15 +23,15 @@
   },
   "cerebro": {
    "color": "verde",
-   "texto": "Conectada al cerebro HYAKIAERA"
+   "texto": "Conectada al cerebro por el buzón de GitHub (el cerebro lo revisa cada 2 minutos)"
   },
   "pub_youtube_desvergue": {
    "color": "rojo",
-   "texto": "YouTube (desvergue): La cuenta no está conectada o no tiene credenciales disponibles."
+   "texto": "YouTube (desvergue): respuesta rara de tu API (HTTP 413)"
   },
   "pub_facebook_desvergue": {
-   "color": "verde",
-   "texto": "Facebook (desvergue): publicó bien"
+   "color": "rojo",
+   "texto": "Facebook (desvergue): respuesta rara de tu API (HTTP 413)"
   },
   "pub_instagram_desvergue": {
    "color": "verde",

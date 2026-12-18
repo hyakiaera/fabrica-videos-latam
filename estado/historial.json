@@ -6746,5 +6746,34 @@
   "edicion": "caja_negra",
   "calidad": [],
   "arranque": "Nadie se fija en este detalle al caminar."
+ },
+ {
+  "mezcla": "",
+  "numero": 259,
+  "fecha": "2026-12-18T21:53",
+  "tema": "El campesino que vio nacer un volcán en su propio terreno: La historia del Paricutín",
+  "categoria": "documental",
+  "estilo": "realista",
+  "titulo": "El campesino que vio nacer un volcán en su terreno",
+  "archivo": "salida/videos horizontales/2026-12-18/el-campesino-que-vio-nacer-un-volcan-en-su-propio-terreno-la #259.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "videos horizontales/2026-12-18/el-campesino-que-vio-nacer-un-volcan-en-su-propio-terreno-la #259.mp4",
+  "hashtags": [
+   "#Mesoamerica",
+   "#Volcan",
+   "#Historia",
+   "#Mexico",
+   "#Guatemala",
+   "#Naturaleza",
+   "#Documental"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Hitman» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre la historia del campesino cuyo terreno vio nacer un nuevo volcán en Mesoamérica, un evento natural único en la historia geológica de la región.",
+  "musica": "Hitman-30lufs.mp3",
+  "edicion": "grande_centro",
+  "calidad": [],
+  "arranque": "El 100 % de Mesoamérica se define por su cultura y no geografía."
  }
 ]
