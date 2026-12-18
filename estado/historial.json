@@ -6710,13 +6710,14 @@
    "#FutbolMexicano",
    "#PolemicaDeportiva"
   ],
-  "publicado": false,
+  "publicado": true,
   "credito_musica": "Música: «Volatile Reaction» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
   "descripcion": "¡Fuego cruzado entre ídolos! Cuauhtémoc Blanco no perdonó que Memo Ochoa rechazara su pódcast y lo llamó 'agrandado'. ¿De qué lado estás en esta pelea?",
   "musica": "Volatile Reaction.mp3",
   "edicion": "verde_neon",
   "calidad": [],
-  "arranque": "Cuauhtémoc Blanco contra Memo Ochoa."
+  "arranque": "Cuauhtémoc Blanco contra Memo Ochoa.",
+  "publicado_mejor": true
  },
  {
   "mezcla": "general",
@@ -6775,5 +6776,34 @@
   "edicion": "grande_centro",
   "calidad": [],
   "arranque": "El 100 % de Mesoamérica se define por su cultura y no geografía."
+ },
+ {
+  "mezcla": "finanzas",
+  "numero": 260,
+  "fecha": "2026-12-18T22:13",
+  "tema": "El histórico desplome de Wall Street y las tecnológicas",
+  "categoria": "economia",
+  "estilo": "cinematografico",
+  "titulo": "¡Pánico en Wall Street! Las tecnológicas caen como nunca antes",
+  "archivo": "salida/2026-12-18/economia/el-historico-desplome-de-wall-street-y-las-tecnologicas #260.mp4",
+  "automatico": true,
+  "nota": 72.0,
+  "drive": "2026-12-18/economia/el-historico-desplome-de-wall-street-y-las-tecnologicas #260.mp4",
+  "hashtags": [
+   "#WallStreet",
+   "#Nasdaq",
+   "#Economia",
+   "#Finanzas",
+   "#BolsaDeValores",
+   "#Noticias",
+   "#Inversiones"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Hitman» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Wall Street sufre su peor semana desde la pandemia tras un desplome histórico de las acciones tecnológicas que arrastró al Nasdaq y al S&P 500.",
+  "musica": "Hitman.mp3",
+  "edicion": "amarillo",
+  "calidad": [],
+  "arranque": "Si inviertes en tecnología, este desplome histórico en Wall Street te cambia todo."
  }
 ]
