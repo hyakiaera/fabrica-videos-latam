@@ -6656,6 +6656,38 @@
   "musica": "Fluffing a Duck-28lufs.mp3",
   "edicion": "clasico",
   "calidad": [],
-  "arranque": "Todos vieron los precios altos."
+  "arranque": "Todos vieron los precios altos.",
+  "publicado_mejor": null
+ },
+ {
+  "mezcla": "curiosidades",
+  "numero": 256,
+  "fecha": "2026-12-18T01:38",
+  "tema": "Cómo saber si tu aceite de oliva es 100% puro con el refrigerador",
+  "categoria": "curiosidades",
+  "estilo": "3d",
+  "titulo": "La verdad sobre el truco del refrigerador y el aceite de oliva",
+  "archivo": "salida/2026-12-18/curiosidades/como-saber-si-tu-aceite-de-oliva-es-100-puro-con-el-refriger #256.mp4",
+  "automatico": true,
+  "nota": 88.0,
+  "drive": "2026-12-18/curiosidades/como-saber-si-tu-aceite-de-oliva-es-100-puro-con-el-refriger #256.mp4",
+  "hashtags": [
+   "#AceiteDeOliva",
+   "#Cocina",
+   "#TrucosDeCocina",
+   "#Salud",
+   "#Tips",
+   "#OliveOil",
+   "#FoodHacks",
+   "#Curiosidades"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Hyperfun» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre por qué la prueba del refrigerador para el aceite de oliva no es tan confiable como dicen. ¡No te dejes engañar y síguenos!",
+  "musica": "Hyperfun.mp3",
+  "edicion": "anton_amarillo",
+  "calidad": [],
+  "arranque": "Si guardas tu aceite de oliva en el refrigerador para saber si es 100 por ciento puro, esto te importa.",
+  "publicado_mejor": true
  }
 ]
