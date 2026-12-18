@@ -6717,5 +6717,34 @@
   "edicion": "verde_neon",
   "calidad": [],
   "arranque": "Cuauhtémoc Blanco contra Memo Ochoa."
+ },
+ {
+  "mezcla": "general",
+  "numero": 258,
+  "fecha": "2026-12-18T18:26",
+  "tema": "El sutil signo del Parkinson en el brazo al caminar",
+  "categoria": "ciencia",
+  "estilo": "acuarela",
+  "titulo": "Un brazo inmóvil al caminar: el sutil signo del Parkinson",
+  "archivo": "salida/2026-12-18/ciencia/el-sutil-signo-del-parkinson-en-el-brazo-al-caminar #258.mp4",
+  "automatico": true,
+  "nota": 72.0,
+  "drive": "2026-12-18/ciencia/el-sutil-signo-del-parkinson-en-el-brazo-al-caminar #258.mp4",
+  "hashtags": [
+   "#Parkinson",
+   "#Salud",
+   "#Neurología",
+   "#Ciencia",
+   "#Medicina",
+   "#Curiosidades",
+   "#Health"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Long Note Two» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre el sutil signo del Parkinson en el brazo al caminar del que nadie habla. Comenta y sígueme para más.",
+  "musica": "Long Note Two.mp3",
+  "edicion": "caja_negra",
+  "calidad": [],
+  "arranque": "Nadie se fija en este detalle al caminar."
  }
 ]
