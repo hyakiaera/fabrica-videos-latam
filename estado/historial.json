@@ -6893,5 +6893,33 @@
   "edicion": "poppins_caja",
   "calidad": [],
   "arranque": "Un millón de rayos iluminaron la noche."
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 264,
+  "fecha": "2026-12-19T22:56",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡Houston, date el gusto de vivir bonito! Llegó mercancía nueva en salas, además de comedores, recámaras y colchones usados como nuevos; tenemos precios que no vas a creer, ¡ven a verlos y aparta el tuyo hoy!",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¡Houston, estrena muebles hoy con precios increíbles en Resale Furniture!",
+  "archivo": "salida/anuncios muebleria/2026-12-19/anuncio-muebleria-resale-furniture-houston-date-el-gusto-de- #264.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-12-19/anuncio-muebleria-resale-furniture-houston-date-el-gusto-de- #264.mp4",
+  "hashtags": [
+   "#HoustonMuebles",
+   "#ResaleFurniture",
+   "#MueblesHouston",
+   "#HoustonTexas",
+   "#OfertasHouston",
+   "#MuebleriaHouston"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Volatile Reaction» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "¡Llegó mercancía nueva a Mueblería (Resale Furniture) en Houston! Encuentra salas, comedores, recámaras y colchones usados como nuevos a precios increíbles. Visítanos en 14109 S Post Oak Rd o aparta el tuyo hoy.",
+  "musica": "Volatile Reaction-28lufs.mp3",
+  "edicion": "grande_centro",
+  "calidad": [],
+  "arranque": "Si quieres renovar tu casa gastando muy poco, esto te importa."
  }
 ]
