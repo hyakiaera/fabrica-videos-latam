@@ -6836,5 +6836,33 @@
   "calidad": [],
   "arranque": "Si buscas estrenar muebles en Houston, esto te importa.",
   "publicado_mejor": null
+ },
+ {
+  "mezcla": "curiosidades",
+  "numero": 262,
+  "fecha": "2026-12-19T17:55",
+  "tema": "Cómo detectar alcohol adulterado en segundos con tu celular",
+  "categoria": "curiosidades",
+  "estilo": "artistico",
+  "titulo": "Cómo detectar alcohol adulterado con tu celular en segundos",
+  "archivo": "salida/2026-12-19/curiosidades/como-detectar-alcohol-adulterado-en-segundos-con-tu-celular #262.mp4",
+  "automatico": true,
+  "nota": 88.6,
+  "drive": "2026-12-19/curiosidades/como-detectar-alcohol-adulterado-en-segundos-con-tu-celular #262.mp4",
+  "hashtags": [
+   "#AlcoholAdulterado",
+   "#SATMexico",
+   "#ConsejosDeSalud",
+   "#Curiosidades",
+   "#TipsCelular",
+   "#Seguridad"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Local Forecast - Elevator» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "El SAT explica cómo verificar si una botella de alcohol es auténtica usando solo tu celular. Aprende a escanear el marbete oficial y evita bebidas adulteradas o de contrabando.",
+  "musica": "Local Forecast - Elevator.mp3",
+  "edicion": "verde_neon",
+  "calidad": [],
+  "arranque": "Todos vieron la fiesta."
  }
 ]
