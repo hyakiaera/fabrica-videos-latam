@@ -6864,5 +6864,34 @@
   "edicion": "verde_neon",
   "calidad": [],
   "arranque": "Todos vieron la fiesta."
+ },
+ {
+  "mezcla": "",
+  "numero": 263,
+  "fecha": "2026-12-19T21:11",
+  "tema": "El Relámpago del Catatumbo: El rincón de Latinoamérica donde caen un millón de rayos al año",
+  "categoria": "documental",
+  "estilo": "realista",
+  "titulo": "Todos vieron la tormenta. Nadie vio el millón de rayos.",
+  "archivo": "salida/videos horizontales/2026-12-19/el-relampago-del-catatumbo-el-rincon-de-latinoamerica-donde- #263.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "videos horizontales/2026-12-19/el-relampago-del-catatumbo-el-rincon-de-latinoamerica-donde- #263.mp4",
+  "hashtags": [
+   "#Catatumbo",
+   "#Venezuela",
+   "#Relampago",
+   "#Curiosidades",
+   "#Naturaleza",
+   "#Lightning",
+   "#SouthAmerica"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Dark Fog» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre el impresionante Relámpago del Catatumbo en Venezuela, el único rincón del mundo donde caen más de un millón de rayos al año en el mismo lugar.",
+  "musica": "misterio-30lufs.mp3",
+  "edicion": "poppins_caja",
+  "calidad": [],
+  "arranque": "Un millón de rayos iluminaron la noche."
  }
 ]
