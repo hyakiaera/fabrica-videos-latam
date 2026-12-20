@@ -7036,5 +7036,33 @@
   "edicion": "",
   "calidad": [],
   "arranque": "Terminas afectando tu salud sin darte cuenta."
+ },
+ {
+  "mezcla": "",
+  "numero": 269,
+  "fecha": "2026-12-20T21:13",
+  "tema": "Guillermo González Camarena: El joven mexicano que inventó la televisión a color",
+  "categoria": "documental",
+  "estilo": "noticiero",
+  "titulo": "El mexicano que inventó la televisión a color: Guillermo González Camarena",
+  "archivo": "salida/videos horizontales/2026-12-20/guillermo-gonzalez-camarena-el-joven-mexicano-que-invento-la #269.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "videos horizontales/2026-12-20/guillermo-gonzalez-camarena-el-joven-mexicano-que-invento-la #269.mp4",
+  "hashtags": [
+   "#GuillermoGonzálezCamarena",
+   "#TelevisiónAColor",
+   "#OrgulloMexicano",
+   "#CienciaMexicana",
+   "#DíaMundialDeLaTelevisión",
+   "#HistoriaDeMéxico"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Dark Fog» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Conoce la historia de Guillermo González Camarena, el brillante científico mexicano que revolucionó las telecomunicaciones al patentar la televisión a color. Descubre cómo su tecnología trascendió fronteras y permitió al mundo ver la llegada del hombre a la Luna.",
+  "musica": "misterio-30lufs.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "¿Apostarías que la televisión a color nació en Estados Unidos o México?"
  }
 ]
