@@ -7007,5 +7007,34 @@
   "edicion": "amarillo",
   "calidad": [],
   "arranque": "Vacío total en su cuenta bancaria en segundos."
+ },
+ {
+  "mezcla": "curiosidades",
+  "numero": 268,
+  "fecha": "2026-12-20T18:01",
+  "tema": "Por qué NUNCA debes calentar comida en botes de crema",
+  "categoria": "curiosidades",
+  "estilo": "explicativo",
+  "titulo": "El peligro invisible al calentar comida en botes de crema en el microondas",
+  "archivo": "salida/2026-12-20/curiosidades/por-que-nunca-debes-calentar-comida-en-botes-de-crema #268.mp4",
+  "automatico": true,
+  "nota": 60.0,
+  "drive": "2026-12-20/curiosidades/por-que-nunca-debes-calentar-comida-en-botes-de-crema #268.mp4",
+  "hashtags": [
+   "#salud",
+   "#microondas",
+   "#plásticos",
+   "#consejos",
+   "#bienestar",
+   "#health",
+   "#curiosidades"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Long Note Two» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre por qué nunca debes calentar comida en botes de plástico o de crema en el microondas y cuida tu salud.",
+  "musica": "Long Note Two.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "Terminas afectando tu salud sin darte cuenta."
  }
 ]
