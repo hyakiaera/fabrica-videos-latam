@@ -6857,13 +6857,14 @@
    "#TipsCelular",
    "#Seguridad"
   ],
-  "publicado": false,
+  "publicado": true,
   "credito_musica": "Música: «Local Forecast - Elevator» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
   "descripcion": "El SAT explica cómo verificar si una botella de alcohol es auténtica usando solo tu celular. Aprende a escanear el marbete oficial y evita bebidas adulteradas o de contrabando.",
   "musica": "Local Forecast - Elevator.mp3",
   "edicion": "verde_neon",
   "calidad": [],
-  "arranque": "Todos vieron la fiesta."
+  "arranque": "Todos vieron la fiesta.",
+  "publicado_mejor": true
  },
  {
   "mezcla": "",
@@ -6920,6 +6921,35 @@
   "musica": "Volatile Reaction-28lufs.mp3",
   "edicion": "grande_centro",
   "calidad": [],
-  "arranque": "Si quieres renovar tu casa gastando muy poco, esto te importa."
+  "arranque": "Si quieres renovar tu casa gastando muy poco, esto te importa.",
+  "publicado_mejor": null
+ },
+ {
+  "mezcla": "deportes",
+  "numero": 265,
+  "fecha": "2026-12-20T00:07",
+  "tema": "La Selección Mexicana confirma partido del MexTour en Texas",
+  "categoria": "deportes",
+  "estilo": "noticiero",
+  "titulo": "¡El Tri confirma partido del MexTour en Texas!",
+  "archivo": "salida/2026-12-19/deportes/la-seleccion-mexicana-confirma-partido-del-mextour-en-texas #265.mp4",
+  "automatico": true,
+  "nota": 52.0,
+  "drive": "2026-12-19/deportes/la-seleccion-mexicana-confirma-partido-del-mextour-en-texas #265.mp4",
+  "hashtags": [
+   "#SeleccionMexicana",
+   "#MexTour",
+   "#ElTri",
+   "#Q2Stadium",
+   "#AustinFC",
+   "#FutbolMexicano"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Carefree» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "La Selección Mexicana anunció oficialmente su partido del MexTour contra Guatemala en el Q2 Stadium de Austin, Texas. Conoce todos los detalles confirmados para este gran duelo internacional.",
+  "musica": "Carefree.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "Tres noticias del MexTour de la Selección."
  }
 ]
