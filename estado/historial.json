@@ -7092,5 +7092,34 @@
   "edicion": "grande_centro",
   "calidad": [],
   "arranque": "El brillo de los 2000 contra el mate."
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 270,
+  "fecha": "2026-12-20T23:01",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡Houston, tu casa merece un cambio total! Descubre colchones y comedores nuevos, además de salas y recámaras usadas como nuevas: ven a ver precios que no vas a creer y aparta el tuyo hoy.",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¿Tu casa necesita un cambio? Ven hoy mismo por tus muebles nuevos en Houston.",
+  "archivo": "salida/anuncios muebleria/2026-12-20/anuncio-muebleria-resale-furniture-houston-tu-casa-merece-un #270.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-12-20/anuncio-muebleria-resale-furniture-houston-tu-casa-merece-un #270.mp4",
+  "hashtags": [
+   "#muebleria",
+   "#houston",
+   "#mueblesnuevos",
+   "#mueblesusados",
+   "#renovatuhogar",
+   "#houstontx",
+   "#ofertas"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Hiding Your Reality» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Renueva tu hogar en Houston con muebles nuevos y usados como nuevos. ¡Ven hoy a Mueblería (Resale Furniture ) y aparta el tuyo!",
+  "musica": "curioso-28lufs.mp3",
+  "edicion": "anton_amarillo",
+  "calidad": [],
+  "arranque": "Tres opciones para cambiar tu casa."
  }
 ]
