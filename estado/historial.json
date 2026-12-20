@@ -6951,5 +6951,33 @@
   "edicion": "",
   "calidad": [],
   "arranque": "Tres noticias del MexTour de la Selección."
+ },
+ {
+  "mezcla": "deportes",
+  "numero": 266,
+  "fecha": "2026-12-20T06:35",
+  "tema": "Messi revoluciona la boda de Rodrigo De Paul y Tini Stoessel",
+  "categoria": "entretenimiento",
+  "estilo": "anime",
+  "titulo": "Así revolucionó Messi la boda de Rodrigo De Paul y Tini Stoessel",
+  "archivo": "salida/2026-12-20/entretenimiento/messi-revoluciona-la-boda-de-rodrigo-de-paul-y-tini-stoessel #266.mp4",
+  "automatico": true,
+  "nota": 42.0,
+  "drive": "2026-12-20/entretenimiento/messi-revoluciona-la-boda-de-rodrigo-de-paul-y-tini-stoessel #266.mp4",
+  "hashtags": [
+   "#Messi",
+   "#RodrigoDePaul",
+   "#TiniStoessel",
+   "#Entretenimiento",
+   "#Viral",
+   "#Celebridades"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Sneaky Snitch» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "El video de la llegada de Lionel Messi al casamiento de Rodrigo De Paul y Tini Stoessel causó furor. Descubre cómo se vivió este impactante momento.",
+  "musica": "Sneaky Snitch.mp3",
+  "edicion": "anton_amarillo",
+  "calidad": [],
+  "arranque": "Nadie es profeta en su tierra, salvo el diez llegando."
  }
 ]

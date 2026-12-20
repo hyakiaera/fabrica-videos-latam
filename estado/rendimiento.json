@@ -1,55 +1,56 @@
 {
- "fecha": "2026-12-19T10:14",
+ "fecha": "2026-12-20T06:21",
  "factores": {
   "entretenimiento": 1.4,
   "gta": 0.7,
   "finanzas": 0.7,
   "anuncio": 0.7,
-  "deportes": 1.27,
+  "deportes": 1.37,
   "musica": 1.4,
-  "curiosidades": 1.4
+  "curiosidades": 1.4,
+  "general": 1.05
  },
  "mejores": [
   {
    "titulo": "¿Sabías que tus llantas tienen fecha de caducidad y pueden ser un peligro?",
-   "vistas": 237,
+   "vistas": 236,
    "mezcla": "curiosidades"
   },
   {
    "titulo": "¿Sabías que tus llantas tienen fecha de caducidad y pueden ser un peligro?",
-   "vistas": 237,
+   "vistas": 236,
    "mezcla": "curiosidades"
   },
   {
    "titulo": "¿Sabías que tus llantas tienen fecha de caducidad y pueden ser un peligro?",
-   "vistas": 237,
+   "vistas": 236,
    "mezcla": "curiosidades"
   },
   {
    "titulo": "¿Sabías que tus llantas tienen fecha de caducidad y pueden ser un peligro?",
-   "vistas": 237,
+   "vistas": 236,
    "mezcla": "curiosidades"
   },
   {
    "titulo": "¿Sabías que tus llantas tienen fecha de caducidad y pueden ser un peligro?",
-   "vistas": 237,
+   "vistas": 236,
    "mezcla": "curiosidades"
   },
   {
    "titulo": "¿Sabías que tus llantas tienen fecha de caducidad y pueden ser un peligro?",
-   "vistas": 237,
+   "vistas": 236,
    "mezcla": "curiosidades"
   },
   {
    "titulo": "¿Sabías que tus llantas tienen fecha de caducidad y pueden ser un peligro?",
-   "vistas": 237,
+   "vistas": 236,
    "mezcla": "curiosidades"
   },
   {
    "titulo": "¿Sabías que tus llantas tienen fecha de caducidad y pueden ser un peligro?",
-   "vistas": 237,
+   "vistas": 236,
    "mezcla": "curiosidades"
   }
  ],
- "videos_unidos": 42
+ "videos_unidos": 45
 }
