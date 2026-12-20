@@ -7064,5 +7064,33 @@
   "edicion": "",
   "calidad": [],
   "arranque": "¿Apostarías que la televisión a color nació en Estados Unidos o México?"
+ },
+ {
+  "mezcla": "entretenimiento",
+  "numero": 269,
+  "fecha": "2026-12-20T21:26",
+  "tema": "El 'frosted makeup' de los 2000 regresa con fuerza este invierno",
+  "categoria": "entretenimiento",
+  "estilo": "realista",
+  "titulo": "¡El frosted makeup de los 2000 está de regreso este invierno!",
+  "archivo": "salida/2026-12-20/entretenimiento/el-frosted-makeup-de-los-2000-regresa-con-fuerza-este-invier #269.mp4",
+  "automatico": true,
+  "nota": 76.0,
+  "drive": "2026-12-20/entretenimiento/el-frosted-makeup-de-los-2000-regresa-con-fuerza-este-invier #269.mp4",
+  "hashtags": [
+   "#FrostedMakeup",
+   "#Tendencias2026",
+   "#BellezaY2K",
+   "#ModaInvierno",
+   "#MakeupTrends",
+   "#Maquillaje2000"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Wallpaper» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "El icónico maquillaje escarchado de los años 2000 regresa como la gran tendencia de belleza este invierno. Descubre cómo llevar el frosted makeup con un giro moderno y elegante.",
+  "musica": "Wallpaper.mp3",
+  "edicion": "grande_centro",
+  "calidad": [],
+  "arranque": "El brillo de los 2000 contra el mate."
  }
 ]
