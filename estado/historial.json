@@ -6979,5 +6979,33 @@
   "edicion": "anton_amarillo",
   "calidad": [],
   "arranque": "Nadie es profeta en su tierra, salvo el diez llegando."
+ },
+ {
+  "mezcla": "curiosidades",
+  "numero": 267,
+  "fecha": "2026-12-20T10:32",
+  "tema": "Cómo detectar un clonador de tarjetas en el cajero en 5 segundos",
+  "categoria": "curiosidades",
+  "estilo": "artistico",
+  "titulo": "Cómo detectar un clonador en el cajero en 5 segundos",
+  "archivo": "salida/2026-12-20/curiosidades/como-detectar-un-clonador-de-tarjetas-en-el-cajero-en-5-segu #267.mp4",
+  "automatico": true,
+  "nota": 84.0,
+  "drive": "2026-12-20/curiosidades/como-detectar-un-clonador-de-tarjetas-en-el-cajero-en-5-segu #267.mp4",
+  "hashtags": [
+   "#skimmer",
+   "#cajeroautomatico",
+   "#seguridadbancaria",
+   "#finanzaspersonales",
+   "#curiosidades",
+   "#atmskimmer"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Heroic Age» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Aprende a identificar un skimmer o clonador de tarjetas en el cajero automático antes de que vacíen tu cuenta bancaria. Consejos clave de seguridad bancaria.",
+  "musica": "Heroic Age.mp3",
+  "edicion": "amarillo",
+  "calidad": [],
+  "arranque": "Vacío total en su cuenta bancaria en segundos."
  }
 ]
