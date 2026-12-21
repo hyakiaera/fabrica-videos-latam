@@ -7180,5 +7180,33 @@
   "edicion": "poppins_caja",
   "calidad": [],
   "arranque": "Todos ven la lavadora detenida."
+ },
+ {
+  "mezcla": "entretenimiento",
+  "numero": 273,
+  "fecha": "2026-12-21T12:11",
+  "tema": "Niurka Marcos gana su primer reality en La Granja VIP",
+  "categoria": "entretenimiento",
+  "estilo": "comic",
+  "titulo": "¡Niurka hace historia ganando su primer reality show!",
+  "archivo": "salida/2026-12-21/entretenimiento/niurka-marcos-gana-su-primer-reality-en-la-granja-vip #273.mp4",
+  "automatico": true,
+  "nota": 72.0,
+  "drive": "2026-12-21/entretenimiento/niurka-marcos-gana-su-primer-reality-en-la-granja-vip #273.mp4",
+  "hashtags": [
+   "#Niurka",
+   "#LaGranjaVIP",
+   "#TVAzteca",
+   "#RealityShow",
+   "#Entretenimiento",
+   "#Famosos"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Hyperfun» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Niurka hace historia al coronarse como la flamante ganadora de La Granja VIP. ¡No te pierdas los detalles de este gran triunfo!",
+  "musica": "Hyperfun.mp3",
+  "edicion": "grande_centro",
+  "calidad": [],
+  "arranque": "Gran final al límite..."
  }
 ]
