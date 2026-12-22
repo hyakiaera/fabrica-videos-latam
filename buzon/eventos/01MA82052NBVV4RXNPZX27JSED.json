@@ -1,1 +1,0 @@
-{"id": "01MA82052NBVV4RXNPZX27JSED", "tipo": "error.ocurrido", "origen": "fabrica-videos", "fecha": "2026-12-19T21:05:51.189520+00:00", "datos": {"mensaje": "Avatar: no se pudo (Kaggle rechazó las claves: ModuleNotFoundError: No module named 'six'); el video sale sin avatar", "que_hacia": "corrida de la fábrica"}, "instancia": "github"}
