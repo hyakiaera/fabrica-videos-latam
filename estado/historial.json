@@ -7321,6 +7321,35 @@
   "musica": "Heroic Age-28lufs.mp3",
   "edicion": "clasico",
   "calidad": [],
-  "arranque": "Lo barato no siempre sale caro si compras con inteligencia."
+  "arranque": "Lo barato no siempre sale caro si compras con inteligencia.",
+  "publicado_mejor": null
+ },
+ {
+  "mezcla": "general",
+  "numero": 277,
+  "fecha": "2026-12-22T03:42",
+  "tema": "Mauro Icardi a un paso del fútbol argentino",
+  "categoria": "deportes",
+  "estilo": "caricatura",
+  "titulo": "¡Mauro Icardi a Independiente! El bombazo que sacude el fútbol argentino",
+  "archivo": "salida/2026-12-22/deportes/mauro-icardi-a-un-paso-del-futbol-argentino #277.mp4",
+  "automatico": true,
+  "nota": 75.7,
+  "drive": "2026-12-22/deportes/mauro-icardi-a-un-paso-del-futbol-argentino #277.mp4",
+  "hashtags": [
+   "#MauroIcardi",
+   "#Independiente",
+   "#FutbolArgentino",
+   "#MercadoDePases",
+   "#ElRojo",
+   "#LigaArgentina"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Dreamer» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Mauro Icardi suena con fuerza para reforzar a Independiente en este mercado de pases. El delantero se encuentra sin club y podría tener su primera experiencia en la liga argentina.",
+  "musica": "Dreamer.mp3",
+  "edicion": "anton_amarillo",
+  "calidad": [],
+  "arranque": "Cero minutos en Argentina es lo que lleva Mauro Icardi."
  }
 ]

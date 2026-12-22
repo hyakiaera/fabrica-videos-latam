@@ -1,14 +1,15 @@
 {
- "fecha": "2026-12-21T07:21",
+ "fecha": "2026-12-22T03:27",
  "factores": {
   "entretenimiento": 1.4,
   "gta": 0.7,
   "finanzas": 0.7,
   "anuncio": 0.7,
-  "deportes": 1.22,
+  "deportes": 1.26,
   "musica": 1.4,
   "curiosidades": 1.4,
-  "general": 1.08
+  "general": 1.1,
+  "mundo": 0.7
  },
  "mejores": [
   {
@@ -52,5 +53,5 @@
    "mezcla": "curiosidades"
   }
  ],
- "videos_unidos": 47
+ "videos_unidos": 48
 }
