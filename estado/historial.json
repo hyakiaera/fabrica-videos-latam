@@ -7379,5 +7379,34 @@
   "edicion": "amarillo",
   "calidad": [],
   "arranque": "Alguna vez te has preguntado cómo ciertos famosos de la tercera edad parecen no envejecer nunca."
+ },
+ {
+  "mezcla": "",
+  "numero": 279,
+  "fecha": "2026-12-22T16:28",
+  "tema": "El imperio global de la música latina",
+  "categoria": "entretenimiento",
+  "estilo": "caricatura",
+  "titulo": "Bad Bunny contra el mundo. Y los demás no estuvieron ni cerca.",
+  "archivo": "salida/2026-12-22/entretenimiento/el-imperio-global-de-la-musica-latina #279.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "2026-12-22/entretenimiento/el-imperio-global-de-la-musica-latina #279.mp4",
+  "hashtags": [
+   "#MusicaLatina",
+   "#BadBunny",
+   "#Shakira",
+   "#Rosalia",
+   "#Billboard",
+   "#LatinMusic",
+   "#SuperBowl"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Local Forecast - Elevator» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "El imparable dominio global de la música latina en 2026, liderado por Bad Bunny, Shakira, Karol G y Rosalía.",
+  "musica": "Local Forecast - Elevator.mp3",
+  "edicion": "poppins_caja",
+  "calidad": [],
+  "arranque": "Bad Bunny hizo historia al ganar el Grammy al álbum del año con un disco en español y cantar ante millones en el Super B"
  }
 ]
