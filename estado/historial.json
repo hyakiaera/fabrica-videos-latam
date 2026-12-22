@@ -7294,5 +7294,33 @@
   "edicion": "caja_roja",
   "calidad": [],
   "arranque": "Editorial musical contra Suno y Anthropic."
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 276,
+  "fecha": "2026-12-22T02:18",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡Encuentra justo lo que le falta a tu hogar en Houston! Llegó mercancía nueva en comedores y colchones, además de salas y recámaras usadas como nuevas con precios que no vas a creer: ¡ven a verlos hoy y aparta el tuyo!",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¡Estrena muebles en Houston sin gastar de más hoy!",
+  "archivo": "salida/anuncios muebleria/2026-12-22/anuncio-muebleria-resale-furniture-encuentra-justo-lo-que-le #276.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-12-22/anuncio-muebleria-resale-furniture-encuentra-justo-lo-que-le #276.mp4",
+  "hashtags": [
+   "#HoustonFurniture",
+   "#MueblesHouston",
+   "#ResaleFurniture",
+   "#HoustonDeals",
+   "#DecoracionHogar",
+   "#OfertasHouston"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Heroic Age» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "¡Renueva tu casa en Houston con Mueblería (Resale Furniture)! Descubre comedores y colchones nuevos, además de salas y recámaras usadas como nuevas al mejor precio. ¡Visítanos hoy mismo!",
+  "musica": "Heroic Age-28lufs.mp3",
+  "edicion": "clasico",
+  "calidad": [],
+  "arranque": "Lo barato no siempre sale caro si compras con inteligencia."
  }
 ]
