@@ -7372,13 +7372,14 @@
    "#curiosidades",
    "#celebridades"
   ],
-  "publicado": false,
+  "publicado": true,
   "credito_musica": "Música: «Wallpaper» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
   "descripcion": "Descubre a los famosos latinos que parecen tener un pacto con el diablo por lo bien que se conservan con los años. ¡Comenta y síguenos!",
   "musica": "Wallpaper.mp3",
   "edicion": "amarillo",
   "calidad": [],
-  "arranque": "Alguna vez te has preguntado cómo ciertos famosos de la tercera edad parecen no envejecer nunca."
+  "arranque": "Alguna vez te has preguntado cómo ciertos famosos de la tercera edad parecen no envejecer nunca.",
+  "publicado_mejor": true
  },
  {
   "mezcla": "",
@@ -7465,5 +7466,33 @@
   "edicion": "grande_centro",
   "calidad": [],
   "arranque": "Nadie te dice que las momias más intactas del planeta estaban sobre un volcán."
+ },
+ {
+  "mezcla": "curiosidades",
+  "numero": 282,
+  "fecha": "2026-12-22T23:21",
+  "tema": "Cómo identificar billetes falsos con la prueba del agua y el tacto",
+  "categoria": "curiosidades",
+  "estilo": "explicativo",
+  "titulo": "Toque, mire y gire: así puedes detectar billetes falsos en tus compras",
+  "archivo": "salida/2026-12-22/curiosidades/como-identificar-billetes-falsos-con-la-prueba-del-agua-y-el #282.mp4",
+  "automatico": true,
+  "nota": 88.0,
+  "drive": "2026-12-22/curiosidades/como-identificar-billetes-falsos-con-la-prueba-del-agua-y-el #282.mp4",
+  "hashtags": [
+   "#billetesfalsos",
+   "#seguridad",
+   "#consejos",
+   "#navidad",
+   "#dinero",
+   "#fakebanknotes"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Hitman» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Aprende los pasos clave para identificar billetes falsos usando la prueba del tacto, la marca de agua y los giros de seguridad.",
+  "musica": "Hitman.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "Si tocas un billete y se siente extraño, esto te importa."
  }
 ]
