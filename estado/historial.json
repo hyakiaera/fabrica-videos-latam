@@ -7407,6 +7407,35 @@
   "musica": "Local Forecast - Elevator.mp3",
   "edicion": "poppins_caja",
   "calidad": [],
-  "arranque": "Bad Bunny hizo historia al ganar el Grammy al álbum del año con un disco en español y cantar ante millones en el Super B"
+  "arranque": "Bad Bunny hizo historia al ganar el Grammy al álbum del año con un disco en español y cantar ante millones en el Super B",
+  "publicado_mejor": null
+ },
+ {
+  "mezcla": "entretenimiento",
+  "numero": 280,
+  "fecha": "2026-12-22T20:13",
+  "tema": "El derroche de estilo de las estrellas latinas en la Met Gala",
+  "categoria": "entretenimiento",
+  "estilo": "realista",
+  "titulo": "El derroche de estilo de las estrellas latinas en la Met Gala",
+  "archivo": "salida/2026-12-22/entretenimiento/el-derroche-de-estilo-de-las-estrellas-latinas-en-la-met-gal #280.mp4",
+  "automatico": true,
+  "nota": 48.0,
+  "drive": "2026-12-22/entretenimiento/el-derroche-de-estilo-de-las-estrellas-latinas-en-la-met-gal #280.mp4",
+  "hashtags": [
+   "#MetGala",
+   "#ModaLatina",
+   "#Estilo",
+   "#AlfombraRoja",
+   "#Famosos Latinos",
+   "#MetGala2026"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Easy Lemon» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre cómo las estrellas latinas deslumbraron con su estilo único en la Met Gala. ¡No te pierdas los detalles de sus atuendos!",
+  "musica": "Easy Lemon.mp3",
+  "edicion": "celeste",
+  "calidad": [],
+  "arranque": "La moda cambia este año."
  }
 ]
