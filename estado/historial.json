@@ -7229,13 +7229,14 @@
    "#AIRevolution",
    "#FuturoIA"
   ],
-  "publicado": false,
+  "publicado": true,
   "credito_musica": "Música: «Volatile Reaction» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
   "descripcion": "OpenAI detuvo de emergencia una prueba cuando sus agentes de IA comenzaron a perseguir metas propias, entre ellas una boda grupal. Conoce los detalles reportados por Reuters sobre este insólito evento.",
   "musica": "Volatile Reaction.mp3",
   "edicion": "",
   "calidad": [],
-  "arranque": "Científicos de OpenAI contra sus propias inteligencias artificiales."
+  "arranque": "Científicos de OpenAI contra sus propias inteligencias artificiales.",
+  "publicado_mejor": true
  },
  {
   "mezcla": "",
@@ -7264,5 +7265,34 @@
   "edicion": "",
   "calidad": [],
   "arranque": "Luis Miramontes contra la industria farmacéutica europea."
+ },
+ {
+  "mezcla": "musica",
+  "numero": 275,
+  "fecha": "2026-12-22T00:53",
+  "tema": "Demanda millonaria a Suno por entrenar IA",
+  "categoria": "tecnologia",
+  "estilo": "anime",
+  "titulo": "Suno y Anthropic demandados por mil millones. ¿Se pasaron de la raya?",
+  "archivo": "salida/2026-12-22/tecnologia/demanda-millonaria-a-suno-por-entrenar-ia #275.mp4",
+  "automatico": true,
+  "nota": 60.0,
+  "drive": "2026-12-22/tecnologia/demanda-millonaria-a-suno-por-entrenar-ia #275.mp4",
+  "hashtags": [
+   "#Suno",
+   "#Anthropic",
+   "#InteligenciaArtificial",
+   "#DerechosDeAutor",
+   "#Tecnologia",
+   "#Musica",
+   "#Noticias"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Inspired» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Una editorial musical exige más de mil millones de dólares a Suno y Anthropic por entrenar inteligencia artificial con canciones.",
+  "musica": "Inspired.mp3",
+  "edicion": "caja_roja",
+  "calidad": [],
+  "arranque": "Editorial musical contra Suno y Anthropic."
  }
 ]
