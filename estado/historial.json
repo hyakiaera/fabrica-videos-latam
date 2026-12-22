@@ -7236,5 +7236,33 @@
   "edicion": "",
   "calidad": [],
   "arranque": "Científicos de OpenAI contra sus propias inteligencias artificiales."
+ },
+ {
+  "mezcla": "",
+  "numero": 275,
+  "fecha": "2026-12-22T00:40",
+  "tema": "El joven mexicano de 26 años que cambió la historia del mundo al sintetizar la píldora anticonceptiva",
+  "categoria": "documental",
+  "estilo": "noticiero",
+  "titulo": "El joven mexicano de 26 años que cambió la historia del mundo",
+  "archivo": "salida/videos horizontales/2026-12-21/el-joven-mexicano-de-26-anos-que-cambio-la-historia-del-mund #275.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "videos horizontales/2026-12-21/el-joven-mexicano-de-26-anos-que-cambio-la-historia-del-mund #275.mp4",
+  "hashtags": [
+   "#LuisMiramontes",
+   "#UNAM",
+   "#CienciaMexicana",
+   "#PildoraAnticonceptiva",
+   "#HistoriaDeLaCiencia",
+   "#OrgulloMexicano"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Monkeys Spinning Monkeys» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "A los 26 años, el químico mexicano Luis Miramontes logró en la UNAM la síntesis que hizo posible la píldora anticonceptiva oral. Conoce la historia del invento científico que transformó a más de 100 millones de mujeres en todo el planeta.",
+  "musica": "Monkeys Spinning Monkeys-30lufs.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "Luis Miramontes contra la industria farmacéutica europea."
  }
 ]
