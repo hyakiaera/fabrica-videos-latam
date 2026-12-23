@@ -7487,13 +7487,14 @@
    "#dinero",
    "#fakebanknotes"
   ],
-  "publicado": false,
+  "publicado": true,
   "credito_musica": "Música: «Hitman» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
   "descripcion": "Aprende los pasos clave para identificar billetes falsos usando la prueba del tacto, la marca de agua y los giros de seguridad.",
   "musica": "Hitman.mp3",
   "edicion": "",
   "calidad": [],
-  "arranque": "Si tocas un billete y se siente extraño, esto te importa."
+  "arranque": "Si tocas un billete y se siente extraño, esto te importa.",
+  "publicado_mejor": true
  },
  {
   "mezcla": "anuncio",
@@ -7551,5 +7552,33 @@
   "edicion": "verde_neon",
   "calidad": [],
   "arranque": "A los 96 años se despide una leyenda del cine."
+ },
+ {
+  "mezcla": "entretenimiento",
+  "numero": 285,
+  "fecha": "2026-12-23T11:50",
+  "tema": "Rey Mysterio define su historia en una jaula de acero en la AAA",
+  "categoria": "deportes",
+  "estilo": "cinematografico",
+  "titulo": "El desenlace de Rey Mysterio en la AAA: ¡todo termina en una jaula!",
+  "archivo": "salida/2026-12-23/deportes/rey-mysterio-define-su-historia-en-una-jaula-de-acero-en-la- #285.mp4",
+  "automatico": true,
+  "nota": 76.0,
+  "drive": "2026-12-23/deportes/rey-mysterio-define-su-historia-en-una-jaula-de-acero-en-la- #285.mp4",
+  "hashtags": [
+   "#ReyMysterio",
+   "#LuchaLibreAAA",
+   "#LuchaLibre",
+   "#SteelCage",
+   "#Wrestling",
+   "#Deportes"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Thinking Music» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "La rivalidad de Rey Mysterio en la AAA llega a su punto culminante. Descubre cómo se definirá esta intensa historia de lucha libre dentro de una jaula de acero.",
+  "musica": "Thinking Music.mp3",
+  "edicion": "poppins_caja",
+  "calidad": [],
+  "arranque": "Antes era pura rivalidad en AAA."
  }
 ]
