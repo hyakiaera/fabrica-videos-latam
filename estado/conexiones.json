@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-23 22:32 UTC",
+ "fecha": "2026-12-23 23:22 UTC",
  "conexiones": {
   "viralfinder": {
    "color": "verde",
@@ -27,15 +27,15 @@
   },
   "pub_youtube_desvergue": {
    "color": "rojo",
-   "texto": "YouTube (desvergue): respuesta rara de tu API (HTTP 413)"
+   "texto": "YouTube (desvergue): La cuenta no está conectada o no tiene credenciales disponibles."
   },
   "pub_facebook_desvergue": {
-   "color": "rojo",
-   "texto": "Facebook (desvergue): respuesta rara de tu API (HTTP 413)"
+   "color": "verde",
+   "texto": "Facebook (desvergue): publicó bien"
   },
   "pub_instagram_desvergue": {
-   "color": "verde",
-   "texto": "Instagram (desvergue): publicó bien"
+   "color": "rojo",
+   "texto": "Instagram (desvergue): respuesta rara de tu API (HTTP 502)"
   },
   "pub_x_threads_desvergue": {
    "color": "rojo",

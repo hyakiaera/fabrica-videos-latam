@@ -7637,5 +7637,33 @@
   "edicion": "",
   "calidad": [],
   "arranque": "Mil novecientos treinta."
+ },
+ {
+  "mezcla": "entretenimiento",
+  "numero": 288,
+  "fecha": "2026-12-23T23:17",
+  "tema": "Famosos latinos que fueron deportistas antes de ser estrellas",
+  "categoria": "entretenimiento",
+  "estilo": "caricatura",
+  "titulo": "Famosos latinos que casi son deportistas profesionales",
+  "archivo": "salida/2026-12-23/entretenimiento/famosos-latinos-que-fueron-deportistas-antes-de-ser-estrella #288.mp4",
+  "automatico": true,
+  "nota": 73.3,
+  "drive": "2026-12-23/entretenimiento/famosos-latinos-que-fueron-deportistas-antes-de-ser-estrella #288.mp4",
+  "hashtags": [
+   "#FamososLatinos",
+   "#CuriosidadesDeportivas",
+   "#Entretenimiento",
+   "#HistoriasInspiradoras",
+   "#DeportistasYGemas",
+   "#LatinCelebrities"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Wallpaper» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Muchos artistas latinos soñaban con triunfar en el deporte profesional antes de alcanzar la fama en los escenarios. Descubre cómo el destino cambió sus vidas por completo. ¡Sigue el canal para más curiosidades!",
+  "musica": "Wallpaper.mp3",
+  "edicion": "grande_centro",
+  "calidad": [],
+  "arranque": "Ganar un trofeo soñado cuesta tanto como llenar diez estadios seguidos."
  }
 ]
