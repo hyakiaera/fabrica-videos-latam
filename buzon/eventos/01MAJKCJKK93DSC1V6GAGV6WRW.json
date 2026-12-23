@@ -1,0 +1,1 @@
+{"id": "01MAJKCJKK93DSC1V6GAGV6WRW", "tipo": "error.ocurrido", "origen": "fabrica-videos", "fecha": "2026-12-23T23:22:08.371497+00:00", "datos": {"mensaje": "Publicar falló: 429 Client Error: Too Many Requests for url: https://api.upload-post.com/api/upload", "que_hacia": "corrida de la fábrica"}, "instancia": "github"}
