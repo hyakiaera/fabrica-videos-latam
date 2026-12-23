@@ -7521,6 +7521,35 @@
   "musica": "curioso-28lufs.mp3",
   "edicion": "caja_roja",
   "calidad": [],
-  "arranque": "El 100 por ciento de las familias en Houston busca el mejor confort."
+  "arranque": "El 100 por ciento de las familias en Houston busca el mejor confort.",
+  "publicado_mejor": null
+ },
+ {
+  "mezcla": "general",
+  "numero": 284,
+  "fecha": "2026-12-23T02:31",
+  "tema": "El adiós a Clint Eastwood, la leyenda de Hollywood",
+  "categoria": "entretenimiento",
+  "estilo": "comic",
+  "titulo": "¿Sabías que Clint Eastwood marcó seis décadas de cine antes de su adiós?",
+  "archivo": "salida/2026-12-23/entretenimiento/el-adios-a-clint-eastwood-la-leyenda-de-hollywood #284.mp4",
+  "automatico": true,
+  "nota": 72.0,
+  "drive": "2026-12-23/entretenimiento/el-adios-a-clint-eastwood-la-leyenda-de-hollywood #284.mp4",
+  "hashtags": [
+   "#ClintEastwood",
+   "#Hollywood",
+   "#Cine",
+   "#Peliculas",
+   "#Noticias",
+   "#Entretenimiento"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Sneaky Snitch» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Repasamos el legado de Clint Eastwood, la leyenda de Hollywood que marcó seis décadas de cine y nos dejó a los 96 años.",
+  "musica": "Sneaky Snitch.mp3",
+  "edicion": "verde_neon",
+  "calidad": [],
+  "arranque": "A los 96 años se despide una leyenda del cine."
  }
 ]
