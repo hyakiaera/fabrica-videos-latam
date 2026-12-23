@@ -7494,5 +7494,33 @@
   "edicion": "",
   "calidad": [],
   "arranque": "Si tocas un billete y se siente extraño, esto te importa."
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 283,
+  "fecha": "2026-12-23T00:21",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡Houston, dale confort a tu familia! Llegó mercancía nueva en salas y colchones, y tenemos recámaras y comedores usados como nuevos: ven a ver precios que no vas a creer y aparta el tuyo hoy.",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¡Houston, dale confort a tu familia hoy mismo con precios increíbles!",
+  "archivo": "salida/anuncios muebleria/2026-12-23/anuncio-muebleria-resale-furniture-houston-dale-confort-a-tu #283.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-12-23/anuncio-muebleria-resale-furniture-houston-dale-confort-a-tu #283.mp4",
+  "hashtags": [
+   "#MuebleriaHouston",
+   "#ResaleFurniture",
+   "#SalasYColchones",
+   "#MueblesUsadosComoNuevos",
+   "#HoustonTx",
+   "#ConfortFamiliar"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Hiding Your Reality» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Renueva tu hogar en Houston con muebles nuevos y usados como nuevos. ¡Ven hoy a Mueblería Resale Furniture y aparta el tuyo!",
+  "musica": "curioso-28lufs.mp3",
+  "edicion": "caja_roja",
+  "calidad": [],
+  "arranque": "El 100 por ciento de las familias en Houston busca el mejor confort."
  }
 ]
