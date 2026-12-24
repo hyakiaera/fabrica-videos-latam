@@ -7665,5 +7665,33 @@
   "edicion": "grande_centro",
   "calidad": [],
   "arranque": "Ganar un trofeo soñado cuesta tanto como llenar diez estadios seguidos."
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 289,
+  "fecha": "2026-12-24T00:15",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡Houston, renueva tu hogar con estilo! Llegó mercancía nueva en recámaras y salas, junto a comedores y colchones usados como nuevos: ven a ver precios que no vas a creer y aparta el tuyo hoy.",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¡Houston! Muebles nuevos y usados como nuevos para renovar tu hogar",
+  "archivo": "salida/anuncios muebleria/2026-12-23/anuncio-muebleria-resale-furniture-houston-renueva-tu-hogar- #289.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-12-23/anuncio-muebleria-resale-furniture-houston-renueva-tu-hogar- #289.mp4",
+  "hashtags": [
+   "#MuebleriaHouston",
+   "#ResaleFurniture",
+   "#MueblesNuevos",
+   "#MueblesUsados",
+   "#HoustonTexas",
+   "#RenuevaTuHogar"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Fluffing a Duck» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Renueva tu hogar en Houston con estilo. Recámaras, salas, comedores y colchones nuevos y usados. ¡Ven hoy mismo a Mueblería (Resale Furniture )!",
+  "musica": "Fluffing a Duck-28lufs.mp3",
+  "edicion": "verde_neon",
+  "calidad": [],
+  "arranque": "Cuatro opciones para tu casa."
  }
 ]
