@@ -7811,5 +7811,34 @@
   "edicion": "verde_neon",
   "calidad": [],
   "arranque": "¿Qué harías si encuentras un fósil gigante enterrado en la arena?"
+ },
+ {
+  "mezcla": "",
+  "numero": 294,
+  "fecha": "2026-12-24T17:56",
+  "tema": "¡Feliz Navidad! Mensaje Navideño y Buenos Deseos",
+  "categoria": "general",
+  "estilo": "3d",
+  "titulo": "El mensaje de Navidad que todos necesitan escuchar hoy",
+  "archivo": "salida/2026-12-24/general/feliz-navidad-mensaje-navideno-y-buenos-deseos #294.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "2026-12-24/general/feliz-navidad-mensaje-navideno-y-buenos-deseos #294.mp4",
+  "hashtags": [
+   "#FelizNavidad",
+   "#Nochebuena",
+   "#MensajeNavideño",
+   "#AmorYFe",
+   "#NavidadEnFamilia",
+   "#ChristmasVibes",
+   "#PazYEsperanza"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Volatile Reaction» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Un mensaje especial lleno de fe, amor y buenos deseos para celebrar esta Nochebuena en familia. Descubre el verdadero sentido de estas fiestas y compártelo con tus seres queridos.",
+  "musica": "Volatile Reaction.mp3",
+  "edicion": "anton_amarillo",
+  "calidad": [],
+  "arranque": "Diciembre termina pronto."
  }
 ]
