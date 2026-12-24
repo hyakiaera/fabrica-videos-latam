@@ -7658,13 +7658,14 @@
    "#DeportistasYGemas",
    "#LatinCelebrities"
   ],
-  "publicado": false,
+  "publicado": true,
   "credito_musica": "Música: «Wallpaper» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
   "descripcion": "Muchos artistas latinos soñaban con triunfar en el deporte profesional antes de alcanzar la fama en los escenarios. Descubre cómo el destino cambió sus vidas por completo. ¡Sigue el canal para más curiosidades!",
   "musica": "Wallpaper.mp3",
   "edicion": "grande_centro",
   "calidad": [],
-  "arranque": "Ganar un trofeo soñado cuesta tanto como llenar diez estadios seguidos."
+  "arranque": "Ganar un trofeo soñado cuesta tanto como llenar diez estadios seguidos.",
+  "publicado_mejor": true
  },
  {
   "mezcla": "anuncio",
@@ -7899,5 +7900,34 @@
   "edicion": "amarillo",
   "calidad": [],
   "arranque": "Tres datos del programa chileno que marcó la televisión."
+ },
+ {
+  "mezcla": "general",
+  "numero": 297,
+  "fecha": "2026-12-24T23:10",
+  "tema": "El Colo Barco será papá por segunda vez",
+  "categoria": "entretenimiento",
+  "estilo": "caricatura",
+  "titulo": "El Colo Barco será papá por segunda vez con Yaz Jáureguy",
+  "archivo": "salida/2026-12-24/entretenimiento/el-colo-barco-sera-papa-por-segunda-vez #297.mp4",
+  "automatico": true,
+  "nota": 63.3,
+  "drive": "2026-12-24/entretenimiento/el-colo-barco-sera-papa-por-segunda-vez #297.mp4",
+  "hashtags": [
+   "#ColoBarco",
+   "#YazJaureguy",
+   "#Entretenimiento",
+   "#Famosos",
+   "#Noticias",
+   "#Celebridades",
+   "#Baby"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Carefree» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "El jugador Valentín Colo Barco y Yaz Jáureguy anunciaron que esperan su segundo hijo. Entérate de todos los detalles.",
+  "musica": "Carefree.mp3",
+  "edicion": "caja_roja",
+  "calidad": [],
+  "arranque": "El Colo Barco y Yaz Jáureguy esperan su segundo hijo."
  }
 ]

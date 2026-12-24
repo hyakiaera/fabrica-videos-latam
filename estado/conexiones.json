@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-24 22:26 UTC",
+ "fecha": "2026-12-24 23:16 UTC",
  "conexiones": {
   "viralfinder": {
    "color": "verde",
@@ -22,16 +22,16 @@
    "texto": "Google Drive: conectado"
   },
   "cerebro": {
-   "color": "verde",
-   "texto": "Conectada al cerebro por el buzón de GitHub (el cerebro lo revisa cada 2 minutos)"
+   "color": "rojo",
+   "texto": "El cerebro no responde (la herramienta sigue trabajando)"
   },
   "pub_youtube_desvergue": {
    "color": "rojo",
-   "texto": "YouTube (desvergue): respuesta rara de tu API (HTTP 413)"
+   "texto": "YouTube (desvergue): La cuenta no está conectada o no tiene credenciales disponibles."
   },
   "pub_facebook_desvergue": {
-   "color": "rojo",
-   "texto": "Facebook (desvergue): respuesta rara de tu API (HTTP 413)"
+   "color": "verde",
+   "texto": "Facebook (desvergue): publicó bien"
   },
   "pub_instagram_desvergue": {
    "color": "verde",
@@ -42,8 +42,8 @@
    "texto": "X (Upload-Post) (desvergue): se acabaron las 10 publicaciones gratis del mes"
   },
   "pub_youtube_notengorespuestas": {
-   "color": "rojo",
-   "texto": "YouTube 2º canal (notengorespuestas): máximo del día"
+   "color": "verde",
+   "texto": "YouTube 2º canal (notengorespuestas): publicó bien"
   },
   "pub_facebook_muebleria": {
    "color": "verde",
