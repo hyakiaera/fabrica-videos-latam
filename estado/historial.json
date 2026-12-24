@@ -7869,5 +7869,35 @@
   "edicion": "clasico",
   "calidad": [],
   "arranque": "Antes costaba noventa y nueve dólares."
+ },
+ {
+  "mezcla": "",
+  "numero": 296,
+  "fecha": "2026-12-24T22:26",
+  "tema": "El día que un ladrón chileno se robó el estadio entero de su propio equipo",
+  "categoria": "documental",
+  "estilo": "realista",
+  "titulo": "¿Robarse un estadio entero? La increíble historia de Cachureos",
+  "archivo": "salida/videos horizontales/2026-12-24/el-dia-que-un-ladron-chileno-se-robo-el-estadio-entero-de-su #296.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "videos horizontales/2026-12-24/el-dia-que-un-ladron-chileno-se-robo-el-estadio-entero-de-su #296.mp4",
+  "hashtags": [
+   "#Cachureos",
+   "#Chile",
+   "#Televisora",
+   "#Infantil",
+   "#TVN",
+   "#Canal13",
+   "#Historia",
+   "#Television"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Monkeys Spinning Monkeys» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre la historia del proyecto infantil chileno Cachureos y su icónico animador Marcelo Hernández.",
+  "musica": "Monkeys Spinning Monkeys-30lufs.mp3",
+  "edicion": "amarillo",
+  "calidad": [],
+  "arranque": "Tres datos del programa chileno que marcó la televisión."
  }
 ]
