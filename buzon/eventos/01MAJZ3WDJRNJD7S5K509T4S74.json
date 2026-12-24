@@ -1,1 +1,0 @@
-{"id": "01MAJZ3WDJRNJD7S5K509T4S74", "tipo": "error.ocurrido", "origen": "fabrica-videos", "fecha": "2026-12-24T02:47:06.419085+00:00", "datos": {"mensaje": "ViralFinder: no se publicó (Una o más redes fallaron. Consulta results; las redes exitosas no se repetirán.)", "que_hacia": "corrida de la fábrica"}, "instancia": "github"}
