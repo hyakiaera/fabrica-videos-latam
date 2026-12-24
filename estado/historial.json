@@ -7839,6 +7839,35 @@
   "musica": "Volatile Reaction.mp3",
   "edicion": "anton_amarillo",
   "calidad": [],
-  "arranque": "Diciembre termina pronto."
+  "arranque": "Diciembre termina pronto.",
+  "publicado_mejor": null
+ },
+ {
+  "mezcla": "musica",
+  "numero": 295,
+  "fecha": "2026-12-24T19:54",
+  "tema": "Universal Audio regala plugin de afinación vocal de 99 dólares",
+  "categoria": "tecnologia",
+  "estilo": "anime",
+  "titulo": "¡Universal Audio regala plugin de 99 dólares por tiempo limitado!",
+  "archivo": "salida/2026-12-24/tecnologia/universal-audio-regala-plugin-de-afinacion-vocal-de-99-dolar #295.mp4",
+  "automatico": true,
+  "nota": 72.0,
+  "drive": "2026-12-24/tecnologia/universal-audio-regala-plugin-de-afinacion-vocal-de-99-dolar #295.mp4",
+  "hashtags": [
+   "#UniversalAudio",
+   "#MusicProduction",
+   "#PluginsGratis",
+   "#AudioTech",
+   "#XferSerum",
+   "#ProduccionMusical"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Investigations» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Universal Audio está regalando su famoso plugin de afinación vocal de 99 dólares hasta Año Nuevo. Además, Xfer Records relanza Shrub de forma gratuita.",
+  "musica": "Investigations.mp3",
+  "edicion": "clasico",
+  "calidad": [],
+  "arranque": "Antes costaba noventa y nueve dólares."
  }
 ]
