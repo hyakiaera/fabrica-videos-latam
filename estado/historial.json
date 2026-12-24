@@ -7692,6 +7692,36 @@
   "musica": "Fluffing a Duck-28lufs.mp3",
   "edicion": "verde_neon",
   "calidad": [],
-  "arranque": "Cuatro opciones para tu casa."
+  "arranque": "Cuatro opciones para tu casa.",
+  "publicado_mejor": null
+ },
+ {
+  "mezcla": "curiosidades",
+  "numero": 290,
+  "fecha": "2026-12-24T02:45",
+  "tema": "Cómo detectar cámaras ocultas en un Airbnb con la cámara de tu celular",
+  "categoria": "curiosidades",
+  "estilo": "explicativo",
+  "titulo": "¡Encuentra cámaras ocultas en Airbnb por 7 dólares!",
+  "archivo": "salida/2026-12-24/curiosidades/como-detectar-camaras-ocultas-en-un-airbnb-con-la-camara-de- #290.mp4",
+  "automatico": true,
+  "nota": 92.0,
+  "drive": "2026-12-24/curiosidades/como-detectar-camaras-ocultas-en-un-airbnb-con-la-camara-de- #290.mp4",
+  "hashtags": [
+   "#airbnb",
+   "#seguridad",
+   "#viajes",
+   "#tecnologia",
+   "#curiosidades",
+   "#travel"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Inspired» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre cómo detectar cámaras ocultas en tu Airbnb o hotel usando tu celular o un accesorio económico en segundos.",
+  "musica": "Inspired.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "El 70% de los viajeros ignora este peligro en su Airbnb.",
+  "publicado_mejor": true
  }
 ]

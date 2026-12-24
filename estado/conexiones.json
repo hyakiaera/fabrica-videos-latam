@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-24 00:15 UTC",
+ "fecha": "2026-12-24 02:49 UTC",
  "conexiones": {
   "viralfinder": {
    "color": "verde",
@@ -34,16 +34,16 @@
    "texto": "Facebook (desvergue): publicó bien"
   },
   "pub_instagram_desvergue": {
-   "color": "rojo",
-   "texto": "Instagram (desvergue): respuesta rara de tu API (HTTP 502)"
+   "color": "verde",
+   "texto": "Instagram (desvergue): publicó bien"
   },
   "pub_x_threads_desvergue": {
    "color": "rojo",
    "texto": "X (Upload-Post) (desvergue): se acabaron las 10 publicaciones gratis del mes"
   },
   "pub_youtube_notengorespuestas": {
-   "color": "verde",
-   "texto": "YouTube 2º canal (notengorespuestas): publicó bien"
+   "color": "rojo",
+   "texto": "YouTube 2º canal (notengorespuestas): máximo del día"
   },
   "pub_facebook_muebleria": {
    "color": "verde",
