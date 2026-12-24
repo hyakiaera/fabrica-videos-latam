@@ -7752,5 +7752,63 @@
   "edicion": "",
   "calidad": [],
   "arranque": "Deja de pensar que la Guerra Fría fue solo una guerra de espías."
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 292,
+  "fecha": "2026-12-24T11:58",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡Houston, consiente a tu familia con lo mejor! Llegó mercancía nueva en colchones, además de salas, recámaras y comedores usados como nuevos: precios que no vas a creer, ¡ven a verlos y aparta el tuyo hoy!",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¡Houston, consiente a tu familia hoy con lo mejor en Mueblería!",
+  "archivo": "salida/anuncios muebleria/2026-12-24/anuncio-muebleria-resale-furniture-houston-consiente-a-tu-fa #292.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-12-24/anuncio-muebleria-resale-furniture-houston-consiente-a-tu-fa #292.mp4",
+  "hashtags": [
+   "#muebleria",
+   "#houston",
+   "#colchones",
+   "#salas",
+   "#ofertas",
+   "#resalefurniture",
+   "#muebles"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Carefree» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre mercancía nueva y muebles usados como nuevos en Houston. Ven a Mueblería hoy mismo.",
+  "musica": "Carefree-28lufs.mp3",
+  "edicion": "amarillo",
+  "calidad": [],
+  "arranque": "Si buscas renovar tu hogar en Houston, esto te importa de verdad."
+ },
+ {
+  "mezcla": "general",
+  "numero": 293,
+  "fecha": "2026-12-24T12:13",
+  "tema": "Niña halla un diente de mamut prehistórico",
+  "categoria": "ciencia",
+  "estilo": "3d",
+  "titulo": "¡Casi lo tira al mar! Hallan diente de mamut",
+  "archivo": "salida/2026-12-24/ciencia/nina-halla-un-diente-de-mamut-prehistorico #293.mp4",
+  "automatico": true,
+  "nota": 72.0,
+  "drive": "2026-12-24/ciencia/nina-halla-un-diente-de-mamut-prehistorico #293.mp4",
+  "hashtags": [
+   "#mamut",
+   "#descubrimiento",
+   "#ciencia",
+   "#paleontologia",
+   "#curiosidades",
+   "#mammoth",
+   "#fossils"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Hyperfun» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Una niña encontró un diente que pertenecería a un mamut prehistórico y que casi termina en el mar. ¡Descubre los detalles de esta increíble historia!",
+  "musica": "Hyperfun.mp3",
+  "edicion": "verde_neon",
+  "calidad": [],
+  "arranque": "¿Qué harías si encuentras un fósil gigante enterrado en la arena?"
  }
 ]
