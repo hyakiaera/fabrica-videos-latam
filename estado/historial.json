@@ -7988,5 +7988,63 @@
   "calidad": [],
   "arranque": "¿pagarías casi cincuenta mil dólares por un activo que cambia de precio cada segundo?",
   "publicado_mejor": true
+ },
+ {
+  "mezcla": "",
+  "numero": 300,
+  "fecha": "2026-12-25T11:55",
+  "tema": "El poder global de la música latina",
+  "categoria": "entretenimiento",
+  "estilo": "caricatura",
+  "titulo": "Un millón de televidentes y arrasó en Miami. ¿Tú viste los Billboard?",
+  "archivo": "salida/2026-12-25/entretenimiento/el-poder-global-de-la-musica-latina #300.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "2026-12-25/entretenimiento/el-poder-global-de-la-musica-latina #300.mp4",
+  "hashtags": [
+   "#MusicaLatina",
+   "#PremiosBillboard",
+   "#Rosalia",
+   "#BadBunny",
+   "#KarolG",
+   "#Miami",
+   "#Billboard2026"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Wallpaper» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Los Premios Billboard de la Música Latina 2026 arrasaron en audiencia y redes. Entérate de quiénes fueron los grandes ganadores de la noche.",
+  "musica": "Wallpaper.mp3",
+  "edicion": "anton_amarillo",
+  "calidad": [],
+  "arranque": "Un millón de personas pegadas a la tele."
+ },
+ {
+  "mezcla": "curiosidades",
+  "numero": 301,
+  "fecha": "2026-12-25T12:16",
+  "tema": "Cómo identificar aguacates perfectamente maduros en la tienda con un sencillo truco",
+  "categoria": "curiosidades",
+  "estilo": "acuarela",
+  "titulo": "El truco definitivo para elegir el aguacate perfecto en el súper",
+  "archivo": "salida/2026-12-25/curiosidades/como-identificar-aguacates-perfectamente-maduros-en-la-tiend #301.mp4",
+  "automatico": true,
+  "nota": 82.0,
+  "drive": "2026-12-25/curiosidades/como-identificar-aguacates-perfectamente-maduros-en-la-tiend #301.mp4",
+  "hashtags": [
+   "#aguacate",
+   "#trucosdecocina",
+   "#guacamole",
+   "#curiosidades",
+   "#cocinamexicana",
+   "#avocado",
+   "#tipsdecocina"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Hitman» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Aprende el truco de chef para saber si un aguacate está listo con solo mirar su rabito. Además, el secreto de las abuelitas mexicanas para lograr el guacamole ideal. ¡No vuelvas a tirar tu dinero en el supermercado!",
+  "musica": "Hitman.mp3",
+  "edicion": "grande_centro",
+  "calidad": [],
+  "arranque": "Terminó con el guacamole perfecto sin aplastarlo."
  }
 ]
