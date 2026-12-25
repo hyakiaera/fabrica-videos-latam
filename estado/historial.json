@@ -7958,5 +7958,35 @@
   "calidad": [],
   "arranque": "Deja de gastar una fortuna amueblando tu casa en Houston.",
   "publicado_mejor": null
+ },
+ {
+  "mezcla": "finanzas",
+  "numero": 299,
+  "fecha": "2026-12-25T02:46",
+  "tema": "Bitcoin roza los $50,000 y sacude el mercado global",
+  "categoria": "economia",
+  "estilo": "explicativo",
+  "titulo": "Bitcoin roza los 50.000 dólares: ¿podrá mantener esta brutal subida?",
+  "archivo": "salida/2026-12-25/economia/bitcoin-roza-los-50-000-y-sacude-el-mercado-global #299.mp4",
+  "automatico": true,
+  "nota": 72.4,
+  "drive": "2026-12-25/economia/bitcoin-roza-los-50-000-y-sacude-el-mercado-global #299.mp4",
+  "hashtags": [
+   "#Bitcoin",
+   "#Criptomonedas",
+   "#Finanzas",
+   "#Economia",
+   "#MercadoGlobal",
+   "#Crypto",
+   "#Inversion"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Inspired» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Bitcoin roza los 50.000 dólares tras un repunte de 4.000 dólares y sacude el mercado global antes de un vencimiento clave. ¿Superará la barrera?",
+  "musica": "Inspired.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "¿pagarías casi cincuenta mil dólares por un activo que cambia de precio cada segundo?",
+  "publicado_mejor": true
  }
 ]
