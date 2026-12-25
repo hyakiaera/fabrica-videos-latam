@@ -7929,5 +7929,33 @@
   "edicion": "caja_roja",
   "calidad": [],
   "arranque": "El Colo Barco y Yaz Jáureguy esperan su segundo hijo."
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 298,
+  "fecha": "2026-12-25T00:10",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡Ahorra en grande amueblando todo tu hogar en Houston! Llegó mercancía nueva en salas y recámaras, además de comedores y colchones usados como nuevos: tenemos precios que no vas a creer, ¡ven a verlos hoy y aparta el tuyo!",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¡Ahorra en grande amueblando tu casa en Houston!",
+  "archivo": "salida/anuncios muebleria/2026-12-24/anuncio-muebleria-resale-furniture-ahorra-en-grande-amueblan #298.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-12-24/anuncio-muebleria-resale-furniture-ahorra-en-grande-amueblan #298.mp4",
+  "hashtags": [
+   "#HoustonFurniture",
+   "#MueblesHouston",
+   "#ResaleFurniture",
+   "#AhorroHogar",
+   "#HoustonTx",
+   "#OfertasHouston"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Monkeys Spinning Monkeys» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "¡Amuebla todo tu hogar en Houston al mejor precio! Salas, recámaras nuevas, comedores y colchones como nuevos en Mueblería Resale Furniture. ¡Visítanos hoy mismo!",
+  "musica": "Monkeys Spinning Monkeys-28lufs.mp3",
+  "edicion": "celeste",
+  "calidad": [],
+  "arranque": "Deja de gastar una fortuna amueblando tu casa en Houston."
  }
 ]
