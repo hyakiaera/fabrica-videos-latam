@@ -8016,7 +8016,8 @@
   "musica": "Wallpaper.mp3",
   "edicion": "anton_amarillo",
   "calidad": [],
-  "arranque": "Un millón de personas pegadas a la tele."
+  "arranque": "Un millón de personas pegadas a la tele.",
+  "publicado_mejor": null
  },
  {
   "mezcla": "curiosidades",
@@ -8046,5 +8047,35 @@
   "edicion": "grande_centro",
   "calidad": [],
   "arranque": "Terminó con el guacamole perfecto sin aplastarlo."
+ },
+ {
+  "mezcla": "",
+  "numero": 302,
+  "fecha": "2026-12-25T15:34",
+  "tema": "El día que un meteorito cayó sobre una alberca en Colombia y mató a una vaca",
+  "categoria": "documental",
+  "estilo": "realista",
+  "titulo": "El día que un meteorito cayó en una alberca y mató a una vaca",
+  "archivo": "salida/videos horizontales/2026-12-25/el-dia-que-un-meteorito-cayo-sobre-una-alberca-en-colombia-y #302.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "videos horizontales/2026-12-25/el-dia-que-un-meteorito-cayo-sobre-una-alberca-en-colombia-y #302.mp4",
+  "hashtags": [
+   "#meteorito",
+   "#colombia",
+   "#espacio",
+   "#curiosidades",
+   "#meteorite",
+   "#colombian",
+   "#science",
+   "#news"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Long Note Two» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre la historia real y sorprendente del día en que un meteorito cayó directamente sobre una alberca en Colombia con un final inesperado.",
+  "musica": "Long Note Two-30lufs.mp3",
+  "edicion": "amarillo",
+  "calidad": [],
+  "arranque": "El espacio cambia el paisaje sin avisar."
  }
 ]
