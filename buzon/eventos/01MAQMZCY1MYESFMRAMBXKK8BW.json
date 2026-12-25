@@ -1,1 +1,0 @@
-{"id": "01MAQMZCY1MYESFMRAMBXKK8BW", "tipo": "error.ocurrido", "origen": "fabrica-videos", "fecha": "2026-12-25T22:26:05.889604+00:00", "datos": {"mensaje": "Avatar: no se pudo (Kaggle no pudo hacer el avatar (¿no se ve tu cara en los pedazos?)); el video sale sin avatar", "que_hacia": "corrida de la fábrica"}, "instancia": "github"}
