@@ -8193,5 +8193,33 @@
   "edicion": "",
   "calidad": [],
   "arranque": "Nochebuena en familia y un detalle que enloqueció a los hinchas."
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 307,
+  "fecha": "2026-12-25T23:56",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡Houston, transforma tus espacios hoy mismo! Llegó mercancía nueva en recámaras y comedores, y tenemos salas y colchones usados como nuevos: ven a ver precios que no vas a creer y aparta el tuyo.",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¡Transforma tus espacios hoy mismo en Houston!",
+  "archivo": "salida/anuncios muebleria/2026-12-25/anuncio-muebleria-resale-furniture-houston-transforma-tus-es #307.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-12-25/anuncio-muebleria-resale-furniture-houston-transforma-tus-es #307.mp4",
+  "hashtags": [
+   "#MueblesHouston",
+   "#ResaleFurniture",
+   "#RecamarasHouston",
+   "#ComedoresHouston",
+   "#MuebleriaHouston",
+   "#OfertasHouston"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Hitman» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Llegó mercancía nueva en recámaras y comedores, y salas y colchones usados como nuevos en Houston. ¡Ven a Mueblería (Resale Furniture) y aparta el tuyo!",
+  "musica": "Hitman-28lufs.mp3",
+  "edicion": "anton_amarillo",
+  "calidad": [],
+  "arranque": "Antes tu casa se veía igual."
  }
 ]
