@@ -8128,13 +8128,14 @@
    "#Crypto",
    "#Inversion"
   ],
-  "publicado": false,
+  "publicado": true,
   "credito_musica": "Música: «Dark Fog» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
   "descripcion": "Descubre cómo Bitcoin rozó los 50,000 dólares tras sufrir millones en liquidaciones y datos clave de inflación. ¡Comenta tu opinión!",
   "musica": "misterio.mp3",
   "edicion": "",
   "calidad": [],
-  "arranque": "¿Sabías que se liquidaron 375 millones de dólares en criptomonedas en cuestión de minutos?"
+  "arranque": "¿Sabías que se liquidaron 375 millones de dólares en criptomonedas en cuestión de minutos?",
+  "publicado_mejor": true
  },
  {
   "mezcla": "",
@@ -8164,5 +8165,33 @@
   "edicion": "grande_centro",
   "calidad": [],
   "arranque": "Deja de buscar imposibles en internet."
+ },
+ {
+  "mezcla": "deportes",
+  "numero": 306,
+  "fecha": "2026-12-25T23:07",
+  "tema": "El detalle de la Selección en la Navidad de los Messi",
+  "categoria": "entretenimiento",
+  "estilo": "noticiero",
+  "titulo": "Navidad de los Messi en Rosario: el detalle de la Selección que emocionó a todos",
+  "archivo": "salida/2026-12-25/entretenimiento/el-detalle-de-la-seleccion-en-la-navidad-de-los-messi #306.mp4",
+  "automatico": true,
+  "nota": 72.0,
+  "drive": "2026-12-25/entretenimiento/el-detalle-de-la-seleccion-en-la-navidad-de-los-messi #306.mp4",
+  "hashtags": [
+   "#Messi",
+   "#AntonelaRoccuzzo",
+   "#SeleccionArgentina",
+   "#Rosario",
+   "#Navidad2024",
+   "#Argentina"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Easy Lemon» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre todos los detalles de la emotiva Navidad que pasaron Lionel Messi y Antonela Roccuzzo en Rosario junto a sus hijos.",
+  "musica": "Easy Lemon.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "Nochebuena en familia y un detalle que enloqueció a los hinchas."
  }
 ]
