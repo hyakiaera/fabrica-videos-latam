@@ -8077,5 +8077,62 @@
   "edicion": "amarillo",
   "calidad": [],
   "arranque": "El espacio cambia el paisaje sin avisar."
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 303,
+  "fecha": "2026-12-25T19:37",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡Houston, renueva cada rincón! Llegó mercancía nueva en comedores, además de salas, recámaras y colchones usados como nuevos: ven a ver precios que no vas a creer y aparta el tuyo hoy.",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¡Renueva tu casa en Houston con muebles como nuevos!",
+  "archivo": "salida/anuncios muebleria/2026-12-25/anuncio-muebleria-resale-furniture-houston-renueva-cada-rinc #303.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-12-25/anuncio-muebleria-resale-furniture-houston-renueva-cada-rinc #303.mp4",
+  "hashtags": [
+   "#MuebleriaHouston",
+   "#ResaleFurniture",
+   "#MueblesUsados",
+   "#MueblesNuevos",
+   "#HoustonTX",
+   "#Comedores",
+   "#Colchones"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Sneaky Snitch» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Llegó mercancía nueva y usada como nueva a Mueblería (Resale Furniture ) en Houston. ¡Ven por tus comedores, salas, recámaras y colchones hoy mismo!",
+  "musica": "Sneaky Snitch-28lufs.mp3",
+  "edicion": "clasico",
+  "calidad": [],
+  "arranque": "Renueva cada rincón de tu hogar en Houston hoy mismo."
+ },
+ {
+  "mezcla": "finanzas",
+  "numero": 304,
+  "fecha": "2026-12-25T19:50",
+  "tema": "Bitcoin se acerca a los $50,000 tras una montaña rusa de liquidaciones y datos de inflación",
+  "categoria": "economia",
+  "estilo": "explicativo",
+  "titulo": "¡Bitcoin roza los $50,000 tras una montaña rusa de liquidaciones!",
+  "archivo": "salida/2026-12-25/economia/bitcoin-se-acerca-a-los-50-000-tras-una-montana-rusa-de-liqu #304.mp4",
+  "automatico": true,
+  "nota": 88.0,
+  "drive": "2026-12-25/economia/bitcoin-se-acerca-a-los-50-000-tras-una-montana-rusa-de-liqu #304.mp4",
+  "hashtags": [
+   "#Bitcoin",
+   "#Criptomonedas",
+   "#Finanzas",
+   "#Economia",
+   "#Crypto",
+   "#Inversion"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Dark Fog» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre cómo Bitcoin rozó los 50,000 dólares tras sufrir millones en liquidaciones y datos clave de inflación. ¡Comenta tu opinión!",
+  "musica": "misterio.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "¿Sabías que se liquidaron 375 millones de dólares en criptomonedas en cuestión de minutos?"
  }
 ]
