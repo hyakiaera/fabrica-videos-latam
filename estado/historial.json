@@ -8392,5 +8392,35 @@
   "edicion": "",
   "calidad": [],
   "arranque": "Nadie te dice que tu recibo puede subir de golpe."
+ },
+ {
+  "mezcla": "",
+  "numero": 314,
+  "fecha": "2026-12-26T22:46",
+  "tema": "El día que un argentino falsificó billetes de dólar tan perfectos que engañaron a la Reserva Federal",
+  "categoria": "documental",
+  "estilo": "realista",
+  "titulo": "El argentino que falsificó dólares tan perfectos que engañaron a EE.UU.",
+  "archivo": "salida/videos horizontales/2026-12-26/el-dia-que-un-argentino-falsifico-billetes-de-dolar-tan-perf #314.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "videos horizontales/2026-12-26/el-dia-que-un-argentino-falsifico-billetes-de-dolar-tan-perf #314.mp4",
+  "hashtags": [
+   "#dolares",
+   "#argentina",
+   "#historia",
+   "#curiosidades",
+   "#falsificacion",
+   "#eeuu",
+   "#federalreserve",
+   "#story"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Dark Fog» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre la historia del argentino que logró falsificar billetes de dólar tan perfectos que engañaron a la propia Reserva Federal.",
+  "musica": "misterio-30lufs.mp3",
+  "edicion": "grande_centro",
+  "calidad": [],
+  "arranque": "Cien dólares perfectos."
  }
 ]
