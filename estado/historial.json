@@ -8335,5 +8335,33 @@
   "edicion": "",
   "calidad": [],
   "arranque": "¿Tú despedirías al directivo a un año del mundial?"
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 312,
+  "fecha": "2026-12-26T14:22",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡Houston, transforma tu casa sin gastar de más! Llegó mercancía nueva en salas y colchones, y tenemos comedores y recámaras usados como nuevos: precios que no vas a creer, ¡ven a verlos hoy y aparta el tuyo!",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¡Houston, transforma tu casa sin gastar de más hoy mismo!",
+  "archivo": "salida/anuncios muebleria/2026-12-26/anuncio-muebleria-resale-furniture-houston-transforma-tu-cas #312.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-12-26/anuncio-muebleria-resale-furniture-houston-transforma-tu-cas #312.mp4",
+  "hashtags": [
+   "#MueblesHouston",
+   "#ResaleFurniture",
+   "#SalasYColchones",
+   "#ComedoresHouston",
+   "#OfertasDeMuebles",
+   "#HoustonTX"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Long Note Two» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Transforma tu casa en Houston sin gastar de más. Salas, colchones, comedores y recámaras increíbles te esperan hoy.",
+  "musica": "Long Note Two-28lufs.mp3",
+  "edicion": "caja_roja",
+  "calidad": [],
+  "arranque": "Houston, transforma tu casa sin gastar de más."
  }
 ]

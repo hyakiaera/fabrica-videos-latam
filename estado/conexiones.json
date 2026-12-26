@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-26 13:59 UTC",
+ "fecha": "2026-12-26 14:22 UTC",
  "conexiones": {
   "viralfinder": {
    "color": "verde",
@@ -22,8 +22,8 @@
    "texto": "Google Drive: conectado"
   },
   "cerebro": {
-   "color": "verde",
-   "texto": "Conectada al cerebro HYAKIAERA"
+   "color": "rojo",
+   "texto": "El cerebro no responde (la herramienta sigue trabajando)"
   },
   "pub_youtube_desvergue": {
    "color": "rojo",
