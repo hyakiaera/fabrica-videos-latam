@@ -8362,6 +8362,35 @@
   "musica": "Long Note Two-28lufs.mp3",
   "edicion": "caja_roja",
   "calidad": [],
-  "arranque": "Houston, transforma tu casa sin gastar de más."
+  "arranque": "Houston, transforma tu casa sin gastar de más.",
+  "publicado_mejor": null
+ },
+ {
+  "mezcla": "curiosidades",
+  "numero": 313,
+  "fecha": "2026-12-26T18:29",
+  "tema": "Cómo revisar si tu medidor de luz de la CFE tiene un error que te hace pagar de más",
+  "categoria": "curiosidades",
+  "estilo": "pizarra",
+  "titulo": "Nadie te dice cómo evitar la Tarifa de Alto Consumo de la CFE",
+  "archivo": "salida/2026-12-26/curiosidades/como-revisar-si-tu-medidor-de-luz-de-la-cfe-tiene-un-error-q #313.mp4",
+  "automatico": true,
+  "nota": 88.0,
+  "drive": "2026-12-26/curiosidades/como-revisar-si-tu-medidor-de-luz-de-la-cfe-tiene-un-error-q #313.mp4",
+  "hashtags": [
+   "#CFE",
+   "#ReciboDeLuz",
+   "#TarifaDeAltoConsumo",
+   "#AhorroDeLuz",
+   "#México",
+   "#ConsejosÚtiles"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Hyperfun» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre qué hacer si tu recibo de luz de la CFE llegó más alto de lo normal y cómo evitar la tarifa de alto consumo.",
+  "musica": "Hyperfun.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "Nadie te dice que tu recibo puede subir de golpe."
  }
 ]
