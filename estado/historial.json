@@ -8250,5 +8250,33 @@
   "edicion": "verde_neon",
   "calidad": [],
   "arranque": "Tres monedas de veinticinco centavos que sorprenden."
+ },
+ {
+  "mezcla": "",
+  "numero": 309,
+  "fecha": "2026-12-26T06:36",
+  "tema": "El poder global de la música latina",
+  "categoria": "entretenimiento",
+  "estilo": "caricatura",
+  "titulo": "Bad Bunny contra Karol G en los Billboard. ¿Quién ganó?",
+  "archivo": "salida/2026-12-26/entretenimiento/el-poder-global-de-la-musica-latina #309.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "2026-12-26/entretenimiento/el-poder-global-de-la-musica-latina #309.mp4",
+  "hashtags": [
+   "#BadBunny",
+   "#KarolG",
+   "#PremiosBillboard",
+   "#MusicaLatina",
+   "#FuerzaRegida",
+   "#LatinoMusic"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Dreamer» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre cómo Bad Bunny, Karol G y Fuerza Regida arrasaron en los Premios Billboard de la Música Latina.",
+  "musica": "Dreamer.mp3",
+  "edicion": "amarillo",
+  "calidad": [],
+  "arranque": "Bad Bunny contra Karol G en los mismos premios."
  }
 ]
