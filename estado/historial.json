@@ -8451,5 +8451,34 @@
   "edicion": "anton_amarillo",
   "calidad": [],
   "arranque": "Si a ti te encantan las telenovelas de toda la vida, esto te importa."
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 315,
+  "fecha": "2026-12-26T23:27",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡Houston, dale vida a tus espacios! Llegó mercancía nueva en recámaras y salas, y tenemos comedores y colchones usados como nuevos: ven a descubrir precios que no vas a creer y aparta el tuyo.",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¡Houston, dale vida a tus espacios con muebles nuevos y usados!",
+  "archivo": "salida/anuncios muebleria/2026-12-26/anuncio-muebleria-resale-furniture-houston-dale-vida-a-tus-e #315.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-12-26/anuncio-muebleria-resale-furniture-houston-dale-vida-a-tus-e #315.mp4",
+  "hashtags": [
+   "#MueblesHouston",
+   "#ResaleFurniture",
+   "#Recámaras",
+   "#Salas",
+   "#Colchones",
+   "#HoustonTX",
+   "#Mueblería"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Carefree» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Renueva tu hogar en Houston con muebles nuevos y usados de alta calidad. Visítanos hoy en Mueblería.",
+  "musica": "Carefree-28lufs.mp3",
+  "edicion": "poppins_caja",
+  "calidad": [],
+  "arranque": "Cero complicaciones."
  }
 ]
