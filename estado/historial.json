@@ -8385,13 +8385,14 @@
    "#México",
    "#ConsejosÚtiles"
   ],
-  "publicado": false,
+  "publicado": true,
   "credito_musica": "Música: «Hyperfun» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
   "descripcion": "Descubre qué hacer si tu recibo de luz de la CFE llegó más alto de lo normal y cómo evitar la tarifa de alto consumo.",
   "musica": "Hyperfun.mp3",
   "edicion": "",
   "calidad": [],
-  "arranque": "Nadie te dice que tu recibo puede subir de golpe."
+  "arranque": "Nadie te dice que tu recibo puede subir de golpe.",
+  "publicado_mejor": true
  },
  {
   "mezcla": "",
@@ -8422,5 +8423,33 @@
   "edicion": "grande_centro",
   "calidad": [],
   "arranque": "Cien dólares perfectos."
+ },
+ {
+  "mezcla": "entretenimiento",
+  "numero": 314,
+  "fecha": "2026-12-26T22:58",
+  "tema": "El drástico giro de las telenovelas: El esperado regreso de estrellas como Maite Perroni y la cruda realidad detrás de los foros",
+  "categoria": "entretenimiento",
+  "estilo": "caricatura",
+  "titulo": "El dramático giro de las telenovelas: Estrellas y cruda realidad",
+  "archivo": "salida/2026-12-26/entretenimiento/el-drastico-giro-de-las-telenovelas-el-esperado-regreso-de-e #314.mp4",
+  "automatico": true,
+  "nota": 88.0,
+  "drive": "2026-12-26/entretenimiento/el-drastico-giro-de-las-telenovelas-el-esperado-regreso-de-e #314.mp4",
+  "hashtags": [
+   "#telenovelas",
+   "#maiteperroni",
+   "#jaimecamil",
+   "#entretenimiento",
+   "#famosos",
+   "#television"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Wallpaper» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre el esperado regreso de estrellas como Maite Perroni a las telenovelas y la cruda realidad detrás de los foros de grabación.",
+  "musica": "Wallpaper.mp3",
+  "edicion": "anton_amarillo",
+  "calidad": [],
+  "arranque": "Si a ti te encantan las telenovelas de toda la vida, esto te importa."
  }
 ]
