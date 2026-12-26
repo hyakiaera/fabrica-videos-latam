@@ -8277,6 +8277,63 @@
   "musica": "Dreamer.mp3",
   "edicion": "amarillo",
   "calidad": [],
-  "arranque": "Bad Bunny contra Karol G en los mismos premios."
+  "arranque": "Bad Bunny contra Karol G en los mismos premios.",
+  "publicado_mejor": null
+ },
+ {
+  "mezcla": "",
+  "numero": 310,
+  "fecha": "2026-12-26T13:45",
+  "tema": "El día que un piloto chileno aterrizó un avión comercial en medio de una protesta nacional desafiando a la dictadura",
+  "categoria": "documental",
+  "estilo": "realista",
+  "titulo": "El año 1964: El día que un piloto chileno desafió la dictadura",
+  "archivo": "salida/videos horizontales/2026-12-26/el-dia-que-un-piloto-chileno-aterrizo-un-avion-comercial-en- #310.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "videos horizontales/2026-12-26/el-dia-que-un-piloto-chileno-aterrizo-un-avion-comercial-en- #310.mp4",
+  "hashtags": [
+   "#1964",
+   "#historia",
+   "#chile",
+   "#documental",
+   "#history",
+   "#chilean"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Wallpaper» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre los hechos reales de 1964 y el valor de un piloto que desafió la dictadura aterrizando en plena protesta nacional.",
+  "musica": "Wallpaper-30lufs.mp3",
+  "edicion": "grande_centro",
+  "calidad": [],
+  "arranque": "Tres momentos que definieron el año 1964."
+ },
+ {
+  "mezcla": "deportes",
+  "numero": 311,
+  "fecha": "2026-12-26T13:59",
+  "tema": "Duilio Davino sale de la Selección Mexicana",
+  "categoria": "deportes",
+  "estilo": "noticiero",
+  "titulo": "Duilio Davino fuera de la Selección Mexicana",
+  "archivo": "salida/2026-12-26/deportes/duilio-davino-sale-de-la-seleccion-mexicana #311.mp4",
+  "automatico": true,
+  "nota": 76.0,
+  "drive": "2026-12-26/deportes/duilio-davino-sale-de-la-seleccion-mexicana #311.mp4",
+  "hashtags": [
+   "#DuilioDavino",
+   "#SeleccionMexicana",
+   "#Lillini",
+   "#FutbolMexicano",
+   "#Deportes",
+   "#Mexico"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Heroic Age» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Duilio Davino deja la Selección Mexicana y Lillini toma su lugar. Conoce los detalles de este sorpresivo cambio directivo. ¿Tú qué opinas? Te leo.",
+  "musica": "Heroic Age.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "¿Tú despedirías al directivo a un año del mundial?"
  }
 ]
