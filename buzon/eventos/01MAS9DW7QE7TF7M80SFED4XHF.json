@@ -1,1 +1,0 @@
-{"id": "01MAS9DW7QE7TF7M80SFED4XHF", "tipo": "error.ocurrido", "origen": "fabrica-videos", "fecha": "2026-12-26T13:42:46.263814+00:00", "datos": {"mensaje": "ViralFinder: no se publicó (respuesta rara de tu API (HTTP 413))", "que_hacia": "corrida de la fábrica"}, "instancia": "github"}
