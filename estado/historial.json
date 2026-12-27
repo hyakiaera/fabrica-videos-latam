@@ -8596,5 +8596,33 @@
   "edicion": "caja_negra",
   "calidad": [],
   "arranque": "Tres mil dólares."
+ },
+ {
+  "mezcla": "",
+  "numero": 320,
+  "fecha": "2026-12-27T22:52",
+  "tema": "Operación Jaque: La misión de rescate en la selva colombiana que engañó a la guerrilla sin disparar un solo tiro",
+  "categoria": "documental",
+  "estilo": "noticiero",
+  "titulo": "Operación Jaque: El engaño perfecto que rescató a 15 rehenes sin disparar",
+  "archivo": "salida/videos horizontales/2026-12-27/operacion-jaque-la-mision-de-rescate-en-la-selva-colombiana- #320.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "videos horizontales/2026-12-27/operacion-jaque-la-mision-de-rescate-en-la-selva-colombiana- #320.mp4",
+  "hashtags": [
+   "#OperacionJaque",
+   "#Colombia",
+   "#HistoriaMilitar",
+   "#IngridBetancourt",
+   "#DocumentalHistorico",
+   "#FuerzasEspeciales"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Hyperfun» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre cómo el ejército colombiano ejecutó la Operación Jaque en 2008: una audaz puesta en escena que liberó a 15 rehenes de las FARC sin una sola bala.",
+  "musica": "Hyperfun-30lufs.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "Dos claves del rescate en la selva."
  }
 ]
