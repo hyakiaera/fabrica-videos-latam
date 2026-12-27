@@ -8567,5 +8567,34 @@
   "edicion": "caja_roja",
   "calidad": [],
   "arranque": "Deja de buscar noticias falsas."
+ },
+ {
+  "mezcla": "mundo",
+  "numero": 319,
+  "fecha": "2026-12-27T18:46",
+  "tema": "El cerdo que se volvió viral tras escapar de la policía",
+  "categoria": "mundo",
+  "estilo": "acuarela",
+  "titulo": "¡El cerdo que burló a la policía en Nuevo México! 🐷",
+  "archivo": "salida/2026-12-27/mundo/el-cerdo-que-se-volvio-viral-tras-escapar-de-la-policia #319.mp4",
+  "automatico": true,
+  "nota": 72.0,
+  "drive": "2026-12-27/mundo/el-cerdo-que-se-volvio-viral-tras-escapar-de-la-policia #319.mp4",
+  "hashtags": [
+   "#NuevoMexico",
+   "#Boaris",
+   "#Viral",
+   "#Curiosidades",
+   "#NoticiasMundo",
+   "#NewMexico",
+   "#Pig"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Long Note Two» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Un divertido cerdo llamado Boaris se volvió viral tras una persecución policial en Nuevo México. ¡Entérate de todos los detalles!",
+  "musica": "Long Note Two.mp3",
+  "edicion": "caja_negra",
+  "calidad": [],
+  "arranque": "Tres mil dólares."
  }
 ]
