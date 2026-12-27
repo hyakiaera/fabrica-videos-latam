@@ -8510,5 +8510,34 @@
   "edicion": "",
   "calidad": [],
   "arranque": "Puerto Vallarta enfrenta precios altos de gas LP en cada recarga."
+ },
+ {
+  "mezcla": "general",
+  "numero": 317,
+  "fecha": "2026-12-27T07:18",
+  "tema": "El primer mexicano capturado combatiendo para Rusia",
+  "categoria": "mundo",
+  "estilo": "cinematografico",
+  "titulo": "¿Sabías que un mexicano combatió en Rusia y pasó un mes en un gasoducto?",
+  "archivo": "salida/2026-12-27/mundo/el-primer-mexicano-capturado-combatiendo-para-rusia #317.mp4",
+  "automatico": true,
+  "nota": 72.0,
+  "drive": "2026-12-27/mundo/el-primer-mexicano-capturado-combatiendo-para-rusia #317.mp4",
+  "hashtags": [
+   "#mexicano",
+   "#ucrania",
+   "#rusia",
+   "#noticias",
+   "#mundial",
+   "#guerra",
+   "#breakingnews"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Carefree» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "El tijuanense Osvaldo Ponce se convirtió en el primer mexicano capturado combatiendo para Rusia tras pasar un mes en un gasoducto en Ucrania.",
+  "musica": "Carefree.mp3",
+  "edicion": "grande_centro",
+  "calidad": [],
+  "arranque": "Todos vieron el conflicto en Ucrania."
  }
 ]
