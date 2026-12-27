@@ -8654,5 +8654,34 @@
   "edicion": "clasico",
   "calidad": [],
   "arranque": "El estilo Aqua Splash es tan brillante como el agua cristalina del mar."
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 321,
+  "fecha": "2026-12-27T23:32",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡Houston, enamórate de tu hogar otra vez! Llegó mercancía nueva en comedores y recámaras, además de salas y colchones usados como nuevos: tenemos precios que no vas a creer, ¡ven a verlos y aparta el tuyo hoy!",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¡Houston, enamórate de tu hogar otra vez hoy mismo!",
+  "archivo": "salida/anuncios muebleria/2026-12-27/anuncio-muebleria-resale-furniture-houston-enamorate-de-tu-h #321.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-12-27/anuncio-muebleria-resale-furniture-houston-enamorate-de-tu-h #321.mp4",
+  "hashtags": [
+   "#muebleria",
+   "#houston",
+   "#recamaras",
+   "#comedores",
+   "#colchones",
+   "#salas",
+   "#resalefurniture"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Monkeys Spinning Monkeys» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Renueva tu hogar en Houston con Mueblería (Resale Furniture ). Ven por comedores, recámaras, salas y colchones.",
+  "musica": "Monkeys Spinning Monkeys-28lufs.mp3",
+  "edicion": "poppins_caja",
+  "calidad": [],
+  "arranque": "Houston, enamórate de tu hogar otra vez con lo nuevo que tenemos."
  }
 ]
