@@ -8479,6 +8479,36 @@
   "musica": "Carefree-28lufs.mp3",
   "edicion": "poppins_caja",
   "calidad": [],
-  "arranque": "Cero complicaciones."
+  "arranque": "Cero complicaciones.",
+  "publicado_mejor": null
+ },
+ {
+  "mezcla": "curiosidades",
+  "numero": 316,
+  "fecha": "2026-12-27T01:01",
+  "tema": "Cómo detectar gaseras que dan litros incompletos con una simple prueba casera",
+  "categoria": "curiosidades",
+  "estilo": "explicativo",
+  "titulo": "¿Cilindros incompletos? Descubre cómo denunciar el gas LP",
+  "archivo": "salida/2026-12-27/curiosidades/como-detectar-gaseras-que-dan-litros-incompletos-con-una-sim #316.mp4",
+  "automatico": true,
+  "nota": 72.0,
+  "drive": "2026-12-27/curiosidades/como-detectar-gaseras-que-dan-litros-incompletos-con-una-sim #316.mp4",
+  "hashtags": [
+   "#GasLP",
+   "#Profeco",
+   "#PuertoVallarta",
+   "#Mexico",
+   "#Denuncia",
+   "#Consejos",
+   "#Consumidor"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Hiding Your Reality» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Aprende a identificar cilindros de gas LP incompletos y conoce los pasos exactos para denunciar ante la Profeco.",
+  "musica": "curioso.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "Puerto Vallarta enfrenta precios altos de gas LP en cada recarga."
  }
 ]
