@@ -8539,5 +8539,33 @@
   "edicion": "grande_centro",
   "calidad": [],
   "arranque": "Todos vieron el conflicto en Ucrania."
+ },
+ {
+  "mezcla": "entretenimiento",
+  "numero": 318,
+  "fecha": "2026-12-27T11:25",
+  "tema": "Karol G domina Billboard y el revés judicial de Raphy Pina",
+  "categoria": "entretenimiento",
+  "estilo": "caricatura",
+  "titulo": "Karol G domina Billboard y el revés judicial de Raphy Pina",
+  "archivo": "salida/2026-12-27/entretenimiento/karol-g-domina-billboard-y-el-reves-judicial-de-raphy-pina #318.mp4",
+  "automatico": true,
+  "nota": 60.0,
+  "drive": "2026-12-27/entretenimiento/karol-g-domina-billboard-y-el-reves-judicial-de-raphy-pina #318.mp4",
+  "hashtags": [
+   "#KarolG",
+   "#RaphyPina",
+   "#BillboardLatinos",
+   "#MusicaLatina",
+   "#Famosos",
+   "#Entretenimiento"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Dark Fog» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Karol G brilla en lo más alto de los Billboard Latinos mientras Raphy Pina enfrenta un complicado revés judicial. Entérate de todos los detalles.",
+  "musica": "misterio.mp3",
+  "edicion": "caja_roja",
+  "calidad": [],
+  "arranque": "Deja de buscar noticias falsas."
  }
 ]
