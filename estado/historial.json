@@ -8503,13 +8503,14 @@
    "#Consejos",
    "#Consumidor"
   ],
-  "publicado": false,
+  "publicado": true,
   "credito_musica": "Música: «Hiding Your Reality» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
   "descripcion": "Aprende a identificar cilindros de gas LP incompletos y conoce los pasos exactos para denunciar ante la Profeco.",
   "musica": "curioso.mp3",
   "edicion": "",
   "calidad": [],
-  "arranque": "Puerto Vallarta enfrenta precios altos de gas LP en cada recarga."
+  "arranque": "Puerto Vallarta enfrenta precios altos de gas LP en cada recarga.",
+  "publicado_mejor": true
  },
  {
   "mezcla": "general",
@@ -8624,5 +8625,34 @@
   "edicion": "",
   "calidad": [],
   "arranque": "Dos claves del rescate en la selva."
+ },
+ {
+  "mezcla": "entretenimiento",
+  "numero": 320,
+  "fecha": "2026-12-27T23:06",
+  "tema": "Las tendencias de moda definitivas que dominarán 2027 y lo que debes sacar de tu clóset",
+  "categoria": "entretenimiento",
+  "estilo": "realista",
+  "titulo": "La moda del 2027 ya llegó. ¿Qué sacas de tu clóset?",
+  "archivo": "salida/2026-12-27/entretenimiento/las-tendencias-de-moda-definitivas-que-dominaran-2027-y-lo-q #320.mp4",
+  "automatico": true,
+  "nota": 64.0,
+  "drive": "2026-12-27/entretenimiento/las-tendencias-de-moda-definitivas-que-dominaran-2027-y-lo-q #320.mp4",
+  "hashtags": [
+   "#moda2027",
+   "#tendencias",
+   "#fashiontrends",
+   "#clóset",
+   "#estilo",
+   "#outfits",
+   "#nochevieja"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Monkeys Spinning Monkeys» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre las tendencias de moda definitivas que dominarán 2027 y qué prendas debes sacar de tu clóset según las últimas novedades de Harper's Bazaar, Milenio y El Universal.",
+  "musica": "Monkeys Spinning Monkeys.mp3",
+  "edicion": "clasico",
+  "calidad": [],
+  "arranque": "El estilo Aqua Splash es tan brillante como el agua cristalina del mar."
  }
 ]
