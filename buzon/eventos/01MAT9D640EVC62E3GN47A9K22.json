@@ -1,1 +1,0 @@
-{"id": "01MAT9D640EVC62E3GN47A9K22", "tipo": "error.ocurrido", "origen": "fabrica-videos", "fecha": "2026-12-26T23:01:38.048803+00:00", "datos": {"mensaje": "Failed to cross-post video: 429 Client Error: Too Many Requests for url: https://api.upload-post.com/api/upload", "que_hacia": "corrida de la fábrica"}, "instancia": "github"}
