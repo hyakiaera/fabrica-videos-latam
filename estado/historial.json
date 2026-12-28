@@ -8682,6 +8682,36 @@
   "musica": "Monkeys Spinning Monkeys-28lufs.mp3",
   "edicion": "poppins_caja",
   "calidad": [],
-  "arranque": "Houston, enamórate de tu hogar otra vez con lo nuevo que tenemos."
+  "arranque": "Houston, enamórate de tu hogar otra vez con lo nuevo que tenemos.",
+  "publicado_mejor": null
+ },
+ {
+  "mezcla": "deportes",
+  "numero": 322,
+  "fecha": "2026-12-28T01:12",
+  "tema": "El arquero de Portugal revela la verdad sobre la salida de Cristiano Ronaldo",
+  "categoria": "deportes",
+  "estilo": "cinematografico",
+  "titulo": "Nadie te dice que la energía no era buena en la salida de Cristiano Ronaldo.",
+  "archivo": "salida/2026-12-28/deportes/el-arquero-de-portugal-revela-la-verdad-sobre-la-salida-de-c #322.mp4",
+  "automatico": true,
+  "nota": 76.0,
+  "drive": "2026-12-28/deportes/el-arquero-de-portugal-revela-la-verdad-sobre-la-salida-de-c #322.mp4",
+  "hashtags": [
+   "#CristianoRonaldo",
+   "#Portugal",
+   "#Futbol",
+   "#SeleccionDePortugal",
+   "#Deportes",
+   "#Soccer"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Hitman» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "El arquero de Portugal rompe el silencio y revela detalles sobre la polémica salida de Cristiano Ronaldo de la selección.",
+  "musica": "Hitman.mp3",
+  "edicion": "caja_negra",
+  "calidad": [],
+  "arranque": "Nadie te dice que la energía no era buena en la salida de Cristiano Ronaldo de la selección.",
+  "publicado_mejor": true
  }
 ]
