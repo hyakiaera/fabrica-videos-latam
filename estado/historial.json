@@ -8742,5 +8742,34 @@
   "edicion": "",
   "calidad": [],
   "arranque": "Deja de guardar los huevos en la puerta de la nevera."
+ },
+ {
+  "mezcla": "entretenimiento",
+  "numero": 324,
+  "fecha": "2026-12-28T13:31",
+  "tema": "El récord mundial de la temporada 3 de El juego del calamar",
+  "categoria": "entretenimiento",
+  "estilo": "anime",
+  "titulo": "¿Quién romperá esta marca mundial? La temporada 3 de El juego del calamar arrasa",
+  "archivo": "salida/2026-12-28/entretenimiento/el-record-mundial-de-la-temporada-3-de-el-juego-del-calamar #324.mp4",
+  "automatico": true,
+  "nota": 72.0,
+  "drive": "2026-12-28/entretenimiento/el-record-mundial-de-la-temporada-3-de-el-juego-del-calamar #324.mp4",
+  "hashtags": [
+   "#SquidGame",
+   "#ElJuegoDelCalamar",
+   "#Netflix",
+   "#Series",
+   "#Estreno",
+   "#Entretenimiento",
+   "#Trending"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Volatile Reaction» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "La temporada 3 de El juego del calamar arrasa con un estreno récord mundial en Netflix. Entérate de todos los detalles.",
+  "musica": "Volatile Reaction.mp3",
+  "edicion": "amarillo",
+  "calidad": [],
+  "arranque": "El 100 por ciento de los fanáticos habla de este estreno."
  }
 ]
