@@ -8735,13 +8735,14 @@
    "#tips",
    "#summer"
   ],
-  "publicado": false,
+  "publicado": true,
   "credito_musica": "Música: «Local Forecast - Elevator» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
   "descripcion": "Descubre por qué la puerta de la nevera es el peor lugar para guardar los huevos y evita intoxicaciones este verano.",
   "musica": "Local Forecast - Elevator.mp3",
   "edicion": "",
   "calidad": [],
-  "arranque": "Deja de guardar los huevos en la puerta de la nevera."
+  "arranque": "Deja de guardar los huevos en la puerta de la nevera.",
+  "publicado_mejor": true
  },
  {
   "mezcla": "entretenimiento",
@@ -8771,5 +8772,33 @@
   "edicion": "amarillo",
   "calidad": [],
   "arranque": "El 100 por ciento de los fanáticos habla de este estreno."
+ },
+ {
+  "mezcla": "general",
+  "numero": 325,
+  "fecha": "2026-12-28T23:42",
+  "tema": "Cristiano Ronaldo premiado como el mejor de la historia y su aviso de retiro junto a Messi",
+  "categoria": "deportes",
+  "estilo": "noticiero",
+  "titulo": "Cristiano Ronaldo premiado como el mejor y su aviso de retiro con Messi",
+  "archivo": "salida/2026-12-28/deportes/cristiano-ronaldo-premiado-como-el-mejor-de-la-historia-y-su #325.mp4",
+  "automatico": true,
+  "nota": 82.0,
+  "drive": "2026-12-28/deportes/cristiano-ronaldo-premiado-como-el-mejor-de-la-historia-y-su #325.mp4",
+  "hashtags": [
+   "#CristianoRonaldo",
+   "#LionelMessi",
+   "#GlobeSoccer",
+   "#Futbol",
+   "#CR7",
+   "#Messi"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Hyperfun» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Cristiano Ronaldo fue elegido el mejor jugador de la historia en los Globe Soccer Awards y lanzó un mensaje contundente sobre su retiro junto a Lionel Messi. Una noche de galardones y revelaciones que sacudió al mundo del fútbol.",
+  "musica": "Hyperfun.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "La era de Messi y Cristiano cambia muy pronto."
  }
 ]
