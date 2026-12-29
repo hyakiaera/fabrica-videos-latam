@@ -8945,5 +8945,33 @@
   "edicion": "grande_centro",
   "calidad": [],
   "arranque": "¿Tú pagarías por revivir uno de los mejores RPG de la historia?"
+ },
+ {
+  "mezcla": "mundo",
+  "numero": 331,
+  "fecha": "2026-12-29T21:16",
+  "tema": "Tensión máxima en la ONU: EE.UU. desafía a Rusia y China por operativo militar",
+  "categoria": "mundo",
+  "estilo": "noticiero",
+  "titulo": "Tensión en la ONU: EE. UU. ataca a Cuba y desafía a Rusia y China",
+  "archivo": "salida/2026-12-29/mundo/tension-maxima-en-la-onu-ee-uu-desafia-a-rusia-y-china-por-o #331.mp4",
+  "automatico": true,
+  "nota": 72.0,
+  "drive": "2026-12-29/mundo/tension-maxima-en-la-onu-ee-uu-desafia-a-rusia-y-china-por-o #331.mp4",
+  "hashtags": [
+   "#NoticiasONU",
+   "#Geopolitica",
+   "#EstadosUnidos",
+   "#Cuba",
+   "#RusiaChina",
+   "#WorldNews"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Sneaky Snitch» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Estados Unidos defendió en la ONU sus recientes ataques contra Cuba frente al duro rechazo de Rusia y China. Pese al cruce diplomático, el Consejo de Seguridad no tomó medidas.",
+  "musica": "Sneaky Snitch.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "El 0 por ciento del Consejo de Seguridad logró sancionar el ataque."
  }
 ]
