@@ -8828,5 +8828,33 @@
   "edicion": "",
   "calidad": [],
   "arranque": "Tres datos del secuestro aéreo más largo."
+ },
+ {
+  "mezcla": "entretenimiento",
+  "numero": 327,
+  "fecha": "2026-12-29T02:06",
+  "tema": "El gran regreso de las leyendas de las telenovelas que paraliza la televisión",
+  "categoria": "entretenimiento",
+  "estilo": "caricatura",
+  "titulo": "¡Vuelven las leyendas! Maite Perroni, Jaime Camil y Adela Noriega en la TV",
+  "archivo": "salida/2026-12-29/entretenimiento/el-gran-regreso-de-las-leyendas-de-las-telenovelas-que-paral #327.mp4",
+  "automatico": true,
+  "nota": 88.0,
+  "drive": "2026-12-29/entretenimiento/el-gran-regreso-de-las-leyendas-de-las-telenovelas-que-paral #327.mp4",
+  "hashtags": [
+   "#MaitePerroni",
+   "#JaimeCamil",
+   "#AdelaNoriega",
+   "#Telenovelas",
+   "#Entretenimiento",
+   "#Telenovela"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Dark Fog» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "El gran regreso de las leyendas de las telenovelas como Maite Perroni, Jaime Camil y Adela Noriega paraliza la televisión.",
+  "musica": "misterio.mp3",
+  "edicion": "verde_neon",
+  "calidad": [],
+  "arranque": "Deja de extrañar las viejas telenovelas."
  }
 ]
