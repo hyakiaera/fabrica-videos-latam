@@ -8849,13 +8849,14 @@
    "#Entretenimiento",
    "#Telenovela"
   ],
-  "publicado": false,
+  "publicado": true,
   "credito_musica": "Música: «Dark Fog» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
   "descripcion": "El gran regreso de las leyendas de las telenovelas como Maite Perroni, Jaime Camil y Adela Noriega paraliza la televisión.",
   "musica": "misterio.mp3",
   "edicion": "verde_neon",
   "calidad": [],
-  "arranque": "Deja de extrañar las viejas telenovelas."
+  "arranque": "Deja de extrañar las viejas telenovelas.",
+  "publicado_mejor": true
  },
  {
   "mezcla": "anuncio",
@@ -8883,6 +8884,36 @@
   "musica": "Cipher-28lufs.mp3",
   "edicion": "celeste",
   "calidad": [],
-  "arranque": "Antes gastabas una fortuna amueblando."
+  "arranque": "Antes gastabas una fortuna amueblando.",
+  "publicado_mejor": null
+ },
+ {
+  "mezcla": "curiosidades",
+  "numero": 329,
+  "fecha": "2026-12-29T04:24",
+  "tema": "Cómo identificar si tu celular te está espía y cómo quitar los permisos ocultos",
+  "categoria": "curiosidades",
+  "estilo": "pizarra",
+  "titulo": "¡Cuidado! Tu celular podría estar espiándote con esta app ocultándose",
+  "archivo": "salida/2026-12-29/curiosidades/como-identificar-si-tu-celular-te-esta-espia-y-como-quitar-l #329.mp4",
+  "automatico": true,
+  "nota": 78.0,
+  "drive": "2026-12-29/curiosidades/como-identificar-si-tu-celular-te-esta-espia-y-como-quitar-l #329.mp4",
+  "hashtags": [
+   "#privacidad",
+   "#seguridadmovil",
+   "#stalkerware",
+   "#trucoscelular",
+   "#ciberseguridad",
+   "#español",
+   "#tech"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Wallpaper» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre cómo identificar si tu celular tiene una app espía oculta y aprende a quitar los permisos peligrosos para proteger tu privacidad.",
+  "musica": "Wallpaper.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "...y justo ahí notas que tu batería baja sin razón."
  }
 ]
