@@ -8938,13 +8938,14 @@
    "#RetroGaming",
    "#Videojuegos"
   ],
-  "publicado": false,
+  "publicado": true,
   "credito_musica": "Música: «Fluffing a Duck» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
   "descripcion": "Chrono Trigger regresa con un impresionante remaster para PC y móviles, incluyendo soporte 32:9 y cinemáticas mejoradas de PlayStation. ¡Entérate de todos los detalles!",
   "musica": "Fluffing a Duck.mp3",
   "edicion": "grande_centro",
   "calidad": [],
-  "arranque": "¿Tú pagarías por revivir uno de los mejores RPG de la historia?"
+  "arranque": "¿Tú pagarías por revivir uno de los mejores RPG de la historia?",
+  "publicado_mejor": true
  },
  {
   "mezcla": "mundo",
@@ -9000,5 +9001,33 @@
   "edicion": "",
   "calidad": [],
   "arranque": "Si amas la Copa del Mundo, este misterio sin resolver te dolerá."
+ },
+ {
+  "mezcla": "general",
+  "numero": 333,
+  "fecha": "2026-12-29T23:53",
+  "tema": "El secreto del Señor Barriga: Édgar Vivar y su profesión médica oculta",
+  "categoria": "entretenimiento",
+  "estilo": "caricatura",
+  "titulo": "El secreto del Señor Barriga: Édgar Vivar y su profesión médica",
+  "archivo": "salida/2026-12-29/entretenimiento/el-secreto-del-senor-barriga-edgar-vivar-y-su-profesion-medi #333.mp4",
+  "automatico": true,
+  "nota": 78.0,
+  "drive": "2026-12-29/entretenimiento/el-secreto-del-senor-barriga-edgar-vivar-y-su-profesion-medi #333.mp4",
+  "hashtags": [
+   "#edgarvivar",
+   "#senorbarriga",
+   "#elchavodel8",
+   "#curiosidades",
+   "#mexico",
+   "#television"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Hiding Your Reality» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre la profesión secreta del querido Édgar Vivar, el inolvidable Señor Barriga. ¿Sabías que estudió medicina antes de la fama? Comenta y síguenos.",
+  "musica": "curioso.mp3",
+  "edicion": "verde_neon",
+  "calidad": [],
+  "arranque": "Todos vieron al famoso Señor Barriga cobrando la renta."
  }
 ]
