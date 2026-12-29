@@ -8856,5 +8856,33 @@
   "edicion": "verde_neon",
   "calidad": [],
   "arranque": "Deja de extrañar las viejas telenovelas."
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 328,
+  "fecha": "2026-12-29T03:07",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡Houston, haz que tu casa luzca increíble! Llegó mercancía nueva en salas y colchones, además de recámaras y comedores usados como nuevos: ven a ver precios que no vas a creer y aparta el tuyo hoy.",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¡Houston, estrena muebles y colchones a precios de locura hoy!",
+  "archivo": "salida/anuncios muebleria/2026-12-29/anuncio-muebleria-resale-furniture-houston-haz-que-tu-casa-l #328.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-12-29/anuncio-muebleria-resale-furniture-houston-haz-que-tu-casa-l #328.mp4",
+  "hashtags": [
+   "#HoustonMuebles",
+   "#MueblesHouston",
+   "#ResaleFurniture",
+   "#HoustonDeals",
+   "#MueblesNuevosYUsados",
+   "#HoustonTX"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Cipher» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "¡Haz que tu casa luzca increíble en Houston! En Mueblería (Resale Furniture ) tenemos mercancía nueva en salas y colchones, y recámaras y comedores usados como nuevos. ¡Visítanos y aparta el tuyo hoy!",
+  "musica": "Cipher-28lufs.mp3",
+  "edicion": "celeste",
+  "calidad": [],
+  "arranque": "Antes gastabas una fortuna amueblando."
  }
 ]
