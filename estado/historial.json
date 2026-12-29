@@ -8915,5 +8915,35 @@
   "edicion": "",
   "calidad": [],
   "arranque": "...y justo ahí notas que tu batería baja sin razón."
+ },
+ {
+  "mezcla": "general",
+  "numero": 330,
+  "fecha": "2026-12-29T13:03",
+  "tema": "Chrono Trigger regresa con un impresionante remaster para PC y móviles",
+  "categoria": "tecnologia",
+  "estilo": "anime",
+  "titulo": "¡Vuelve un clásico! Chrono Trigger regresa con un remaster impresionante",
+  "archivo": "salida/2026-12-29/tecnologia/chrono-trigger-regresa-con-un-impresionante-remaster-para-pc #330.mp4",
+  "automatico": true,
+  "nota": 82.6,
+  "drive": "2026-12-29/tecnologia/chrono-trigger-regresa-con-un-impresionante-remaster-para-pc #330.mp4",
+  "hashtags": [
+   "#ChronoTrigger",
+   "#Remaster",
+   "#Gaming",
+   "#PC",
+   "#Mobile",
+   "#SNES",
+   "#RetroGaming",
+   "#Videojuegos"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Fluffing a Duck» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Chrono Trigger regresa con un impresionante remaster para PC y móviles, incluyendo soporte 32:9 y cinemáticas mejoradas de PlayStation. ¡Entérate de todos los detalles!",
+  "musica": "Fluffing a Duck.mp3",
+  "edicion": "grande_centro",
+  "calidad": [],
+  "arranque": "¿Tú pagarías por revivir uno de los mejores RPG de la historia?"
  }
 ]
