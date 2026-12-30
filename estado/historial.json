@@ -9115,5 +9115,33 @@
   "edicion": "",
   "calidad": [],
   "arranque": "Todos vieron una ráfaga."
+ },
+ {
+  "mezcla": "curiosidades",
+  "numero": 337,
+  "fecha": "2026-12-30T21:21",
+  "tema": "Cómo revisar si tu tanque de gas LP está dando kilos incompletos en casa",
+  "categoria": "curiosidades",
+  "estilo": "artistico",
+  "titulo": "¿Cilindros incompletos? Revisa tu tanque de gas LP antes de pagar",
+  "archivo": "salida/2026-12-30/curiosidades/como-revisar-si-tu-tanque-de-gas-lp-esta-dando-kilos-incompl #337.mp4",
+  "automatico": true,
+  "nota": 65.5,
+  "drive": "2026-12-30/curiosidades/como-revisar-si-tu-tanque-de-gas-lp-esta-dando-kilos-incompl #337.mp4",
+  "hashtags": [
+   "#GasLP",
+   "#Profeco",
+   "#DenunciaCiudadana",
+   "#ConsejosUtiles",
+   "#Mexico",
+   "#Consumidor"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Wallpaper» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre cómo revisar si tu tanque de gas LP trae los kilos completos y aprende a denunciar abusos con información oficial de Profeco.",
+  "musica": "Wallpaper.mp3",
+  "edicion": "caja_negra",
+  "calidad": [],
+  "arranque": "Todos vieron el camión repartidor."
  }
 ]
