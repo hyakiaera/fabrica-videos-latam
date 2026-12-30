@@ -9029,5 +9029,34 @@
   "edicion": "verde_neon",
   "calidad": [],
   "arranque": "Todos vieron al famoso Señor Barriga cobrando la renta."
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 334,
+  "fecha": "2026-12-30T01:19",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡Houston, viste tu casa con lo mejor sin pagar una fortuna! Llegó mercancía nueva en salas y comedores, además de recámaras y colchones usados como nuevos: precios que no vas a creer, ¡ven a verlos hoy y aparta el tuyo!",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¿Te imaginas amueblar toda tu casa sin gastar una fortuna?",
+  "archivo": "salida/anuncios muebleria/2026-12-30/anuncio-muebleria-resale-furniture-houston-viste-tu-casa-con #334.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-12-30/anuncio-muebleria-resale-furniture-houston-viste-tu-casa-con #334.mp4",
+  "hashtags": [
+   "#MuebleriaHouston",
+   "#ResaleFurniture",
+   "#MueblesUsados",
+   "#SalasYComedores",
+   "#HoustonTexas",
+   "#OfertasMuebles",
+   "#Colchones"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Hyperfun» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Renueva tu hogar en Houston sin pagar de más. Salas, comedores, recámaras y colchones usados como nuevos te esperan en Mueblería (Resale Furniture ). ¡Ven hoy!",
+  "musica": "Hyperfun-28lufs.mp3",
+  "edicion": "clasico",
+  "calidad": [],
+  "arranque": "¿Te imaginas amueblar toda tu casa sin gastar una fortuna?"
  }
 ]
