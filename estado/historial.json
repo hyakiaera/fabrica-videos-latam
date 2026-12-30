@@ -9057,6 +9057,34 @@
   "musica": "Hyperfun-28lufs.mp3",
   "edicion": "clasico",
   "calidad": [],
-  "arranque": "¿Te imaginas amueblar toda tu casa sin gastar una fortuna?"
+  "arranque": "¿Te imaginas amueblar toda tu casa sin gastar una fortuna?",
+  "publicado_mejor": null
+ },
+ {
+  "mezcla": "musica",
+  "numero": 335,
+  "fecha": "2026-12-30T02:51",
+  "tema": "Cómo crear música con IA y herramientas gratis",
+  "categoria": "tecnologia",
+  "estilo": "3d",
+  "titulo": "¿Tú crearías tu próxima canción usando inteligencia artificial?",
+  "archivo": "salida/2026-12-30/tecnologia/como-crear-musica-con-ia-y-herramientas-gratis #335.mp4",
+  "automatico": true,
+  "nota": 88.0,
+  "drive": "2026-12-30/tecnologia/como-crear-musica-con-ia-y-herramientas-gratis #335.mp4",
+  "hashtags": [
+   "#InteligenciaArtificial",
+   "#MusicaConIA",
+   "#Xataka",
+   "#Tecnologia",
+   "#AI"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Heroic Age» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre las catorce herramientas gratuitas para crear música con inteligencia artificial y el debate sobre los creadores humanos en la industria.",
+  "musica": "Heroic Age.mp3",
+  "edicion": "amarillo",
+  "calidad": [],
+  "arranque": "Nadie te dice que la IA puede componer sin saber tocar instrumentos."
  }
 ]
