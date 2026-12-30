@@ -9143,5 +9143,35 @@
   "edicion": "caja_negra",
   "calidad": [],
   "arranque": "Todos vieron el camión repartidor."
+ },
+ {
+  "mezcla": "",
+  "numero": 338,
+  "fecha": "2026-12-30T23:04",
+  "tema": "El día que un argentino falsificó billetes de dólar tan perfectos que engañaron a la Reserva Federal",
+  "categoria": "documental",
+  "estilo": "cinematografico",
+  "titulo": "El día que un argentino falsificó dólares perfectos | ¿Cómo lo hizo?",
+  "archivo": "salida/videos horizontales/2026-12-30/el-dia-que-un-argentino-falsifico-billetes-de-dolar-tan-perf #338.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "videos horizontales/2026-12-30/el-dia-que-un-argentino-falsifico-billetes-de-dolar-tan-perf #338.mp4",
+  "hashtags": [
+   "#dolares",
+   "#historia",
+   "#falsificacion",
+   "#argentina",
+   "#curiosidades",
+   "#finance",
+   "#usa",
+   "#argentinos"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Investigations» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre cómo un falsificador argentino logró crear billetes de dólar tan perfectos que engañaron a la mismísima Reserva Federal.",
+  "musica": "Investigations-30lufs.mp3",
+  "edicion": "celeste",
+  "calidad": [],
+  "arranque": "Un billete falso cambia el sistema financiero."
  }
 ]
