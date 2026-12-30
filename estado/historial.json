@@ -9086,5 +9086,34 @@
   "edicion": "amarillo",
   "calidad": [],
   "arranque": "Nadie te dice que la IA puede componer sin saber tocar instrumentos."
+ },
+ {
+  "mezcla": "general",
+  "numero": 336,
+  "fecha": "2026-12-30T12:15",
+  "tema": "La misteriosa señal de radio del espacio profundo que se repite cada 16 días",
+  "categoria": "ciencia",
+  "estilo": "pizarra",
+  "titulo": "El misterio de la señal del espacio profundo que se repite cada 16 días",
+  "archivo": "salida/2026-12-30/ciencia/la-misteriosa-senal-de-radio-del-espacio-profundo-que-se-rep #336.mp4",
+  "automatico": true,
+  "nota": 60.0,
+  "drive": "2026-12-30/ciencia/la-misteriosa-senal-de-radio-del-espacio-profundo-que-se-rep #336.mp4",
+  "hashtags": [
+   "#astronomia",
+   "#espacio",
+   "#ciencia",
+   "#universo",
+   "#curiosidades",
+   "#space",
+   "#science"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Thinking Music» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Astrónomos captaron una ráfaga de radio misteriosa que se repite cada 16 días desde una fuente a 500 millones de años luz.",
+  "musica": "Thinking Music.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "Todos vieron una ráfaga."
  }
 ]
