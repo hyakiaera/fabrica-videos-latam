@@ -9202,5 +9202,35 @@
   "edicion": "amarillo",
   "calidad": [],
   "arranque": "El 100 % de estos veintinueve famosos latinos oculta su nombre real."
+ },
+ {
+  "mezcla": "anuncio",
+  "numero": 340,
+  "fecha": "2026-12-31T00:56",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡Houston, llegó mercancía nueva en recámaras y colchones, además de salas y comedores usados como nuevos! Ven a ver precios que no vas a creer y aparta el tuyo hoy.",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "Deja de gastar de más. ¡Llegó mercancía nueva a Houston!",
+  "archivo": "salida/anuncios muebleria/2026-12-31/anuncio-muebleria-resale-furniture-houston-llego-mercancia-n #340.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2026-12-31/anuncio-muebleria-resale-furniture-houston-llego-mercancia-n #340.mp4",
+  "hashtags": [
+   "#muebleria",
+   "#houston",
+   "#colchones",
+   "#recamaras",
+   "#salas",
+   "#comedores",
+   "#mueblesusados",
+   "#houstontx"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Inspired» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "¡Houston, llegó mercancía nueva en recámaras, colchones, salas y comedores usados como nuevos! Ven a Mueblería Resale Furniture hoy.",
+  "musica": "Inspired-28lufs.mp3",
+  "edicion": "clasico",
+  "calidad": [],
+  "arranque": "Deja de buscar muebles caros."
  }
 ]
