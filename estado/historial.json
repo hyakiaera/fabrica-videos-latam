@@ -9291,5 +9291,34 @@
   "edicion": "",
   "calidad": [],
   "arranque": "Todos escucharon música generada."
+ },
+ {
+  "voz_anuncio": "",
+  "mezcla": "finanzas",
+  "numero": 343,
+  "fecha": "2026-12-31T20:49",
+  "tema": "El desplome de las memecoins: por qué perdieron la mitad de su valor",
+  "categoria": "tecnologia",
+  "estilo": "3d",
+  "titulo": "El fin del boom: Las memecoins se desploman un 50%",
+  "archivo": "salida/2026-12-31/tecnologia/el-desplome-de-las-memecoins-por-que-perdieron-la-mitad-de-s #343.mp4",
+  "automatico": true,
+  "nota": 72.0,
+  "drive": "2026-12-31/tecnologia/el-desplome-de-las-memecoins-por-que-perdieron-la-mitad-de-s #343.mp4",
+  "hashtags": [
+   "#memecoins",
+   "#criptomonedas",
+   "#finanzas",
+   "#crypto",
+   "#economia",
+   "#noticiascripto"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Local Forecast - Elevator» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "El mercado de las memecoins se desploma un 50% en 2026 a pesar del lanzamiento de millones de tokens nuevos. Descubre qué está pasando con las criptomonedas y por qué ninguna logró despegar este año.",
+  "musica": "Local Forecast - Elevator-32lufs.mp3",
+  "edicion": "amarillo",
+  "calidad": [],
+  "arranque": "Antes creaban millonarios en una noche."
  }
 ]
