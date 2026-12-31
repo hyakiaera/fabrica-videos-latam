@@ -9262,5 +9262,34 @@
   "edicion": "caja_negra",
   "calidad": [],
   "arranque": "Terminó generando ingresos en automático."
+ },
+ {
+  "voz_anuncio": "",
+  "mezcla": "musica",
+  "numero": 342,
+  "fecha": "2026-12-31T12:40",
+  "tema": "El escándalo de Suno AI: la filtración que destapa el uso de millones de canciones protegidas",
+  "categoria": "tecnologia",
+  "estilo": "explicativo",
+  "titulo": "El escándalo de Suno AI: millones de canciones filtradas",
+  "archivo": "salida/2026-12-31/tecnologia/el-escandalo-de-suno-ai-la-filtracion-que-destapa-el-uso-de- #342.mp4",
+  "automatico": true,
+  "nota": 88.0,
+  "drive": "2026-12-31/tecnologia/el-escandalo-de-suno-ai-la-filtracion-que-destapa-el-uso-de- #342.mp4",
+  "hashtags": [
+   "#SunoAI",
+   "#InteligenciaArtificial",
+   "#MusicaDigital",
+   "#TechNews",
+   "#DerechosDeAutor",
+   "#IndustriaMusical"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Fluffing a Duck» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Una filtración reveló que Suno AI utilizó millones de canciones con derechos de autor para entrenar su modelo. Descubre el debate que sacude a la industria musical y las nuevas medidas sobre pagos en plataformas digitales.",
+  "musica": "Fluffing a Duck-32lufs.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "Todos escucharon música generada."
  }
 ]
