@@ -9079,13 +9079,14 @@
    "#Tecnologia",
    "#AI"
   ],
-  "publicado": false,
+  "publicado": true,
   "credito_musica": "Música: «Heroic Age» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
   "descripcion": "Descubre las catorce herramientas gratuitas para crear música con inteligencia artificial y el debate sobre los creadores humanos en la industria.",
   "musica": "Heroic Age.mp3",
   "edicion": "amarillo",
   "calidad": [],
-  "arranque": "Nadie te dice que la IA puede componer sin saber tocar instrumentos."
+  "arranque": "Nadie te dice que la IA puede componer sin saber tocar instrumentos.",
+  "publicado_mejor": true
  },
  {
   "mezcla": "general",
@@ -9173,5 +9174,33 @@
   "edicion": "celeste",
   "calidad": [],
   "arranque": "Un billete falso cambia el sistema financiero."
+ },
+ {
+  "mezcla": "entretenimiento",
+  "numero": 339,
+  "fecha": "2026-12-30T23:53",
+  "tema": "Los verdaderos nombres de los famosos latinos que no te imaginas",
+  "categoria": "entretenimiento",
+  "estilo": "caricatura",
+  "titulo": "Los 29 famosos latinos que cambiaron de nombre y no lo sabías",
+  "archivo": "salida/2026-12-30/entretenimiento/los-verdaderos-nombres-de-los-famosos-latinos-que-no-te-imag #339.mp4",
+  "automatico": true,
+  "nota": 72.0,
+  "drive": "2026-12-30/entretenimiento/los-verdaderos-nombres-de-los-famosos-latinos-que-no-te-imag #339.mp4",
+  "hashtags": [
+   "#FamososLatinos",
+   "#Farandula",
+   "#DatosCuriosos",
+   "#Celebridades",
+   "#HuffPost",
+   "#LatinoStars"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Easy Lemon» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre el misterio detrás de la lista de HuffPost con los 29 famosos latinos que no usan su nombre real. Las celebridades que admiras cambiaron su identidad para alcanzar el estrellato. ¿Conocías sus nombres de pila?",
+  "musica": "Easy Lemon.mp3",
+  "edicion": "amarillo",
+  "calidad": [],
+  "arranque": "El 100 % de estos veintinueve famosos latinos oculta su nombre real."
  }
 ]
