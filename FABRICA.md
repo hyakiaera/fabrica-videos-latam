@@ -589,6 +589,6 @@ En la PC las mismas casillas están en el panel (`panel-fabrica.bat` → Ajustes
 - **La revisión de imágenes ya no se apaga**: antes, si rechazaba 6 imágenes se desactivaba y
   entraban fotos de otra cosa. Ahora una imagen que no encaja nunca entra (mejor repetir una buena).
   `[imagenes] apagar_revision_si_rechaza = true` vuelve a lo de antes.
-- **Anuncio con la voz de Jorge**: cada anuncio se hace también con el MISMO guion leído por Jorge
-  (es-MX-JorgeNeural). Se guarda en Drive (`anuncios muebleria/<fecha>`, «… (voz Jorge)») y se publica
-  en los mismos lugares que el anuncio normal. `[anuncios] version_jorge = "publicar" | "drive" | "no"`.
+- **Voz de los anuncios turnada**: un solo anuncio al día (nunca el mismo dos veces). Un día con tu
+  voz y el siguiente con Jorge (es-MX-JorgeNeural), para que haya variedad. Queda anotado en el
+  historial (`voz_anuncio`). `[anuncios] voces = "turnar" | "yo" | "jorge"`.

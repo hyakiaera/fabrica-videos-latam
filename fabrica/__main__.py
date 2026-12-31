@@ -99,13 +99,7 @@ def hacer_video(cfg: dict, tema: dict, opciones_salida: set[str]) -> Path:
         except Exception as e:
             logger.warning(f"Ficha de datos: no disponible ({e})")
     tema.setdefault("evitar_arranques", [e.get("arranque", "") for e in _historial()[-10:] if e.get("arranque")])
-    if tema.get("guion_listo"):  # (2ª versión del anuncio) el MISMO guion, otra voz
-        import copy
-        datos = copy.deepcopy(tema["guion_listo"])
-    else:
-        datos = guion.escribir(cfg, tema, estilo, fotos_propias)
-        import copy
-        tema["_guion_escrito"] = copy.deepcopy(datos)
+    datos = guion.escribir(cfg, tema, estilo, fotos_propias)
     datos.setdefault("categoria", tema.get("categoria", ""))
     datos["estilo_clave"] = tema.get("estilo", "")
     if tema.get("miniatura"):
@@ -234,7 +228,7 @@ def hacer_video(cfg: dict, tema: dict, opciones_salida: set[str]) -> Path:
                                f"{ruta_relativa}/{nombre}.txt" if en_drive else None)
 
     entradas = _historial()
-    entradas.append({"mezcla": tema.get("mezcla", ""), "numero": numero, "fecha": datetime.now().isoformat(timespec="minutes"), "tema": tema["tema"],
+    entradas.append({"voz_anuncio": tema.get("voz_anuncio", ""), "mezcla": tema.get("mezcla", ""), "numero": numero, "fecha": datetime.now().isoformat(timespec="minutes"), "tema": tema["tema"],
                      "categoria": tema["categoria"], "estilo": tema["estilo"], "titulo": datos["titulo"],
                      "archivo": str(guardado.relative_to(config.RAIZ)) if guardado.is_relative_to(config.RAIZ) else str(guardado),
                      "automatico": bool(tema.get("automatico")), "nota": datos.get("nota"),
@@ -274,43 +268,38 @@ def variar_estilos(temas: list[dict], historial: list[dict], ultimos: int = 3) -
         usados.append(t.get("estilo", ""))
 
 
+def voz_del_anuncio(cfg: dict, historial: list[dict]) -> str:
+    """Un solo anuncio al día y la voz se turna: un día la tuya ("yo"), el siguiente Jorge.
+    [anuncios] voces = "turnar" (normal) | "yo" (siempre la tuya) | "jorge" (siempre Jorge)."""
+    modo = str(cfg.get("anuncios", {}).get("voces", "turnar")).lower().strip()
+    if modo in ("yo", "jorge"):
+        return modo
+    anteriores = [e.get("voz_anuncio") for e in historial if e.get("categoria") == "anuncio"]
+    ultima = next((v for v in reversed(anteriores) if v), "yo")  # los de antes eran con tu voz
+    return "yo" if ultima == "jorge" else "jorge"
+
+
 def video_anuncio(cfg: dict, args) -> int:
     """El anuncio del día de la mueblería: tu lista de promociones (o uno automático)."""
     from fabrica import anuncios
     opciones = {o.strip() for o in (args.salidas or "descargar").split(",") if o.strip()} | {"descargar"}
     ajustes = anuncios.preparar_cfg(cfg)
     trabajo = config.RAIZ / "storage" / "fabrica" / "anuncio"
-    tema = anuncios.tema_del_dia(ajustes, _historial(), trabajo)
+    historial = _historial()
+    tema = anuncios.tema_del_dia(ajustes, historial, trabajo)
+    voz_hoy = voz_del_anuncio(cfg, historial)
+    tema["voz_anuncio"] = voz_hoy
+    if voz_hoy == "jorge":
+        ajustes.setdefault("voz", {}).update(lector="edge", genero="hombre", voz_hombre="es-MX-JorgeNeural-Male",
+                                            clonar=False, yo_pulir=False)
+    logger.info(f"Anuncio de hoy con la voz: {'Jorge' if voz_hoy == 'jorge' else 'la tuya'}")
     try:
         hacer_video(ajustes, tema, opciones)
     except Exception as e:
         logger.exception(f"Falló el anuncio '{tema['tema']}': {e}")
         return 1
     anuncios.tachar(ajustes, tema, trabajo)
-    _anuncio_voz_jorge(cfg, ajustes, tema, opciones)
     return 0
-
-
-def _anuncio_voz_jorge(cfg: dict, ajustes: dict, tema: dict, opciones: set[str]) -> None:
-    """2ª versión del anuncio: el mismo guion leído por Jorge (voz es-MX-JorgeNeural), para
-    comparar con la voz de siempre. Por defecto se publica igual que el normal (el dueño lo pidió).
-    [anuncios] version_jorge = "publicar" | "drive" | "no"."""
-    import copy
-    modo = str(cfg.get("anuncios", {}).get("version_jorge", "publicar")).lower().strip()
-    if modo in ("no", "", "false", "0") or not tema.get("_guion_escrito"):
-        return
-    jorge = copy.deepcopy(ajustes)
-    v = jorge.setdefault("voz", {})
-    v.update(lector="edge", genero="hombre", voz_hombre="es-MX-JorgeNeural-Male", clonar=False, yo_pulir=False)
-    tema2 = copy.deepcopy(tema)
-    tema2["guion_listo"] = tema.pop("_guion_escrito")
-    tema2.pop("_guion_escrito", None)
-    tema2["tema"] = f"{tema['tema']} (voz Jorge)"
-    salidas2 = set(opciones) if modo == "publicar" else {o for o in opciones if o != "publicar"}
-    try:
-        hacer_video(jorge, tema2, salidas2)
-    except Exception as e:
-        logger.warning(f"El anuncio con la voz de Jorge no se pudo hacer (el normal sí quedó): {e}")
 
 
 def video_horizontal(cfg: dict, args) -> int:

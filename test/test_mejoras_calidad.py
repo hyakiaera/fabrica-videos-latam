@@ -61,32 +61,31 @@ class Musica(unittest.TestCase):
         self.assertIn('v.get("musica_lufs", -32)', fuente)
 
 
-class AnuncioJorge(unittest.TestCase):
-    def test_mismo_guion_otra_voz_y_se_publica(self):
+class VozAnuncioTurnada(unittest.TestCase):
+    def test_se_turna(self):
+        from fabrica.__main__ import voz_del_anuncio as v
+        self.assertEqual(v({}, []), "jorge")  # los de antes eran con tu voz
+        self.assertEqual(v({}, [{"categoria": "anuncio"}]), "jorge")
+        self.assertEqual(v({}, [{"categoria": "anuncio", "voz_anuncio": "jorge"}]), "yo")
+        self.assertEqual(v({}, [{"categoria": "anuncio", "voz_anuncio": "yo"},
+                                {"categoria": "curiosidades", "voz_anuncio": ""}]), "jorge")
+
+    def test_fija(self):
+        from fabrica.__main__ import voz_del_anuncio as v
+        self.assertEqual(v({"anuncios": {"voces": "yo"}}, [{"categoria": "anuncio", "voz_anuncio": "yo"}]), "yo")
+
+    def test_un_solo_anuncio(self):
         from fabrica import __main__ as m
-        llamadas = []
-        with mock.patch.object(m, "hacer_video", side_effect=lambda c, t, o: llamadas.append((c, t, o))):
-            tema = {"tema": "Promo salas", "_guion_escrito": {"guion": "hola"}}
-            m._anuncio_voz_jorge({}, {"voz": {"lector": "yo"}}, tema, {"descargar", "drive", "publicar"})
-        self.assertEqual(len(llamadas), 1)
-        cfg, tema2, opciones = llamadas[0]
-        self.assertEqual(cfg["voz"]["lector"], "edge")
+        from types import SimpleNamespace
+        with mock.patch.object(m, "hacer_video") as hv, \
+             mock.patch("fabrica.anuncios.tema_del_dia", return_value={"tema": "x", "categoria": "anuncio"}), \
+             mock.patch("fabrica.anuncios.tachar"), mock.patch.object(m, "_historial",
+                                                                       return_value=[{"categoria": "anuncio", "voz_anuncio": "yo"}]):
+            m.video_anuncio({}, SimpleNamespace(salidas="descargar,drive,publicar"))
+        self.assertEqual(hv.call_count, 1)
+        cfg, tema, _ = hv.call_args[0]
+        self.assertEqual(tema["voz_anuncio"], "jorge")
         self.assertEqual(cfg["voz"]["voz_hombre"], "es-MX-JorgeNeural-Male")
-        self.assertEqual(tema2["guion_listo"], {"guion": "hola"})
-        self.assertIn("publicar", opciones)
-
-    def test_solo_drive_si_se_pide(self):
-        from fabrica import __main__ as m
-        with mock.patch.object(m, "hacer_video") as hv:
-            m._anuncio_voz_jorge({"anuncios": {"version_jorge": "drive"}}, {}, {"tema": "x", "_guion_escrito": {"g": 1}},
-                                 {"descargar", "drive", "publicar"})
-        self.assertNotIn("publicar", hv.call_args[0][2])
-
-    def test_se_puede_apagar(self):
-        from fabrica import __main__ as m
-        with mock.patch.object(m, "hacer_video") as hv:
-            m._anuncio_voz_jorge({"anuncios": {"version_jorge": "no"}}, {}, {"tema": "x", "_guion_escrito": {}}, set())
-        hv.assert_not_called()
 
 
 if __name__ == "__main__":

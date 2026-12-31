@@ -201,6 +201,6 @@ carpeta_fotos = "mis fotos"  # dentro de la carpeta anterior, una subcarpeta por
 plataformas = ["youtube", "facebook", "x", "threads"]   # las que tienes conectadas en Upload-Post
 
 [anuncios]
-# 2ª versión de cada anuncio con la voz de Jorge (mismo guion): "publicar" = se publica igual
-# que el normal, "drive" = solo a tu Drive, "no" = no se hace.
-version_jorge = "publicar"
+# Un solo anuncio al día; la voz se turna: un día la tuya, el siguiente Jorge (es-MX-JorgeNeural).
+# "turnar" (normal), "yo" = siempre la tuya, "jorge" = siempre Jorge.
+voces = "turnar"
