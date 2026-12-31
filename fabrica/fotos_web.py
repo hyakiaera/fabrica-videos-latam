@@ -75,12 +75,36 @@ def _bajar(url: str, ruta: Path) -> Path | None:
     return None
 
 
-def _og_image(url: str) -> str:
-    """Foto principal de una nota (la que sale al compartirla en redes)."""
+_NO_ES_FOTO = re.compile(r"(?i)logo|icon|avatar|author|autor|perfil|profile|sprite|banner|publicidad|advert|ads?[/_-]|"
+                         r"pixel|placeholder|blank|spacer|newsletter|whatsapp|facebook|twitter|instagram|tiktok|youtube|"
+                         r"telegram|share|social|emoji|badge|widget|\.gif|\.svg")
+_PALABRAS_VACIAS = set("""el la los las un una unos unas de del al y o en por para con sin que se su sus es son fue han ha
+lo le les como mas más muy ya no si sí sobre entre tras desde hasta este esta estos estas ese esa the a an of and in on for
+to with from by at is are was""".split())
+
+
+def _claves(texto: str) -> set[str]:
+    import unicodedata
+    t = unicodedata.normalize("NFKD", (texto or "").lower()).encode("ascii", "ignore").decode()
+    return {w for w in re.findall(r"[a-z0-9]{3,}", t) if w not in _PALABRAS_VACIAS}
+
+
+def _atributo(tag: str, *nombres: str) -> str:
+    for n in nombres:
+        m = re.search(rf'\b{n}\s*=\s*["\']([^"\']+)', tag, re.I)
+        if m:
+            return unescape(m.group(1)).strip()
+    return ""
+
+
+def _html(url: str) -> str:
     try:
-        html = requests.get(url, headers=CABECERAS, timeout=15).text[:200_000]
+        return requests.get(url, headers=CABECERAS, timeout=15).text[:600_000]
     except requests.RequestException:
         return ""
+
+
+def _og_de_html(html: str) -> str:
     for patron in (r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)',
                    r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image',
                    r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)'):
@@ -90,8 +114,48 @@ def _og_image(url: str) -> str:
     return ""
 
 
+def _og_image(url: str) -> str:
+    """Foto principal de una nota (la que sale al compartirla en redes)."""
+    return _og_de_html(_html(url))
+
+
+def fotos_de_la_nota(html: str, base: str, titulo: str, maximo: int = 3) -> list[str]:
+    """Fotos de DENTRO del artículo que son de la noticia: solo las del cuerpo cuya descripción
+    (alt/título/pie) o nombre de archivo habla de lo mismo que el titular. Fuera logos, autores,
+    anuncios, redes y las miniaturas de «otras noticias». (Idea de HYAKIAERA Deportes, del dueño.)"""
+    from urllib.parse import urljoin, unquote
+    zona = re.search(r"(?is)<article[^>]*>(.*?)</article>", html)
+    zona = zona.group(1) if zona and len(zona.group(1)) > 500 else html
+    zona = re.sub(r'(?is)<(div|section|ul|aside)[^>]+(?:class|id)=["\'][^"\']*(?:related|relacionad|recomend|mas-leid|'
+                  r'trending|outbrain|taboola|newsletter|comment|sidebar|te-puede|tambien)[^"\']*["\'][^>]*>.*?</\1>', " ", zona)
+    zona = re.sub(r"(?is)<aside\b.*?</aside>|<footer\b.*?</footer>|<nav\b.*?</nav>", " ", zona)
+    claves = _claves(titulo)
+    if len(claves) < 2:
+        return []
+    fotos: list[str] = []
+    for tag in re.findall(r"(?is)<img\b[^>]*>", zona):
+        src = _atributo(tag, "data-src", "data-lazy-src", "data-original", "src")
+        if not src or src.startswith("data:"):
+            continue
+        texto = " ".join((_atributo(tag, "alt", "title", "data-caption"), unquote(src.rsplit("/", 1)[-1])))
+        if _NO_ES_FOTO.search(src) or _NO_ES_FOTO.search(texto):
+            continue
+        ancho, alto = _atributo(tag, "width"), _atributo(tag, "height")
+        if (ancho.isdigit() and int(ancho) < 300) or (alto.isdigit() and int(alto) < 200):
+            continue  # iconos y miniaturas
+        if len(claves & _claves(texto)) < 2:
+            continue  # su descripción no habla de la noticia (o no tiene): no se usa
+        url = urljoin(base, src)
+        if url.startswith("http") and url not in fotos:
+            fotos.append(url)
+        if len(fotos) >= maximo:
+            break
+    return fotos
+
+
 def noticias(consulta: str, maximo: int = 8) -> list[tuple[str, str, str]]:
-    """[(url_imagen, medio, url_nota)] de las noticias más recientes del tema."""
+    """[(url_imagen, medio, url_nota)] de las noticias más recientes del tema: la foto principal
+    de cada nota y además las fotos de dentro del artículo que son de esa misma noticia."""
     try:
         r = requests.get(f"https://www.bing.com/news/search?q={quote(consulta)}&format=rss&setlang=es",
                          headers=CABECERAS, timeout=30)
@@ -99,17 +163,23 @@ def noticias(consulta: str, maximo: int = 8) -> list[tuple[str, str, str]]:
     except requests.RequestException:
         xml = ""
     resultados = []
+    vistas: set[str] = set()
     for item in re.findall(r"<item>(.*?)</item>", xml, re.S)[: maximo * 2]:
         enlace = unescape((re.search(r"<link>(.*?)</link>", item, re.S) or [None, ""])[1]).strip()
         destino = parse_qs(urlparse(enlace).query).get("url", [enlace])[0]
+        titulo = unescape((re.search(r"<title>(.*?)</title>", item, re.S) or [None, ""])[1]).strip()
         medio = re.search(r"<News:Source>(.*?)</News:Source>", item, re.S)
+        medio = unescape(medio.group(1)) if medio else urlparse(destino).netloc
         miniatura = re.search(r"<News:Image>(.*?)</News:Image>", item, re.S)
-        imagen = _og_image(destino) if destino else ""
+        html = _html(destino) if destino else ""
+        imagen = _og_de_html(html)
         if not imagen and miniatura:
             imagen = unescape(miniatura.group(1)).strip() + "&w=1200&h=1200&c=7"
-        if imagen:
-            resultados.append((imagen, unescape(medio.group(1)) if medio else urlparse(destino).netloc, destino))
-        if len(resultados) >= maximo:
+        for foto in ([imagen] if imagen else []) + (fotos_de_la_nota(html, destino, titulo) if html else []):
+            if foto not in vistas:
+                vistas.add(foto)
+                resultados.append((foto, medio, destino))
+        if len(resultados) >= maximo * 2:
             break
     return resultados
 
@@ -226,8 +296,10 @@ class Banco:
             # Escudos y logos: el de Wikipedia es el oficial y casi nunca falla.
             nombre = re.sub(r"\b(logo|escudo|emblema|oficial|de|del)\b", " ", consulta, flags=re.I)
             fuentes += imagen_wikipedia(" ".join(nombre.split()))
-        fuentes += bing_imagenes(consulta) + bing_imagenes(consulta, vertical=False)
-        fuentes += (noticias(consulta) if con_noticias else []) + openverse(consulta)
+        # Primero las fotos de las noticias (la principal y las de dentro del artículo): son de
+        # ESE hecho. Luego la búsqueda de imágenes y Openverse.
+        fuentes += noticias(consulta) if con_noticias else []
+        fuentes += bing_imagenes(consulta) + bing_imagenes(consulta, vertical=False) + openverse(consulta)
         lista = []
         es_logo = bool(re.search(r"\b(logo|escudo|emblema|bandera)\b", consulta, re.I))
         for k, (url, credito, pagina) in enumerate(fuentes):

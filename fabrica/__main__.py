@@ -99,7 +99,13 @@ def hacer_video(cfg: dict, tema: dict, opciones_salida: set[str]) -> Path:
         except Exception as e:
             logger.warning(f"Ficha de datos: no disponible ({e})")
     tema.setdefault("evitar_arranques", [e.get("arranque", "") for e in _historial()[-10:] if e.get("arranque")])
-    datos = guion.escribir(cfg, tema, estilo, fotos_propias)
+    if tema.get("guion_listo"):  # (2ª versión del anuncio) el MISMO guion, otra voz
+        import copy
+        datos = copy.deepcopy(tema["guion_listo"])
+    else:
+        datos = guion.escribir(cfg, tema, estilo, fotos_propias)
+        import copy
+        tema["_guion_escrito"] = copy.deepcopy(datos)
     datos.setdefault("categoria", tema.get("categoria", ""))
     datos["estilo_clave"] = tema.get("estilo", "")
     if tema.get("miniatura"):
@@ -281,7 +287,30 @@ def video_anuncio(cfg: dict, args) -> int:
         logger.exception(f"Falló el anuncio '{tema['tema']}': {e}")
         return 1
     anuncios.tachar(ajustes, tema, trabajo)
+    _anuncio_voz_jorge(cfg, ajustes, tema, opciones)
     return 0
+
+
+def _anuncio_voz_jorge(cfg: dict, ajustes: dict, tema: dict, opciones: set[str]) -> None:
+    """2ª versión del anuncio: el mismo guion leído por Jorge (voz es-MX-JorgeNeural), para
+    comparar con la voz de siempre. Por defecto solo va a tu Drive (no se publica, para no
+    repetir el anuncio en tus redes). [anuncios] version_jorge = "drive" | "publicar" | "no"."""
+    import copy
+    modo = str(cfg.get("anuncios", {}).get("version_jorge", "drive")).lower().strip()
+    if modo in ("no", "", "false", "0") or not tema.get("_guion_escrito"):
+        return
+    jorge = copy.deepcopy(ajustes)
+    v = jorge.setdefault("voz", {})
+    v.update(lector="edge", genero="hombre", voz_hombre="es-MX-JorgeNeural-Male", clonar=False, yo_pulir=False)
+    tema2 = copy.deepcopy(tema)
+    tema2["guion_listo"] = tema.pop("_guion_escrito")
+    tema2.pop("_guion_escrito", None)
+    tema2["tema"] = f"{tema['tema']} (voz Jorge)"
+    salidas2 = set(opciones) if modo == "publicar" else {o for o in opciones if o != "publicar"}
+    try:
+        hacer_video(jorge, tema2, salidas2)
+    except Exception as e:
+        logger.warning(f"El anuncio con la voz de Jorge no se pudo hacer (el normal sí quedó): {e}")
 
 
 def video_horizontal(cfg: dict, args) -> int:

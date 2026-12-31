@@ -122,7 +122,7 @@ def preparar_cfg(cfg: dict) -> dict:
     v = nuevo.setdefault("voz", {})
     v["lector"] = "yo"                               # tu voz
     v["yo_pulir"] = bool(a.get("pulir_con_hyako", True))  # + tu modelo HYAKO_LOCUTOR
-    nuevo["video"]["musica_lufs"] = float(a.get("musica_lufs", -28))
+    nuevo["video"]["musica_lufs"] = float(a.get("musica_lufs", -30))
     nuevo.setdefault("imagenes", {})["max_imagenes"] = int(a.get("max_imagenes", 12))
     return nuevo
 

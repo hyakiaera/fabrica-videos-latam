@@ -150,7 +150,7 @@ def clip(g: dict, segundos: float, aspecto: str, estilo: str, salida: Path) -> P
         dibujo = {"barras": _barras, "cifra": _cifra, "tarjeta": _tarjeta}[g["tipo"]]
         dibujo(d, g, progreso, (caja[0], caja[1] + desplazamiento, caja[2], caja[3] + desplazamiento),
                paleta, letras)
-        if g.get("fuente"):
+        if g.get("fuente") and g.get("mostrar_fuente"):  # el dueño no quiere ver de dónde salió
             d.text((x0 + 50, y1 - 45 + desplazamiento), f"Fuente: {g['fuente']}"[:60], font=letras["fuente"],
                    fill=texto)
         proceso.stdin.write(img.tobytes())

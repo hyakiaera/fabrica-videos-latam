@@ -125,6 +125,7 @@ comando_clonar = ""
 aspecto = "9:16"            # 9:16, 16:9 o 1:1
 musica = "random"           # "random" o "" para sin música
 volumen_musica = 0.15
+musica_lufs = -32          # volumen fijo de la música en TODOS los videos (más negativo = más bajo; la voz anda por -16)
 tamano_letra = 70
 grosor_borde = 2.5
 posicion_subtitulos = "custom"
@@ -198,3 +199,8 @@ carpeta_fotos = "mis fotos"  # dentro de la carpeta anterior, una subcarpeta por
 [publicar]
 # Usa Upload-Post (integración que ya trae MoneyPrinterTurbo).
 plataformas = ["youtube", "facebook", "x", "threads"]   # las que tienes conectadas en Upload-Post
+
+[anuncios]
+# 2ª versión de cada anuncio con la voz de Jorge (mismo guion): "drive" = solo a tu Drive,
+# "publicar" = también se publica, "no" = no se hace.
+version_jorge = "drive"

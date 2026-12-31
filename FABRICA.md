@@ -569,3 +569,26 @@ En la PC las mismas casillas están en el panel (`panel-fabrica.bat` → Ajustes
   - El proceso **«Despertar por el cerebro»** revisa el buzón cada 10 minutos. Si hay órdenes, arranca la fábrica.
   - El cerebro también puede despertarla al instante con un `repository_dispatch` de tipo `hyakiaera`.
 - **Lo que nunca hace por orden del cerebro:** dinero real, borrar cosas, cambiar claves o cambiar su propio código.
+
+## 25. Mejoras de calidad (letras, música, fotos, fuentes, anuncio con Jorge)
+
+- **Letras que no se salen**: el rebote de la animación agrandaba la letra ~9% y se cortaba en las
+  orillas. Ahora el texto se acomoda al 80% del ancho (su caja es del 90%), descuenta el borde de
+  la letra y, si una frase no cabe en 3 líneas, la letra se achica sola (hasta 85%). Los estilos
+  más grandes bajaron a 76.
+- **Música baja en TODOS los videos**: antes solo horizontales y anuncios ajustaban el volumen de
+  la canción; los verticales usaban la canción tal cual al 15% y algunas tapaban la voz. Ahora toda
+  canción se lleva a -32 LUFS (la voz anda por -16): muy por debajo de la voz. `[video] musica_lufs`.
+- **Nunca dice de dónde salió la noticia**: la IA tiene la regla, y además se borran del guion,
+  título y escenas «según…», «informó…», «(EFE)», «medios locales reportan…», páginas web y
+  «Fuente: …» (`fabrica/sin_fuentes.py`). Las gráficas ya no muestran «Fuente: …».
+- **Fotos reales de la noticia**: de cada noticia se toma la foto principal y además las fotos de
+  dentro del artículo cuya descripción habla de lo mismo (fuera logos, autores, anuncios, redes y
+  «otras noticias»). Se revisan primero, antes que la búsqueda de imágenes. Idea tomada de la
+  herramienta HYAKIAERA Deportes del dueño.
+- **La revisión de imágenes ya no se apaga**: antes, si rechazaba 6 imágenes se desactivaba y
+  entraban fotos de otra cosa. Ahora una imagen que no encaja nunca entra (mejor repetir una buena).
+  `[imagenes] apagar_revision_si_rechaza = true` vuelve a lo de antes.
+- **Anuncio con la voz de Jorge**: cada anuncio se hace también con el MISMO guion leído por Jorge
+  (es-MX-JorgeNeural). Va solo a Drive (`anuncios muebleria/<fecha>`, «… (voz Jorge)»), no se publica.
+  `[anuncios] version_jorge = "drive" | "publicar" | "no"`.

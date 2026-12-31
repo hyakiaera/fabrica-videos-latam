@@ -193,7 +193,7 @@ def preparar_cfg(cfg: dict) -> dict:
     v = nuevo.setdefault("voz", {})
     v["lector"] = "yo"
     v["yo_pulir"] = bool(h.get("pulir_con_hyako", True))
-    nuevo["video"]["musica_lufs"] = float(h.get("musica_lufs", -30))  # música bien por debajo de tu voz
+    nuevo["video"]["musica_lufs"] = float(h.get("musica_lufs", -32))  # música bien por debajo de tu voz
     a = nuevo.setdefault("avatar", {})
     if h.get("avatar", True):  # tú al inicio, a la mitad y al final ([horizontal] avatar = false lo quita)
         a["modo"] = "tres momentos"

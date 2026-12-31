@@ -1293,6 +1293,14 @@ def combine_videos(
     return combined_video_path
 
 
+def _safe_subtitle_width(video_width, font_size, stroke_width, bg_color, rounded):
+    """Ancho útil para el texto de un subtítulo (Fábrica): como máximo el 80% del video (la caja
+    es del 90%; el rebote agranda ~9%), menos el borde de la letra y el relleno de la caja."""
+    pad_x = int(font_size * (0.4 if (rounded and bg_color) else 0.6)) if bg_color else 0
+    caja = video_width * 0.9 - 2 * pad_x
+    return max(1, int(min(caja, video_width * 0.8)) - 2 * int(stroke_width) - int(font_size * 0.05))
+
+
 def wrap_text(text, max_width, font="Arial", fontsize=60, *, shaped=None, fallbacks=None):
     # 字幕换行必须在真正创建 TextClip 前完成，否则 MoviePy 只会按原始文本
     # 计算渲染区域。这里用 PIL 按当前字体和字号测量宽度，确保每一行都尽量
@@ -1656,6 +1664,31 @@ def generate_video(
     shaped_font = font_path
 
     def create_text_clip(subtitle_item):
+        # Fábrica: si la frase no cabe en 3 líneas dentro del margen seguro, la letra se
+        # achica sola (hasta 85%) para esa frase; nunca se sale de la pantalla.
+        base_size = int(params.font_size)
+        size = base_size
+        try:
+            phrase = subtitle_item[1]
+            if not subtitle_shaping.needs_shaping(phrase):
+                while size > int(base_size * 0.85):
+                    limit = _safe_subtitle_width(video_width, size, params.stroke_width,
+                                                 resolve_subtitle_background_color(),
+                                                 getattr(params, "rounded_subtitle_background", False))
+                    wrapped, _ = wrap_text(phrase, max_width=limit, font=font_path, fontsize=size)
+                    if wrapped.count("\n") < 3:  # hasta 3 líneas con su tamaño normal
+                        break
+                    size -= 4
+        except Exception as exc:
+            logger.warning(f"subtitle auto-size failed: {exc}")
+            size = base_size
+        params.font_size = size
+        try:
+            return _create_text_clip(subtitle_item)
+        finally:
+            params.font_size = base_size
+
+    def _create_text_clip(subtitle_item):
         params.font_size = int(params.font_size)
         params.stroke_width = int(params.stroke_width)
         phrase = subtitle_item[1]
@@ -1676,7 +1709,12 @@ def generate_video(
         # padding 再换行，避免长英文或大字号刚好撑满 90% 视频宽度后，
         # 文字贴到背景框边缘，看起来像被裁切。普通矩形背景和圆角背景
         # 都走这条逻辑；无背景字幕则保持原有最大宽度。
-        text_max_width = max(1, int(max_width) - 2 * pad_x)
+        # Fábrica: el texto se acomoda un poco más angosto que su caja (borde + holgura), para que
+        # el borde de la letra nunca quede recortado en las orillas.
+        # El rebote de la animación agranda la letra hasta ~9%: el texto se acomoda al 80% del
+        # ancho para que al crecer siga dentro de su caja del 90% y no se corte en las orillas.
+        text_max_width = _safe_subtitle_width(video_width, params.font_size, params.stroke_width,
+                                              bg_color, rounded_bg_enabled)
         wrapped_txt, txt_height = wrap_text(
             phrase,
             max_width=text_max_width,

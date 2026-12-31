@@ -1,0 +1,86 @@
+"""Mejoras de calidad: letras dentro del margen, música baja en todos los videos, guion sin
+fuentes, fotos de dentro de la noticia y anuncio con la voz de Jorge."""
+import unittest
+from pathlib import Path
+from unittest import mock
+
+
+class SinFuentes(unittest.TestCase):
+    def test_quita_atribuciones(self):
+        from fabrica.sin_fuentes import sin_fuentes
+        self.assertEqual(sin_fuentes("Según ESPN, Messi firmó con el club."), "Messi firmó con el club.")
+        self.assertEqual(sin_fuentes("El equipo ganó 3 a 1, informó el diario Récord."), "El equipo ganó 3 a 1.")
+        self.assertEqual(sin_fuentes("(EFE) El presidente habló hoy."), "El presidente habló hoy.")
+        self.assertEqual(sin_fuentes("Medios locales reportan que hubo un sismo."), "Hubo un sismo.")
+        self.assertNotIn("www", sin_fuentes("Mira www.ejemplo.com hoy."))
+
+    def test_no_toca_palabras_normales(self):
+        from fabrica.sin_fuentes import sin_fuentes
+        self.assertEqual(sin_fuentes("Marca un gol en el minuto 90."), "Marca un gol en el minuto 90.")
+
+    def test_limpia_todo_el_guion(self):
+        from fabrica.sin_fuentes import limpiar_datos
+        datos = {"guion": "Según Reuters, subió el dólar.", "titulo": "Sube el dólar - Infobae",
+                 "escenas": [{"texto": "Según Reuters, subió el dólar."}]}
+        limpiar_datos(datos, [("Sube el dólar", "Infobae", "https://x")])
+        self.assertEqual(datos["guion"], "Subió el dólar.")
+        self.assertEqual(datos["titulo"], "Sube el dólar")
+        self.assertEqual(datos["escenas"][0]["texto"], "Subió el dólar.")
+
+
+class FotosDeLaNota(unittest.TestCase):
+    HTML = """<html><article><p>texto largo """ + "x" * 600 + """</p>
+      <img src="/fotos/messi-inter-miami-gol.jpg" alt="Messi celebra su gol con Inter Miami" width="1200">
+      <img src="/img/logo-diario.png" alt="Logo">
+      <img src="/img/autor.jpg" alt="Juan Pérez, autor">
+      <img src="/img/otra.jpg" alt="Receta de tamales">
+      <img src="/img/foto2.jpg" alt="Inter Miami y Messi en el estadio" width="800">
+      <div class="related-news"><img src="/img/rel.jpg" alt="Messi Inter Miami otra nota"></div>
+    </article></html>"""
+
+    def test_solo_las_de_la_noticia(self):
+        from fabrica.fotos_web import fotos_de_la_nota
+        fotos = fotos_de_la_nota(self.HTML, "https://diario.com/nota", "Messi marca doblete con Inter Miami")
+        self.assertEqual(fotos, ["https://diario.com/fotos/messi-inter-miami-gol.jpg", "https://diario.com/img/foto2.jpg"])
+
+
+class Letras(unittest.TestCase):
+    def test_margen_seguro(self):
+        from app.services.video import _safe_subtitle_width
+        self.assertLessEqual(_safe_subtitle_width(1080, 70, 3, None, False), int(1080 * 0.8))
+        self.assertLess(_safe_subtitle_width(1080, 70, 0, "#000000", False), int(1080 * 0.8))
+
+    def test_looks_no_tan_grandes(self):
+        from fabrica.edicion import LOOKS
+        self.assertTrue(all(l["font_size"] <= 76 for l in LOOKS.values()))
+
+
+class Musica(unittest.TestCase):
+    def test_vertical_tambien_se_baja(self):
+        fuente = (Path(__file__).resolve().parent.parent / "fabrica" / "video.py").read_text(encoding="utf-8")
+        self.assertIn('v.get("musica_lufs", -32)', fuente)
+
+
+class AnuncioJorge(unittest.TestCase):
+    def test_mismo_guion_otra_voz_sin_publicar(self):
+        from fabrica import __main__ as m
+        llamadas = []
+        with mock.patch.object(m, "hacer_video", side_effect=lambda c, t, o: llamadas.append((c, t, o))):
+            tema = {"tema": "Promo salas", "_guion_escrito": {"guion": "hola"}}
+            m._anuncio_voz_jorge({}, {"voz": {"lector": "yo"}}, tema, {"descargar", "drive", "publicar"})
+        self.assertEqual(len(llamadas), 1)
+        cfg, tema2, opciones = llamadas[0]
+        self.assertEqual(cfg["voz"]["lector"], "edge")
+        self.assertEqual(cfg["voz"]["voz_hombre"], "es-MX-JorgeNeural-Male")
+        self.assertEqual(tema2["guion_listo"], {"guion": "hola"})
+        self.assertNotIn("publicar", opciones)
+
+    def test_se_puede_apagar(self):
+        from fabrica import __main__ as m
+        with mock.patch.object(m, "hacer_video") as hv:
+            m._anuncio_voz_jorge({"anuncios": {"version_jorge": "no"}}, {}, {"tema": "x", "_guion_escrito": {}}, set())
+        hv.assert_not_called()
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -122,7 +122,9 @@ def escribir(cfg: dict, tema: dict, estilo: Estilo, fotos_propias: dict | None =
         + ENTRETENIDO +
         "REGLA DE ORO: usa solo los hechos de los titulares y del contenido dados; no inventes "
         "cifras, fechas, nombres, historias de fondo ni declaraciones. Si falta un dato, habla en "
-        "general o plantéalo como pregunta. Respondes SOLO JSON válido."
+        "general o plantéalo como pregunta. NUNCA digas de dónde salió la noticia: nada de "
+        "«según…», «informó…», «reportó…», nombres de periódicos, canales, agencias o páginas web; "
+        "cuéntalo como hechos. Respondes SOLO JSON válido."
     )
     usuario = f"""Tema: {tema['tema']}
 Categoría: {tema.get('categoria', '')}
@@ -158,7 +160,7 @@ Devuelve este JSON:
 
 GRÁFICAS: cuando una escena da CIFRAS que están en los titulares o el contenido (precios, %,
 goles, récords, rankings), pon en "grafica" en vez de null:
- - barras: {{"tipo": "barras", "titulo": "máx 30 letras", "datos": [["Intel", -29], ["Nasdaq", -2.4]], "unidad": "%", "fuente": "medio"}}
+ - barras: {{"tipo": "barras", "titulo": "máx 30 letras", "datos": [["Intel", -29], ["Nasdaq", -2.4]], "unidad": "%"}}
  - una cifra grande: {{"tipo": "cifra", "titulo": "máx 30 letras", "valor": -29, "unidad": "%", "detalle": "texto corto"}}
  - una tarjeta de texto (ofertas, datos de contacto, conclusión): {{"tipo": "tarjeta", "titulo": "máx 24 letras", "lineas": ["máx 5 líneas cortas"]}}
  - un MAPA animado cuando la noticia pasa en un lugar concreto (accidente, partido, tormenta, ciudad, negocio):
@@ -210,6 +212,9 @@ REGLAS PARA LAS IMÁGENES (muy importante, deben encajar con lo que se narra):
     for e in datos.get("escenas", []):
         if e.get("texto"):
             e["texto"] = _ganchos.humanizar(e["texto"])
+    # Nunca se dice de dónde salió la noticia (ni «según ESPN», ni «(EFE)», ni páginas web).
+    from fabrica import sin_fuentes
+    sin_fuentes.limpiar_datos(datos, tema.get("fuentes", []))
     # Revisión de pronunciación del guion final (nombres y palabras en inglés).
     from fabrica import pronunciar
     datos["pronunciacion"] = pronunciar.revisar(cfg, datos["guion"], datos.get("pronunciacion"))

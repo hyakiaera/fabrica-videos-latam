@@ -554,7 +554,10 @@ def para_escenas(cfg: dict, escenas: list[dict], estilo: Estilo, aspecto: str,
                     logger.info(f"Escena {i}: la imagen no encaja con el guion, se intenta otra")
                 # Si la revisión rechaza casi todo, el problema es la revisión: se apaga.
                 with candado:
-                    if revisar and conteo["rechazadas"] >= 6 and conteo["ia"] == 0:
+                    # Solo si el dueño lo pide: si no, una imagen que no encaja NUNCA entra
+                    # (antes se apagaba y salían fotos de otra cosa).
+                    if (revisar and im.get("apagar_revision_si_rechaza", False)
+                            and conteo["rechazadas"] >= 6 and conteo["ia"] == 0):
                         logger.warning("La revisión de imágenes rechaza demasiado; se desactiva en este video")
                         revisar = False
             elif fuente == "wikimedia":
