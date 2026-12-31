@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-31 00:56 UTC",
+ "fecha": "2026-12-31 02:58 UTC",
  "conexiones": {
   "viralfinder": {
    "color": "verde",
@@ -22,8 +22,8 @@
    "texto": "Google Drive: conectado"
   },
   "cerebro": {
-   "color": "verde",
-   "texto": "Conectada al cerebro por el buzón de GitHub (el cerebro lo revisa cada 2 minutos)"
+   "color": "rojo",
+   "texto": "No llego al cerebro: https://cerebro.resalefurniturehouston.online respondió 502 (no es el cerebro: ¿Cloudflare o túnel caído?)"
   },
   "pub_youtube_desvergue": {
    "color": "rojo",

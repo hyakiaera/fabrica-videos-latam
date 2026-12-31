@@ -9195,13 +9195,14 @@
    "#HuffPost",
    "#LatinoStars"
   ],
-  "publicado": false,
+  "publicado": true,
   "credito_musica": "Música: «Easy Lemon» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
   "descripcion": "Descubre el misterio detrás de la lista de HuffPost con los 29 famosos latinos que no usan su nombre real. Las celebridades que admiras cambiaron su identidad para alcanzar el estrellato. ¿Conocías sus nombres de pila?",
   "musica": "Easy Lemon.mp3",
   "edicion": "amarillo",
   "calidad": [],
-  "arranque": "El 100 % de estos veintinueve famosos latinos oculta su nombre real."
+  "arranque": "El 100 % de estos veintinueve famosos latinos oculta su nombre real.",
+  "publicado_mejor": true
  },
  {
   "mezcla": "anuncio",
@@ -9231,6 +9232,35 @@
   "musica": "Inspired-28lufs.mp3",
   "edicion": "clasico",
   "calidad": [],
-  "arranque": "Deja de buscar muebles caros."
+  "arranque": "Deja de buscar muebles caros.",
+  "publicado_mejor": null
+ },
+ {
+  "mezcla": "curiosidades",
+  "numero": 341,
+  "fecha": "2026-12-31T02:51",
+  "tema": "3 máquinas baratas para iniciar un negocio rentable desde casa",
+  "categoria": "curiosidades",
+  "estilo": "artistico",
+  "titulo": "3 máquinas baratas para emprender con éxito desde casa",
+  "archivo": "salida/2026-12-31/curiosidades/3-maquinas-baratas-para-iniciar-un-negocio-rentable-desde-ca #341.mp4",
+  "automatico": true,
+  "nota": 72.0,
+  "drive": "2026-12-31/curiosidades/3-maquinas-baratas-para-iniciar-un-negocio-rentable-desde-ca #341.mp4",
+  "hashtags": [
+   "#emprendimiento",
+   "#negociosrentables",
+   "#trabajardesdecasa",
+   "#pequeñosnegocios",
+   "#sidehustle",
+   "#finanzaspersonales"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Carefree» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre cómo iniciar un pequeño negocio rentable desde tu hogar con herramientas accesibles y modelos que funcionan casi en piloto automático. Te mostramos tres opciones prácticas con mínima inversión.",
+  "musica": "Carefree.mp3",
+  "edicion": "caja_negra",
+  "calidad": [],
+  "arranque": "Terminó generando ingresos en automático."
  }
 ]
