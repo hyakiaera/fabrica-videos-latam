@@ -9320,5 +9320,34 @@
   "edicion": "amarillo",
   "calidad": [],
   "arranque": "Antes creaban millonarios en una noche."
+ },
+ {
+  "voz_anuncio": "",
+  "mezcla": "",
+  "numero": 344,
+  "fecha": "2026-12-31T23:29",
+  "tema": "La Cueva de Naica: El infierno subterráneo en México donde los cristales gigantes te matan en 10 minutos",
+  "categoria": "documental",
+  "estilo": "noticiero",
+  "titulo": "La Cueva de Naica: El infierno subterráneo donde los cristales te matan",
+  "archivo": "salida/videos horizontales/2026-12-31/la-cueva-de-naica-el-infierno-subterraneo-en-mexico-donde-lo #344.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "videos horizontales/2026-12-31/la-cueva-de-naica-el-infierno-subterraneo-en-mexico-donde-lo #344.mp4",
+  "hashtags": [
+   "#Naica",
+   "#CuevaDeLosCristales",
+   "#Chihuahua",
+   "#GeologiaExtrema",
+   "#MisteriosSubterraneos",
+   "#CienciaYExploracion"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Easy Lemon» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "A 300 metros bajo el desierto de Chihuahua existe un bosque de selenita colosal donde la belleza oculta una trampa térmica letal. Descubre la ciencia extrema, el misterio y el destino final de la legendaria Cueva de los Cristales de Naica.",
+  "musica": "Easy Lemon-32lufs.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "¿Entrarías a una cueva donde el aire te hierve en diez minutos?"
  }
 ]
