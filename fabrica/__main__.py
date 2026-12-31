@@ -293,10 +293,10 @@ def video_anuncio(cfg: dict, args) -> int:
 
 def _anuncio_voz_jorge(cfg: dict, ajustes: dict, tema: dict, opciones: set[str]) -> None:
     """2ª versión del anuncio: el mismo guion leído por Jorge (voz es-MX-JorgeNeural), para
-    comparar con la voz de siempre. Por defecto solo va a tu Drive (no se publica, para no
-    repetir el anuncio en tus redes). [anuncios] version_jorge = "drive" | "publicar" | "no"."""
+    comparar con la voz de siempre. Por defecto se publica igual que el normal (el dueño lo pidió).
+    [anuncios] version_jorge = "publicar" | "drive" | "no"."""
     import copy
-    modo = str(cfg.get("anuncios", {}).get("version_jorge", "drive")).lower().strip()
+    modo = str(cfg.get("anuncios", {}).get("version_jorge", "publicar")).lower().strip()
     if modo in ("no", "", "false", "0") or not tema.get("_guion_escrito"):
         return
     jorge = copy.deepcopy(ajustes)

@@ -590,5 +590,5 @@ En la PC las mismas casillas están en el panel (`panel-fabrica.bat` → Ajustes
   entraban fotos de otra cosa. Ahora una imagen que no encaja nunca entra (mejor repetir una buena).
   `[imagenes] apagar_revision_si_rechaza = true` vuelve a lo de antes.
 - **Anuncio con la voz de Jorge**: cada anuncio se hace también con el MISMO guion leído por Jorge
-  (es-MX-JorgeNeural). Va solo a Drive (`anuncios muebleria/<fecha>`, «… (voz Jorge)»), no se publica.
-  `[anuncios] version_jorge = "drive" | "publicar" | "no"`.
+  (es-MX-JorgeNeural). Se guarda en Drive (`anuncios muebleria/<fecha>`, «… (voz Jorge)») y se publica
+  en los mismos lugares que el anuncio normal. `[anuncios] version_jorge = "publicar" | "drive" | "no"`.

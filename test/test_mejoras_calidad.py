@@ -62,7 +62,7 @@ class Musica(unittest.TestCase):
 
 
 class AnuncioJorge(unittest.TestCase):
-    def test_mismo_guion_otra_voz_sin_publicar(self):
+    def test_mismo_guion_otra_voz_y_se_publica(self):
         from fabrica import __main__ as m
         llamadas = []
         with mock.patch.object(m, "hacer_video", side_effect=lambda c, t, o: llamadas.append((c, t, o))):
@@ -73,7 +73,14 @@ class AnuncioJorge(unittest.TestCase):
         self.assertEqual(cfg["voz"]["lector"], "edge")
         self.assertEqual(cfg["voz"]["voz_hombre"], "es-MX-JorgeNeural-Male")
         self.assertEqual(tema2["guion_listo"], {"guion": "hola"})
-        self.assertNotIn("publicar", opciones)
+        self.assertIn("publicar", opciones)
+
+    def test_solo_drive_si_se_pide(self):
+        from fabrica import __main__ as m
+        with mock.patch.object(m, "hacer_video") as hv:
+            m._anuncio_voz_jorge({"anuncios": {"version_jorge": "drive"}}, {}, {"tema": "x", "_guion_escrito": {"g": 1}},
+                                 {"descargar", "drive", "publicar"})
+        self.assertNotIn("publicar", hv.call_args[0][2])
 
     def test_se_puede_apagar(self):
         from fabrica import __main__ as m

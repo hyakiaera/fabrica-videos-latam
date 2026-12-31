@@ -201,6 +201,6 @@ carpeta_fotos = "mis fotos"  # dentro de la carpeta anterior, una subcarpeta por
 plataformas = ["youtube", "facebook", "x", "threads"]   # las que tienes conectadas en Upload-Post
 
 [anuncios]
-# 2ª versión de cada anuncio con la voz de Jorge (mismo guion): "drive" = solo a tu Drive,
-# "publicar" = también se publica, "no" = no se hace.
-version_jorge = "drive"
+# 2ª versión de cada anuncio con la voz de Jorge (mismo guion): "publicar" = se publica igual
+# que el normal, "drive" = solo a tu Drive, "no" = no se hace.
+version_jorge = "publicar"
