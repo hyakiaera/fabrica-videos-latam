@@ -9284,13 +9284,14 @@
    "#DerechosDeAutor",
    "#IndustriaMusical"
   ],
-  "publicado": false,
+  "publicado": true,
   "credito_musica": "Música: «Fluffing a Duck» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
   "descripcion": "Una filtración reveló que Suno AI utilizó millones de canciones con derechos de autor para entrenar su modelo. Descubre el debate que sacude a la industria musical y las nuevas medidas sobre pagos en plataformas digitales.",
   "musica": "Fluffing a Duck-32lufs.mp3",
   "edicion": "",
   "calidad": [],
-  "arranque": "Todos escucharon música generada."
+  "arranque": "Todos escucharon música generada.",
+  "publicado_mejor": true
  },
  {
   "voz_anuncio": "",
@@ -9349,5 +9350,35 @@
   "edicion": "",
   "calidad": [],
   "arranque": "¿Entrarías a una cueva donde el aire te hierve en diez minutos?"
+ },
+ {
+  "voz_anuncio": "",
+  "mezcla": "deportes",
+  "numero": 345,
+  "fecha": "2026-12-31T23:57",
+  "tema": "El impresionante avance del nuevo Estadio Nacional de Bukele",
+  "categoria": "deportes",
+  "estilo": "realista",
+  "titulo": "¡El nuevo Estadio Nacional de Bukele ya tiene 75 % de avance!",
+  "archivo": "salida/2026-12-31/deportes/el-impresionante-avance-del-nuevo-estadio-nacional-de-bukele #345.mp4",
+  "automatico": true,
+  "nota": 76.0,
+  "drive": "2026-12-31/deportes/el-impresionante-avance-del-nuevo-estadio-nacional-de-bukele #345.mp4",
+  "hashtags": [
+   "#NayibBukele",
+   "#ElSalvador",
+   "#EstadioNacional",
+   "#LaSelecta",
+   "#FutbolSalvadoreno",
+   "#Megaobras",
+   "#SoccerStadium"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Volatile Reaction» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "El presidente Nayib Bukele reveló imágenes del impresionante 75 % de avance en el nuevo Estadio Nacional de El Salvador. Así luce la colosal obra deportiva que transformará la región.",
+  "musica": "Volatile Reaction-32lufs.mp3",
+  "edicion": "caja_roja",
+  "calidad": [],
+  "arranque": "Tres megaobras que cambian El Salvador."
  }
 ]
