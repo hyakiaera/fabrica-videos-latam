@@ -1,5 +1,5 @@
 {
- "fecha": "2027-01-01 01:06 UTC",
+ "fecha": "2027-01-01 02:54 UTC",
  "conexiones": {
   "viralfinder": {
    "color": "verde",
@@ -22,8 +22,8 @@
    "texto": "Google Drive: conectado"
   },
   "cerebro": {
-   "color": "verde",
-   "texto": "Conectada al cerebro por el buzón de GitHub (el cerebro lo revisa cada 2 minutos)"
+   "color": "rojo",
+   "texto": "El cerebro no responde (la herramienta sigue trabajando)"
   },
   "pub_youtube_desvergue": {
    "color": "rojo",

@@ -9409,6 +9409,37 @@
   "musica": "Fluffing a Duck-30lufs.mp3",
   "edicion": "celeste",
   "calidad": [],
-  "arranque": "Nadie te dice que puedes tener muebles como nuevos a precios increíbles."
+  "arranque": "Nadie te dice que puedes tener muebles como nuevos a precios increíbles.",
+  "publicado_mejor": null
+ },
+ {
+  "voz_anuncio": "",
+  "mezcla": "curiosidades",
+  "numero": 347,
+  "fecha": "2027-01-01T02:54",
+  "tema": "Por qué NUNCA debes tirar el ticket de la gasolina en Estados Unidos",
+  "categoria": "curiosidades",
+  "estilo": "pizarra",
+  "titulo": "Cuidado con este fraude en la gasolina de Florida",
+  "archivo": "salida/2027-01-01/curiosidades/por-que-nunca-debes-tirar-el-ticket-de-la-gasolina-en-estado #347.mp4",
+  "automatico": true,
+  "nota": 86.8,
+  "drive": "2027-01-01/curiosidades/por-que-nunca-debes-tirar-el-ticket-de-la-gasolina-en-estado #347.mp4",
+  "hashtags": [
+   "#gasolina",
+   "#florida",
+   "#fraude",
+   "#consejos",
+   "#estadosunidos",
+   "#gasstation",
+   "#usa"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Sneaky Snitch» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre por qué nunca debes tirar el ticket de la gasolina en Estados Unidos y cómo evitar fraudes en el surtidor.",
+  "musica": "Sneaky Snitch-32lufs.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "El alza de precios cambia el consumo."
  }
 ]
