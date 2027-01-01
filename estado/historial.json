@@ -9501,5 +9501,34 @@
   "edicion": "",
   "calidad": [],
   "arranque": "Tres prisiones impenetrables."
+ },
+ {
+  "voz_anuncio": "",
+  "mezcla": "deportes",
+  "numero": 349,
+  "fecha": "2027-01-01T14:11",
+  "tema": "Cruz Azul rompe la maldición y logra el bicampeonato en la Liga MX",
+  "categoria": "deportes",
+  "estilo": "noticiero",
+  "titulo": "Cruz Azul rompe la maldición y logra el bicampeonato en la Liga MX",
+  "archivo": "salida/2027-01-01/deportes/cruz-azul-rompe-la-maldicion-y-logra-el-bicampeonato-en-la-l #349.mp4",
+  "automatico": true,
+  "nota": 78.0,
+  "drive": "2027-01-01/deportes/cruz-azul-rompe-la-maldicion-y-logra-el-bicampeonato-en-la-l #349.mp4",
+  "hashtags": [
+   "#CruzAzul",
+   "#LigaMX",
+   "#Apertura2026",
+   "#FutbolMexicano",
+   "#Chivas",
+   "#Bicampeonato"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Heroic Age» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Cruz Azul se consagra campeón del Apertura 2026 de la Liga MX tras vencer a Chivas y rompe su famosa maldición.",
+  "musica": "Heroic Age-32lufs.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "Cruz Azul lo hizo de nuevo."
  }
 ]
