@@ -9380,5 +9380,35 @@
   "edicion": "caja_roja",
   "calidad": [],
   "arranque": "Tres megaobras que cambian El Salvador."
+ },
+ {
+  "voz_anuncio": "jorge",
+  "mezcla": "anuncio",
+  "numero": 346,
+  "fecha": "2027-01-01T01:06",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡Houston, llegó la oportunidad perfecta para redecorar! Llegó mercancía nueva en comedores y recámaras, además de salas y colchones usados como nuevos: tenemos precios que no vas a creer, ¡ven a verlos y aparta el tuyo hoy!",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¡Houston, llegó la oportunidad perfecta para redecorar!",
+  "archivo": "salida/anuncios muebleria/2027-01-01/anuncio-muebleria-resale-furniture-houston-llego-la-oportuni #346.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2027-01-01/anuncio-muebleria-resale-furniture-houston-llego-la-oportuni #346.mp4",
+  "hashtags": [
+   "#muebleria",
+   "#houston",
+   "#mueblesnuevos",
+   "#mueblesusados",
+   "#comedores",
+   "#recamaras",
+   "#colchones"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Fluffing a Duck» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "¡Houston, llegó la oportunidad perfecta para redecorar! Comedores, recámaras, salas y colchones usados como nuevos. Visítanos en Mueblería.",
+  "musica": "Fluffing a Duck-30lufs.mp3",
+  "edicion": "celeste",
+  "calidad": [],
+  "arranque": "Nadie te dice que puedes tener muebles como nuevos a precios increíbles."
  }
 ]
