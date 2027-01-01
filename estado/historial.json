@@ -9434,13 +9434,14 @@
    "#gasstation",
    "#usa"
   ],
-  "publicado": false,
+  "publicado": true,
   "credito_musica": "Música: «Sneaky Snitch» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
   "descripcion": "Descubre por qué nunca debes tirar el ticket de la gasolina en Estados Unidos y cómo evitar fraudes en el surtidor.",
   "musica": "Sneaky Snitch-32lufs.mp3",
   "edicion": "",
   "calidad": [],
-  "arranque": "El alza de precios cambia el consumo."
+  "arranque": "El alza de precios cambia el consumo.",
+  "publicado_mejor": true
  },
  {
   "voz_anuncio": "",
@@ -9619,5 +9620,35 @@
   "edicion": "amarillo",
   "calidad": [],
   "arranque": "Antes buscabas su refrescante sombra."
+ },
+ {
+  "voz_anuncio": "",
+  "mezcla": "entretenimiento",
+  "numero": 352,
+  "fecha": "2027-01-01T23:50",
+  "tema": "El thriller psicológico de Netflix que batió todos los récords y nadie vio venir",
+  "categoria": "entretenimiento",
+  "estilo": "cinematografico",
+  "titulo": "El thriller psicológico de Netflix que batió récords y nadie vio venir",
+  "archivo": "salida/2027-01-01/entretenimiento/el-thriller-psicologico-de-netflix-que-batio-todos-los-recor #352.mp4",
+  "automatico": true,
+  "nota": 76.0,
+  "drive": "2027-01-01/entretenimiento/el-thriller-psicologico-de-netflix-que-batio-todos-los-recor #352.mp4",
+  "hashtags": [
+   "#netflix",
+   "#series",
+   "#thriller",
+   "#entretenimiento",
+   "#estrenos",
+   "#streaming",
+   "#suspenso"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Wallpaper» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre el sorprendente thriller psicológico que conquistó Netflix y superó todas las expectativas del año.",
+  "musica": "Wallpaper-32lufs.mp3",
+  "edicion": "verde_neon",
+  "calidad": [],
+  "arranque": "Nadie esperaba que una serie de misterio barriera con todo el año."
  }
 ]
