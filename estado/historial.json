@@ -9559,5 +9559,34 @@
   "edicion": "caja_negra",
   "calidad": [],
   "arranque": "Si vives en Houston y buscas amueblar tu casa, esto te importa."
+ },
+ {
+  "voz_anuncio": "",
+  "mezcla": "deportes",
+  "numero": 350,
+  "fecha": "2027-01-01T21:21",
+  "tema": "¿La joya mexicana Gilberto Mora al Barcelona?",
+  "categoria": "entretenimiento",
+  "estilo": "caricatura",
+  "titulo": "¡Gilberto Mora al FC Barcelona! La cumbre que paraliza al fútbol",
+  "archivo": "salida/2027-01-01/entretenimiento/la-joya-mexicana-gilberto-mora-al-barcelona #350.mp4",
+  "automatico": true,
+  "nota": 72.0,
+  "drive": "2027-01-01/entretenimiento/la-joya-mexicana-gilberto-mora-al-barcelona #350.mp4",
+  "hashtags": [
+   "#GilbertoMora",
+   "#FCBarcelona",
+   "#LigaMX",
+   "#Deco",
+   "#FutbolMexicano",
+   "#Fichajes"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Monkeys Spinning Monkeys» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "¿Gilberto Mora rumbo al FC Barcelona? Te contamos todo sobre la reunión entre Deco y Rafaela Pimenta y el impresionante valor del futbolista mexicano en el mercado.",
+  "musica": "Monkeys Spinning Monkeys-32lufs.mp3",
+  "edicion": "caja_roja",
+  "calidad": [],
+  "arranque": "Veinticinco millones de euros es lo que cuesta la joya Gilberto Mora."
  }
 ]
