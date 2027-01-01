@@ -9530,5 +9530,34 @@
   "edicion": "",
   "calidad": [],
   "arranque": "Cruz Azul lo hizo de nuevo."
+ },
+ {
+  "voz_anuncio": "yo",
+  "mezcla": "anuncio",
+  "numero": 350,
+  "fecha": "2027-01-01T20:58",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡Houston, aprovecha que llegó mercancía nueva en salas y colchones, además de muebles usados como nuevos en comedores y recámaras: tenemos precios que no vas a creer, ¡ven a verlos hoy y aparta el tuyo!",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¡Gran Venta en Houston! Muebles Nuevos y Seminuevos en Oferta",
+  "archivo": "salida/anuncios muebleria/2027-01-01/anuncio-muebleria-resale-furniture-houston-aprovecha-que-lle #350.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2027-01-01/anuncio-muebleria-resale-furniture-houston-aprovecha-que-lle #350.mp4",
+  "hashtags": [
+   "#HoustonMuebles",
+   "#MueblesHouston",
+   "#OfertasHouston",
+   "#HoustonTX",
+   "#ResaleFurniture",
+   "#DecoracionHogar"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Inspired» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "¡Aprovecha las mejores ofertas en Mueblería (Resale Furniture) en Houston! Mercancía nueva en salas y colchones, y muebles usados como nuevos en comedores y recámaras. ¡Visítanos hoy mismo!",
+  "musica": "Inspired-30lufs.mp3",
+  "edicion": "caja_negra",
+  "calidad": [],
+  "arranque": "Si vives en Houston y buscas amueblar tu casa, esto te importa."
  }
 ]
