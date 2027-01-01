@@ -9441,5 +9441,35 @@
   "edicion": "",
   "calidad": [],
   "arranque": "El alza de precios cambia el consumo."
+ },
+ {
+  "voz_anuncio": "",
+  "mezcla": "",
+  "numero": 348,
+  "fecha": "2027-01-01T04:32",
+  "tema": "Tragedia navideña por un celular",
+  "categoria": "mundo",
+  "estilo": "cinematografico",
+  "titulo": "Tragedia en Navidad: adolescente de 16 años acusada por un celular",
+  "archivo": "salida/2027-01-01/mundo/tragedia-navidena-por-un-celular #348.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "2027-01-01/mundo/tragedia-navidena-por-un-celular #348.mp4",
+  "hashtags": [
+   "#noticias",
+   "#tragedia",
+   "#florida",
+   "#miamidade",
+   "#sucesos",
+   "#crimenreal",
+   "#actualidad"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Investigations» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Una discusión familiar por un teléfono móvil durante la noche de Navidad en Florida terminó en una fatal tragedia. La menor de 16 años fue arrestada y enfrenta graves cargos ante la justicia.",
+  "musica": "Investigations-32lufs.mp3",
+  "edicion": "anton_amarillo",
+  "calidad": [],
+  "arranque": "Cena de Navidad."
  }
 ]
