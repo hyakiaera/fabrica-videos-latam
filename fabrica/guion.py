@@ -144,6 +144,7 @@ Devuelve este JSON:
  "hashtags": ["#...", "... 5 a 8 hashtags en español e inglés"],
  "tono": "una palabra: triste, reflexivo, inspirador, motivador, alegre, divertido, épico, serio, urgente o informativo",
  "tipo_contenido": "noticia, deporte, finanzas, consejo/mensaje, historia, aprendizaje, entretenimiento o anuncio",
+ "gravedad": "una palabra: super_seria (votaciones/elecciones, arrestos, desplome del mercado, tragedias, noticia MUY grande del día), seria (deportes, finanzas, datos, gobierno/presidencia, tecnología, casos importantes) o ligera (chismes, farándula, comedia, curiosidades, entretenimiento)",
  "direccion_visual": "en INGLÉS: iluminación, paleta de colores y atmósfera que transmiten ese tono (ej. 'melancholic blue dusk light, rain on windows, muted colors, slowly turning to warm golden hopeful light')",
  "personaje": "en INGLÉS, solo si el video gira alrededor de una persona genérica (ej. consejos): su descripción fija para que sea el mismo en todas las escenas (ej. 'a Latino man in his 30s, short black hair, trimmed beard, grey hoodie'); si no, vacío",
  "visual_global": "en INGLÉS: el tema principal y el lugar/país, descrito para un generador de imágenes (ej. 'Salvadoran pupusas, thick griddled corn cakes stuffed with cheese and beans, in El Salvador')",

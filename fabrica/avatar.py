@@ -86,8 +86,65 @@ def _ff(*args):
 
 # ---------- 1. Escoger y cortar tu video base ----------
 
-def elegir_video_base(cfg: dict, carpeta: Path) -> Path:
-    """Un video de tu carpeta (EL HYAKO 1), sin repetir los últimos que se usaron."""
+# Qué tan seria es la noticia → qué video tuyo se usa de base para el avatar.
+SUPER_SERIA = ("elecci", "votaci", "votos", "arrest", "detenid", "captura", "capturad", "desplom", "colaps",
+               "crisis", "quiebra", "guerra", "ataque", "atentado", "terremoto", "sismo", "tragedia", "masacre",
+               "asesina", "golpe de estado", "renuncia", "impeachment", "extradi", "sentencia", "condena")
+SERIA = ("deporte", "finanz", "econom", "dato", "president", "gobierno", "politic", "tecnolog", "ciencia",
+         "mercado", "bolsa", "dolar", "noticia", "mundo", "salud", "justicia", "caso", "documental", "seguridad")
+LIGERA = ("chisme", "farandula", "espectacul", "entreten", "comedia", "humor", "viral", "curiosidad", "meme",
+          "celebridad", "famoso")
+
+
+def _plano(texto: str) -> str:
+    import unicodedata
+    return unicodedata.normalize("NFKD", (texto or "").lower()).encode("ascii", "ignore").decode()
+
+
+def gravedad(datos: dict, tema: dict | None = None) -> str:
+    """"super_seria", "seria" o "ligera". Primero lo que dijo la IA al escribir el guion; si no,
+    por las palabras del tema, la categoría y el título."""
+    g = _plano(str(datos.get("gravedad", ""))).replace(" ", "_").replace("-", "_")
+    if g in ("super_seria", "seria", "ligera"):
+        return g
+    tema = tema or {}
+    texto = _plano(" ".join(str(x) for x in (tema.get("tema", ""), tema.get("categoria", ""), datos.get("titulo", ""),
+                                              datos.get("tipo_contenido", ""), datos.get("tono", ""))))
+    if any(p in texto for p in SUPER_SERIA):
+        return "super_seria"
+    if any(p in texto for p in LIGERA):
+        return "ligera"
+    if any(p in texto for p in SERIA):
+        return "seria"
+    return "ligera"
+
+
+def tipo_de_video_base(nombre: str) -> str:
+    """Por el nombre del archivo en tu carpeta: el de saco/presentador → super_seria;
+    "HYAKO COSAS IMPORTANTES" (o "serio") → seria; los demás → ligera."""
+    n = _plano(nombre)
+    if any(p in n for p in ("saco", "presentador", "traje", "formal", "noticiero", " tv", "tv ")):
+        return "super_seria"
+    if any(p in n for p in ("importante", "serio", "seria")):
+        return "seria"
+    return "ligera"
+
+
+def videos_para(videos: list[str], nivel: str) -> list[str]:
+    """Los videos base que tocan para ese nivel (si falta el tuyo de ese nivel, el más cercano)."""
+    grupos = {t: [v for v in videos if tipo_de_video_base(v) == t] for t in ("super_seria", "seria", "ligera")}
+    orden = {"super_seria": ("super_seria", "seria", "ligera"),
+             "seria": ("seria", "super_seria", "ligera"),
+             "ligera": ("ligera", "seria", "super_seria")}.get(nivel, ("ligera", "seria", "super_seria"))
+    for t in orden:
+        if grupos[t]:
+            return grupos[t]
+    return videos
+
+
+def elegir_video_base(cfg: dict, carpeta: Path, nivel: str = "ligera") -> Path:
+    """Un video de tu carpeta (EL HYAKO 1) según qué tan seria es la noticia, sin repetir los
+    últimos que se usaron."""
     a = cfg.get("avatar", {})
     remoto = cfg.get("drive", {}).get("remoto", "drive")
     carpeta_id = a.get("carpeta_videos_id", "1ypNm-QUX-AJ7bhPd27xK_MAgly60Z-MF")
@@ -97,6 +154,7 @@ def elegir_video_base(cfg: dict, carpeta: Path) -> Path:
     if not videos:
         raise RuntimeError("No encontré videos en tu carpeta de avatar")
     usados = json.loads(HISTORIAL.read_text(encoding="utf-8")) if HISTORIAL.exists() else []
+    videos = videos_para(videos, nivel)
     frescos = [v for v in videos if v not in usados[-max(1, len(videos) // 2):]] or videos
     elegido = random.choice(frescos)
     HISTORIAL.parent.mkdir(parents=True, exist_ok=True)
@@ -104,7 +162,7 @@ def elegir_video_base(cfg: dict, carpeta: Path) -> Path:
     carpeta.mkdir(parents=True, exist_ok=True)
     subprocess.run(["rclone", "copy", f"{remoto}:{elegido}", str(carpeta), "--drive-root-folder-id", carpeta_id],
                    capture_output=True, timeout=1800, check=True)
-    logger.info(f"Avatar: video base '{elegido}'")
+    logger.info(f"Avatar: video base '{elegido}' (noticia {nivel.replace('_', ' ')})")
     return carpeta / elegido
 
 
@@ -361,7 +419,9 @@ def agregar(cfg: dict, video: Path, datos: dict, categoria: str, trabajo: Path, 
         entrada = carpeta / "entrada"
         entrada.mkdir(parents=True, exist_ok=True)
         audio, _ = audio_para_avatar(narracion, m, intro, cierre, entrada)
-        base = elegir_video_base(cfg, carpeta / "base")
+        nivel = gravedad(datos, {"categoria": categoria})
+        datos["avatar_tipo"] = nivel
+        base = elegir_video_base(cfg, carpeta / "base", nivel)
         cortar_bases(base, _duracion(audio), entrada)
         base.unlink(missing_ok=True)  # el video original puede pesar mucho
         hablado = en_kaggle(entrada, carpeta / "avatar.mp4", int(a.get("espera_max_segundos", 5400)))

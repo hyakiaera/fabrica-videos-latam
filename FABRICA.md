@@ -592,3 +592,13 @@ En la PC las mismas casillas están en el panel (`panel-fabrica.bat` → Ajustes
 - **Voz de los anuncios turnada**: un solo anuncio al día (nunca el mismo dos veces). Un día con tu
   voz y el siguiente con Jorge (es-MX-JorgeNeural), para que haya variedad. Queda anotado en el
   historial (`voz_anuncio`). `[anuncios] voces = "turnar" | "yo" | "jorge"`.
+- **Texto grande («OJO A ESTO», «¡NADIE LO SABÍA!»)**: antes se pintaba dentro de la foto y el zoom
+  de la foto lo agrandaba y lo cortaba. Ahora va en una capa ENCIMA del clip ya movido (fija) y
+  nunca ocupa más del 80% del ancho (`movimiento.capa_de_texto` / `poner_encima`).
+- **Avatar según la noticia**: la IA marca cada guion con `gravedad` (super_seria / seria / ligera)
+  y el avatar usa de base el video de tu carpeta que toca por su nombre:
+  «saco»/«presentador»/«traje» → lo súper serio (votaciones, arrestos, desplome del mercado…);
+  «HYAKO COSAS IMPORTANTES» (o «serio») → lo serio (deportes, finanzas, datos, presidencia,
+  tecnología, casos importantes); los demás → chismes, comedia y entretenimiento. Si falta el de un
+  nivel, usa el más cercano. El avatar sale en los horizontales (inicio, mitad y cierre); en los
+  verticales solo si la variable AVATAR tiene un modo.

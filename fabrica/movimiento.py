@@ -118,24 +118,60 @@ def clip_de_video(video: Path, segundos: float, aspecto: str, salida: Path) -> P
     return salida
 
 
-def texto_en_pantalla(imagen, texto: str, aspecto: str, salida: Path) -> Path:
-    """Texto grande e inclinado (gancho, pregunta, dato clave) sobre la imagen, en la
-    parte de arriba para no chocar con los subtítulos. Si algo falla, queda la imagen."""
+def capa_de_texto(texto: str, aspecto: str, salida: Path) -> Path | None:
+    """Texto grande e inclinado (gancho, pregunta, dato clave) en una capa transparente del tamaño
+    del video, arriba para no chocar con los subtítulos. Nunca más ancho que el 80% de la pantalla.
+    Va ENCIMA del clip ya con movimiento: así el zoom de la foto no lo agranda ni lo corta."""
     try:
-        from PIL import Image, ImageOps
+        from PIL import Image, ImageDraw
         from fabrica import mapa_geo
         ancho, alto = TAMANOS.get(aspecto, TAMANOS["9:16"])
-        img = ImageOps.fit(Image.open(imagen).convert("RGB"), (ancho, alto)).convert("RGBA")
-        capa = Image.new("RGBA", img.size, (0, 0, 0, 0))
         texto = str(texto).strip().upper()[:28]
+        if not texto:
+            return None
         tam = int(min(150, ancho * 1.5 / max(6, len(texto))))
-        mapa_geo._texto(capa, (ancho / 2, alto * 0.2), texto, tam, giro=-6)
-        img.alpha_composite(capa)
+        medir = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+        while tam > 40:
+            caja = medir.textbbox((0, 0), texto, font=mapa_geo._letra(tam), stroke_width=max(2, int(tam / 9)))
+            if (caja[2] - caja[0]) + 40 <= ancho * 0.8:  # + el giro y la holgura
+                break
+            tam -= 6
+        capa = Image.new("RGBA", (ancho, alto), (0, 0, 0, 0))
+        mapa_geo._texto(capa, (ancho / 2, alto * 0.2), texto, tam, giro=-6, fijo=True)
+        capa.save(salida)
+        return salida
+    except Exception as e:
+        logger.warning(f"No se pudo preparar el texto en pantalla: {e}")
+        return None
+
+
+def texto_en_pantalla(imagen, texto: str, aspecto: str, salida: Path) -> Path:
+    """La imagen con el texto grande ya puesto (se usa donde la imagen no se mueve)."""
+    try:
+        from PIL import Image, ImageOps
+        ancho, alto = TAMANOS.get(aspecto, TAMANOS["9:16"])
+        img = ImageOps.fit(Image.open(imagen).convert("RGB"), (ancho, alto)).convert("RGBA")
+        capa = capa_de_texto(texto, aspecto, Path(salida).with_name(Path(salida).stem + "-capa.png"))
+        if capa:
+            img.alpha_composite(Image.open(capa).convert("RGBA"))
         img.convert("RGB").save(salida)
         return salida
     except Exception as e:
         logger.warning(f"No se pudo poner el texto en pantalla: {e}")
         return imagen
+
+
+def poner_encima(clip: Path, capa: Path, salida: Path) -> Path:
+    """Pone la capa transparente (texto) encima del clip, fija, sin que la mueva el zoom."""
+    try:
+        subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error", "-i", str(clip),
+                        "-i", str(capa), "-filter_complex", "[0:v][1:v]overlay=0:0,format=yuv420p",
+                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-an", str(salida)],
+                       check=True, timeout=300)
+        return salida
+    except Exception as e:
+        logger.warning(f"No se pudo poner el texto encima del clip: {e}")
+        return clip
 
 
 def duraciones(escenas: list[dict], total: float) -> list[float]:
@@ -195,11 +231,13 @@ def clips_de_escenas(cfg: dict, escenas: list[dict], imagenes: list, estilo_clav
                     continue
         # Movimiento distinto al de la escena anterior, para que no se vea repetido.
         efecto = random.choice([e for e in EFECTOS if e != ultimo_efecto])
-        con_texto = imagen
+        clip = clip_de_imagen(imagen, segundos, efecto, aspecto, salida, ritmo, primera=not clips)
         if escena.get("texto_pantalla"):
-            con_texto = texto_en_pantalla(imagen, escena["texto_pantalla"], aspecto,
-                                          carpeta / f"texto-{i:02d}.png")
-        clips.append(clip_de_imagen(con_texto, segundos, efecto, aspecto, salida, ritmo, primera=not clips))
+            # El texto va encima del clip YA movido: antes se pintaba en la foto y el zoom lo cortaba.
+            capa = capa_de_texto(escena["texto_pantalla"], aspecto, carpeta / f"texto-{i:02d}.png")
+            if capa:
+                clip = poner_encima(clip, capa, carpeta / f"clip-{i:02d}-texto.mp4")
+        clips.append(clip)
         ultima, ultimo_efecto = imagen, efecto
     if not clips:
         raise RuntimeError("No hay imágenes ni gráficas para armar el video")

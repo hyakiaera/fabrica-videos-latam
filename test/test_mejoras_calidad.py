@@ -88,5 +88,39 @@ class VozAnuncioTurnada(unittest.TestCase):
         self.assertEqual(cfg["voz"]["voz_hombre"], "es-MX-JorgeNeural-Male")
 
 
+class TextoGrande(unittest.TestCase):
+    def test_cabe_en_80_por_ciento(self):
+        import tempfile
+        from PIL import Image
+        from fabrica import movimiento
+        c = Path(tempfile.mkdtemp())
+        for texto in ("OJO A ESTO", "¡NADIE LO SABÍA!", "3,169 KM", "X"):
+            capa = Image.open(movimiento.capa_de_texto(texto, "9:16", c / "t.png"))
+            x0, _, x1, _ = capa.getbbox()
+            self.assertLessEqual(x1 - x0, 1080 * 0.8 + 2, texto)
+            self.assertGreater(x0, 50)
+
+
+class AvatarSegunLaNoticia(unittest.TestCase):
+    VIDEOS = ["VID_1.mp4", "VID_2.mp4", "HYAKO COSAS IMPORTANTES.mp4", "HYAKO SACO PRESENTADOR.mp4"]
+
+    def test_gravedad(self):
+        from fabrica.avatar import gravedad
+        self.assertEqual(gravedad({"gravedad": "super_seria"}), "super_seria")
+        self.assertEqual(gravedad({"titulo": "Arrestan al exgobernador"}), "super_seria")
+        self.assertEqual(gravedad({"titulo": "Desplome del mercado hoy"}), "super_seria")
+        self.assertEqual(gravedad({}, {"categoria": "deportes"}), "seria")
+        self.assertEqual(gravedad({}, {"categoria": "finanzas"}), "seria")
+        self.assertEqual(gravedad({}, {"categoria": "entretenimiento"}), "ligera")
+
+    def test_que_video_base(self):
+        from fabrica.avatar import videos_para
+        self.assertEqual(videos_para(self.VIDEOS, "super_seria"), ["HYAKO SACO PRESENTADOR.mp4"])
+        self.assertEqual(videos_para(self.VIDEOS, "seria"), ["HYAKO COSAS IMPORTANTES.mp4"])
+        self.assertEqual(videos_para(self.VIDEOS, "ligera"), ["VID_1.mp4", "VID_2.mp4"])
+        # aún sin el de saco: lo súper serio usa el de cosas importantes
+        self.assertEqual(videos_para(self.VIDEOS[:3], "super_seria"), ["HYAKO COSAS IMPORTANTES.mp4"])
+
+
 if __name__ == "__main__":
     unittest.main()
