@@ -1,1 +1,0 @@
-{"id": "01MB76ZYBRVJHB1AASV9S56HBV", "tipo": "publicacion.fallida", "origen": "fabrica-videos", "fecha": "2026-12-31T23:29:34.584635+00:00", "datos": {"plataforma": "x_threads", "cuenta": "X (Upload-Post)", "motivo": "403 Client Error: Forbidden for url: https://api.upload-post.com/api/upload"}, "marca": "desvergue", "instancia": "github"}
