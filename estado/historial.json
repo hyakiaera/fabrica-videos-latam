@@ -9558,7 +9558,8 @@
   "musica": "Inspired-30lufs.mp3",
   "edicion": "caja_negra",
   "calidad": [],
-  "arranque": "Si vives en Houston y buscas amueblar tu casa, esto te importa."
+  "arranque": "Si vives en Houston y buscas amueblar tu casa, esto te importa.",
+  "publicado_mejor": null
  },
  {
   "voz_anuncio": "",
@@ -9588,5 +9589,35 @@
   "edicion": "caja_roja",
   "calidad": [],
   "arranque": "Veinticinco millones de euros es lo que cuesta la joya Gilberto Mora."
+ },
+ {
+  "voz_anuncio": "",
+  "mezcla": "",
+  "numero": 351,
+  "fecha": "2027-01-01T23:18",
+  "tema": "El Manzanillo de la Muerte: El árbol más letal del planeta que crece en las playas turísticas del Caribe",
+  "categoria": "documental",
+  "estilo": "realista",
+  "titulo": "El árbol más letal del planeta está en la playa",
+  "archivo": "salida/videos horizontales/2027-01-01/el-manzanillo-de-la-muerte-el-arbol-mas-letal-del-planeta-qu #351.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "videos horizontales/2027-01-01/el-manzanillo-de-la-muerte-el-arbol-mas-letal-del-planeta-qu #351.mp4",
+  "hashtags": [
+   "#Manzanillo",
+   "#Naturaleza",
+   "#Curiosidades",
+   "#Caribe",
+   "#Peligro",
+   "#Tree",
+   "#Beach"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Long Note Two» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre el peligro oculto en las paradisíacas playas del Caribe con el manzanillo de la muerte.",
+  "musica": "Long Note Two-32lufs.mp3",
+  "edicion": "amarillo",
+  "calidad": [],
+  "arranque": "Antes buscabas su refrescante sombra."
  }
 ]
