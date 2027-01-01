@@ -9470,6 +9470,36 @@
   "musica": "Investigations-32lufs.mp3",
   "edicion": "anton_amarillo",
   "calidad": [],
-  "arranque": "Cena de Navidad."
+  "arranque": "Cena de Navidad.",
+  "publicado_mejor": null
+ },
+ {
+  "voz_anuncio": "",
+  "mezcla": "",
+  "numero": 349,
+  "fecha": "2027-01-01T13:53",
+  "tema": "El día que un preso se fugó de una cárcel de máxima seguridad usando el carrito del súper",
+  "categoria": "documental",
+  "estilo": "noticiero",
+  "titulo": "El insólito escape de máxima seguridad y los secretos revelados en el juicio",
+  "archivo": "salida/videos horizontales/2027-01-01/el-dia-que-un-preso-se-fugo-de-una-carcel-de-maxima-segurida #349.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "videos horizontales/2027-01-01/el-dia-que-un-preso-se-fugo-de-una-carcel-de-maxima-segurida #349.mp4",
+  "hashtags": [
+   "#Justicia",
+   "#Juicio",
+   "#Seguridad",
+   "#HistoriaReal",
+   "#Documental",
+   "#Actualidad"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Thinking Music» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Revelaciones judiciales exponen cómo se burlaron los sistemas más estrictos y las condenas que enfrentan operadores clave. Descubre qué declararon los testigos más esperados.",
+  "musica": "Thinking Music-32lufs.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "Tres prisiones impenetrables."
  }
 ]
