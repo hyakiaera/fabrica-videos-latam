@@ -1,1 +1,0 @@
-{"id": "01MBA57YYB792VYRQN12YAN58P", "tipo": "error.ocurrido", "origen": "fabrica-videos", "fecha": "2027-01-02T02:56:43.467992+00:00", "datos": {"mensaje": "Failed to cross-post video: 403 Client Error: Forbidden for url: https://api.upload-post.com/api/upload", "que_hacia": "corrida de la fábrica"}, "instancia": "github"}
