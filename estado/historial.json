@@ -9524,13 +9524,14 @@
    "#Chivas",
    "#Bicampeonato"
   ],
-  "publicado": false,
+  "publicado": true,
   "credito_musica": "Música: «Heroic Age» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
   "descripcion": "Cruz Azul se consagra campeón del Apertura 2026 de la Liga MX tras vencer a Chivas y rompe su famosa maldición.",
   "musica": "Heroic Age-32lufs.mp3",
   "edicion": "",
   "calidad": [],
-  "arranque": "Cruz Azul lo hizo de nuevo."
+  "arranque": "Cruz Azul lo hizo de nuevo.",
+  "publicado_mejor": true
  },
  {
   "voz_anuncio": "yo",
@@ -9680,5 +9681,35 @@
   "calidad": [],
   "arranque": "¿Tú pagarías una fortuna por amueblar tu casa cuando puedes ahorrar tanto?",
   "publicado_mejor": null
+ },
+ {
+  "voz_anuncio": "",
+  "mezcla": "curiosidades",
+  "numero": 354,
+  "fecha": "2027-01-02T02:51",
+  "tema": "Cómo identificar aguardiente o tequila adulterado con una prueba casera",
+  "categoria": "curiosidades",
+  "estilo": "explicativo",
+  "titulo": "La prueba casera para saber si tu aguardiente es falso",
+  "archivo": "salida/2027-01-02/curiosidades/como-identificar-aguardiente-o-tequila-adulterado-con-una-pr #354.mp4",
+  "automatico": true,
+  "nota": 78.0,
+  "drive": "2027-01-02/curiosidades/como-identificar-aguardiente-o-tequila-adulterado-con-una-pr #354.mp4",
+  "hashtags": [
+   "#aguardiente",
+   "#tequila",
+   "#consejos",
+   "#salud",
+   "#curiosidades",
+   "#tips",
+   "#safety"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Hiding Your Reality» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Descubre cómo identificar aguardiente o tequila adulterado con una sencilla prueba casera. Protege tu salud y compártelo.",
+  "musica": "curioso-32lufs.mp3",
+  "edicion": "",
+  "calidad": [],
+  "arranque": "Deja de arriesgar tu salud."
  }
 ]
