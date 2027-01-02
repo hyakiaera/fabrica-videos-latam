@@ -151,8 +151,8 @@ def _semanal(cfg: dict, historial: list[dict], canales: list) -> None:
 
 
 def guardar_reporte(cfg: dict, texto: str, segundo: bool = False) -> None:
-    """El informe queda en estado/reporte_youtube.txt y en tu Drive (Fabrica de Videos/reporte canal.txt);
-    el del segundo canal en reporte_youtube_2.txt y 'reporte canal 2.txt'."""
+    """El informe queda en estado/reporte_youtube.txt y en tu Drive (Fabrica de Videos/Informes/reporte canal.txt);
+    el del segundo canal en reporte_youtube_2.txt y 'Informes/reporte canal 2.txt'."""
     import shutil
     import subprocess
     ruta = RAIZ / "estado" / ("reporte_youtube_2.txt" if segundo else "reporte_youtube.txt")
@@ -162,7 +162,7 @@ def guardar_reporte(cfg: dict, texto: str, segundo: bool = False) -> None:
     if shutil.which("rclone"):
         d = cfg.get("drive", {})
         subprocess.run(["rclone", "copyto", str(ruta),
-                        f"{d.get('remoto', 'drive')}:{d.get('carpeta', 'Fabrica de Videos')}/reporte canal{' 2' if segundo else ''}.txt"],
+                        f"{d.get('remoto', 'drive')}:{d.get('carpeta', 'Fabrica de Videos')}/Informes/reporte canal{' 2' if segundo else ''}.txt"],
                        capture_output=True, timeout=120)
 
 

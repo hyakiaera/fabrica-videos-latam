@@ -462,7 +462,7 @@ en Drive). Para publicar al instante, crea la variable `VIRALFINDER_ESPERA` con 
    nombre `YOUTUBE_CANAL`, valor: el link o el @ de tu canal (ej. `@desvergueofficial`).
 2. Ya tienes el secreto `YOUTUBE_API_KEY` (la clave de YouTube Data API v3).
 Cada día la fábrica lee tus videos (vistas, likes, comentarios) y deja el informe en
-`estado/reporte_youtube.txt` y en Drive: **Fabrica de Videos/reporte canal.txt** (top 10, los 5 peores,
+`estado/reporte_youtube.txt` y en Drive: **Fabrica de Videos/Informes/reporte canal.txt** (top 10, los 5 peores,
 y promedio por categoría, estilo de imagen y tipo de gancho). Con eso aprende qué temas repetir.
 
 ### Publicar solo en tu segundo canal (sin ViralFinder)
@@ -525,7 +525,7 @@ Una vez por semana la fábrica hace sola un informe con lo que funcionó en cada
 - **YouTube** (tus dos canales): videos de la semana contra la anterior, los 3 mejores, y qué temas, estilos y formatos tienen más vistas (últimas 4 semanas).
 - **Facebook e Instagram:** salen cuando tu API ViralFinder tenga `/stats` (pídelo pegando `docs/pedido_para_viralfinder.md` en Replit). Mientras tanto, el informe lo avisa.
 
-Dónde verlo: Drive → `Fabrica de Videos/Informes semanales/informe AAAA-MM-DD.txt` (uno por semana, para comparar). No cambia nada solo: tú decides qué hacer más.
+Dónde verlo: Drive → `Fabrica de Videos/Informes/Informes semanales/informe AAAA-MM-DD.txt` (uno por semana, para comparar). No cambia nada solo: tú decides qué hacer más.
 
 ## 24. Cerebro HYAKIAERA (monitorear todo)
 

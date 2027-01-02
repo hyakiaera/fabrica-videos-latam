@@ -2,7 +2,7 @@
 
 Se hace solo, una vez por semana (en la primera corrida después de 7 días), y queda en:
   - estado/informe_semanal.txt (GitHub)
-  - Drive: Fabrica de Videos/Informes semanales/informe AAAA-MM-DD.txt (uno por semana, para comparar)
+  - Drive: Fabrica de Videos/Informes/Informes semanales/informe AAAA-MM-DD.txt (uno por semana, para comparar)
 
 YouTube (tus dos canales): con la clave YOUTUBE_API_KEY.
 Facebook e Instagram: cuando tu API ViralFinder tenga GET /stats (docs/pedido_para_viralfinder.md);
@@ -110,7 +110,7 @@ def hacer(cfg: dict, historial: list[dict], canales: list[tuple[str, list[dict]]
         lineas += seccion_youtube(nombre, videos, historial, hoy) + [""]
     lineas += seccion_redes() + [""]
     lineas.append("Cómo usarlo: haz más de los temas, estilos y formatos de arriba en cada lista, "
-                  "y compara con el informe de la semana pasada (en Drive, carpeta «Informes semanales»).")
+                  "y compara con el informe de la semana pasada (en Drive, carpeta «Informes/Informes semanales»).")
     texto = "\n".join(lineas)
     INFORME.parent.mkdir(parents=True, exist_ok=True)
     INFORME.write_text(texto + "\n", encoding="utf-8")
@@ -121,6 +121,6 @@ def hacer(cfg: dict, historial: list[dict], canales: list[tuple[str, list[dict]]
     if shutil.which("rclone"):
         d = cfg.get("drive", {})
         subprocess.run(["rclone", "copyto", str(INFORME),
-                        f"{d.get('remoto', 'drive')}:{d.get('carpeta', 'Fabrica de Videos')}/Informes semanales/"
+                        f"{d.get('remoto', 'drive')}:{d.get('carpeta', 'Fabrica de Videos')}/Informes/Informes semanales/"
                         f"informe {hoy.isoformat()}.txt"], capture_output=True, timeout=120)
     return texto
