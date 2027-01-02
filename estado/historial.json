@@ -9704,12 +9704,71 @@
    "#tips",
    "#safety"
   ],
-  "publicado": false,
+  "publicado": true,
   "credito_musica": "Música: «Hiding Your Reality» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
   "descripcion": "Descubre cómo identificar aguardiente o tequila adulterado con una sencilla prueba casera. Protege tu salud y compártelo.",
   "musica": "curioso-32lufs.mp3",
   "edicion": "",
   "calidad": [],
-  "arranque": "Deja de arriesgar tu salud."
+  "arranque": "Deja de arriesgar tu salud.",
+  "publicado_mejor": true
+ },
+ {
+  "voz_anuncio": "",
+  "mezcla": "",
+  "numero": 355,
+  "fecha": "2027-01-02T11:57",
+  "tema": "Tragedia navideña por celular",
+  "categoria": "mundo",
+  "estilo": "cinematografico",
+  "titulo": "Tragedia navideña: Discusión por un celular termina en muerte",
+  "archivo": "salida/2027-01-02/mundo/tragedia-navidena-por-celular #355.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "2027-01-02/mundo/tragedia-navidena-por-celular #355.mp4",
+  "hashtags": [
+   "#noticias",
+   "#miami",
+   "#navidad",
+   "#actualidad",
+   "#tragedia",
+   "#news"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Fluffing a Duck» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Una discusión navideña por un teléfono celular terminó en tragedia familiar en Miami-Dade. Entérate de los detalles y comenta tu opinión.",
+  "musica": "Fluffing a Duck-32lufs.mp3",
+  "edicion": "clasico",
+  "calidad": [],
+  "arranque": "Si la tecnología controla tu casa, esto te importa."
+ },
+ {
+  "voz_anuncio": "",
+  "mezcla": "entretenimiento",
+  "numero": 356,
+  "fecha": "2027-01-02T12:08",
+  "tema": "El negocio millonario de las telenovelas de un minuto",
+  "categoria": "economia",
+  "estilo": "anime",
+  "titulo": "El negocio millonario de las telenovelas de un minuto",
+  "archivo": "salida/2027-01-02/economia/el-negocio-millonario-de-las-telenovelas-de-un-minuto #356.mp4",
+  "automatico": true,
+  "nota": 72.0,
+  "drive": "2027-01-02/economia/el-negocio-millonario-de-las-telenovelas-de-un-minuto #356.mp4",
+  "hashtags": [
+   "#Telenovelas",
+   "#Microdramas",
+   "#EconomiaDigital",
+   "#ShortDrama",
+   "#Streaming",
+   "#Negocios"
+  ],
+  "publicado": false,
+  "credito_musica": "Música: «Thinking Music» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Las telenovelas de un minuto están cambiando las reglas de la industria audiovisual y moviendo millones de dólares. Descubre cómo funciona este lucrativo modelo de entretenimiento vertical en celulares.",
+  "musica": "Thinking Music-32lufs.mp3",
+  "edicion": "poppins_caja",
+  "calidad": [],
+  "arranque": "Nadie te dice que las novelas de un minuto mueven fortunas gigantescas."
  }
 ]
