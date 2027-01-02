@@ -9650,5 +9650,34 @@
   "edicion": "verde_neon",
   "calidad": [],
   "arranque": "Nadie esperaba que una serie de misterio barriera con todo el año."
+ },
+ {
+  "voz_anuncio": "jorge",
+  "mezcla": "anuncio",
+  "numero": 353,
+  "fecha": "2027-01-02T01:08",
+  "tema": "Anuncio Mueblería (Resale Furniture ): ¡Houston, redecora sin gastar de más! Llegó mercancía nueva en colchones y recámaras, y tenemos salas y comedores usados como nuevos: ven a ver precios que no vas a creer y aparta el tuyo hoy.",
+  "categoria": "anuncio",
+  "estilo": "realista",
+  "titulo": "¡Houston, redecora sin gastar de más! Ven por tus muebles hoy",
+  "archivo": "salida/anuncios muebleria/2027-01-02/anuncio-muebleria-resale-furniture-houston-redecora-sin-gast #353.mp4",
+  "automatico": false,
+  "nota": null,
+  "drive": "anuncios muebleria/2027-01-02/anuncio-muebleria-resale-furniture-houston-redecora-sin-gast #353.mp4",
+  "hashtags": [
+   "#MueblesHouston",
+   "#ResaleFurniture",
+   "#Colchones",
+   "#Recamaras",
+   "#HoustonTX",
+   "#OfertasMuebles"
+  ],
+  "publicado": true,
+  "credito_musica": "Música: «Volatile Reaction» de Kevin MacLeod (incompetech.com), licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+  "descripcion": "Renueva tu hogar en Houston sin gastar de más. Gran variedad en recámaras, colchones, salas y comedores nuevos y usados como nuevos. ¡Visítanos hoy!",
+  "musica": "Volatile Reaction-30lufs.mp3",
+  "edicion": "celeste",
+  "calidad": [],
+  "arranque": "¿Tú pagarías una fortuna por amueblar tu casa cuando puedes ahorrar tanto?"
  }
 ]
